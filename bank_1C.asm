@@ -15813,7 +15813,7 @@ PrepAndDisplayMessage:
 ;===================================================================================================
 
 AncillaAdd_SwordChargeSparkle_preserveX:
-|1CFD83| PHB
+|1CFD83| PHB ; [DUMB] Why even push the bank...?
 |1CFD84| PHK
 |1CFD85| PLB
 

@@ -22935,7 +22935,7 @@ BatCrash:
 |1AF5D9| JSR SpriteDraw_BatCrash
 |1AF5DC| JSR CheckIfActive_bank1A
 |1AF5DF| JSL MoveSpriteXY_bank1D_long
-|1AF5E3| JSR BatCrash_DrawHardcodedGarbage
+|1AF5E3| JSR BatCrash_DrawHardcodedGarbageMask
 
 |1AF5E6| STZ.w $011C
 |1AF5E9| STZ.w $011D
@@ -23184,10 +23184,9 @@ SpawnBatCrashCutscene:
 |1AF72F| RTL
 
 ;===================================================================================================
-; This can't even be seen during the cutscene.
-; But there's hardcoded sprites being drawn every frame.
+; This stupid thing hides the bat when it's inside the hole with garbage graphics.
 ;===================================================================================================
-pool BatCrash_DrawHardcodedGarbage
+pool BatCrash_DrawHardcodedGarbageMask
 
 .data
 |1AF730| db $68, $97, $57, $01
@@ -23203,7 +23202,7 @@ endpool
 
 ;---------------------------------------------------------------------------------------------------
 
-BatCrash_DrawHardcodedGarbage:
+BatCrash_DrawHardcodedGarbageMask:
 |1AF750| REP #$20
 
 |1AF752| LDY.b #$20
@@ -23502,7 +23501,7 @@ SpriteDraw_RaceGameLady:
 ;===================================================================================================
 CheckIfActive_bank1A:
 |1AF954| LDA.w $0DD0,X
-|1AF957| CMP.b #$09
+|1AF957| CMP.b #$09 ; SPRITE STATE 09
 |1AF959| BNE .inactive
 
 |1AF95B| LDA.w $0FC1
@@ -23646,7 +23645,7 @@ Cukeman:
 |1AFA0F| BEQ .exit
 
 |1AFA11| LDA.w $0DD0,X
-|1AFA14| CMP.b #$09
+|1AFA14| CMP.b #$09 ; SPRITE STATE 09
 |1AFA16| BNE .dont_speak
 
 |1AFA18| LDA.b $11
@@ -23791,7 +23790,7 @@ SpriteDraw_Cukeman:
 ; [WTF]
 ; This reuses the stun/key drop flag.
 ;===================================================================================================
-RunningBoy_SpawnDustGarnish:
+RunningMan_SpawnDustGarnish:
 |1AFB2C| INC.w $0CBA,X
 
 |1AFB2F| LDA.w $0CBA,X
@@ -23982,7 +23981,7 @@ SubstituteAlternateSecret:
 |1AFC30| RTL
 
 ;===================================================================================================
-; It's not really a throne, but we call it thus.
+; This was the hardest sprite to name.
 ;===================================================================================================
 Sprite_EE_CastleMantle:
 |1AFC31| PHB

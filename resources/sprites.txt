@@ -1,0 +1,2261 @@
+====================================================================================================
+Variables with common applications across all sprites
+----------------------------------------------------------------------------------------------------
+Some sprites will still repurpose these for other things
+----------------------------------------------------------------------------------------------------
+$0B58,X - Stun timer
+$0B6B,X - Tile properties
+$0B89,X - OAM properties XOR mask
+$0BA0,X - Ignore ancillae flag
+$0BB0,X - Ancilla ID when it hits a sprite
+$0BC0,X - Sprite slot and death flagging in underworld / Overworld benched index
+$0BE0,X - Prize pack
+$0C9A,X - Overworld screen ID
+$0CAA,X - Deflection flags
+$0CBA,X - Forced drop (0: nothing | 1: key | 2: big key | x: rupee)
+$0CD2,X - Bump damage
+$0CE2,X - Damage taken
+$0D10,X - X coordinate low
+$0D20,X - Y coordinate high
+$0D30,X - X coordinate high
+$0D40,X - Y speed
+$0D50,X - X speed
+$0D60,X - Y speed subpixel
+$0D70,X - X speed subpixel
+$0D90,X - Disables prize drops for exploding sprites
+$0DC0,X - Animation step (in shared draw routines)
+$0DD0,X - Sprite state
+$0DE0,X - Often direction and copied by dynamic spawn for that purpose
+$0DF0,X - State timer for death modes
+$0E20,X - Sprite ID
+$0E30,X - Used to control tile collision check
+$0E40,X - OAM allocation
+$0E50,X - Health
+$0E60,X - Graphics properties
+$0E70,X - Collision flags
+$0E90,X - Tile type during collision
+$0EA0,X - Knockback timer
+$0EF0,X - Damage taken timer
+$0F00,X - Off screen flag
+$0F10,X - Message throttle for A button talkers / Damage throttle for tossed sprites
+$0F20,X - Layer
+$0F30,X - Knockback Y
+$0F40,X - Knockback X
+$0F50,X - OAM properties
+$0F60,X - Hitbox and collision properties
+$0F70,X - Z coordinate
+$0F80,X - Z speed
+$0F90,X - Z speed subpixel
+$7FF9C2,X - Tile type
+$7FFA1C,X - Lifting step
+$7FFA2C,X - State pre-lift
+$7FFA3C,X - Frozen flag
+$7FFA4C,X - Dashed into flag
+$7FFABC,X - Tile type
+
+====================================================================================================
+SPRITE 00 @ $1DDD7B - RAVEN
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Flags whether it flees in Dark World
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E30,X - Set to FE but never used
+
+====================================================================================================
+SPRITE 01 @ $1DDC72 - VULTURE
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Unused - set by shared prep with raven
+$0DC0,X - Animation step
+$0DF0,X - Rising timer
+$0E30,X - Set to FE but never used
+$0E80,X - Perching timer
+
+====================================================================================================
+SPRITE 02 @ $06DDBF - STALFOS HEAD
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+$0DF0,X - Turn delay timer
+$0E00,X - OAM allocation delay timer set by SPRITE 85
+$0E80,X - Manual animation step timer
+
+====================================================================================================
+SPRITE 03 @ $060000 - NULL
+----------------------------------------------------------------------------------------------------
+Crashes the game
+----------------------------------------------------------------------------------------------------
+
+====================================================================================================
+SPRITE 04 @ $05D6BC - PULL SWITCH
+SPRITE 05 @ $05D6BC - PULL SWITCH
+SPRITE 06 @ $05D6BC - PULL SWITCH
+SPRITE 07 @ $05D6BC - PULL SWITCH
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step / State
+$0DF0,X - State timer
+
+====================================================================================================
+SPRITE 08 @ $06D37F - OCTOROK
+SPRITE 0A @ $06D37F - OCTOROK 4WAY
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DB0,X - Mouth animation step
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - Shooting timer
+$0E00,X - 4-way spin timer
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE 09 @ $1DD6F6 - MOLDORM
+----------------------------------------------------------------------------------------------------
+Has many manual OAM adjustments and cursed hacks
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Specific hardcoded check at $06F358 to identify tail hits
+$0DA0,X - Explosion counter
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E00,X - Draw timer
+$0E10,X - Damage timer
+$0E80,X - Manual timer for SFX / segment select / drawing
+$0EA0,X - Checked for special stun handling
+$0EB0,X - Turn choice -1 or 1
+$0ED0,X - Counts number of turns 0-3
+$0F10,X - Explosion timer
+$7FFC00 - $200 bytes used for segments
+
+====================================================================================================
+SPRITE 0B @ $06A5C9 - CUCCO
+----------------------------------------------------------------------------------------------------
+Sets HP to 255 every frame
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DA0,X - Hit count, capped at 35
+$0DB0,X - Flags swarmers
+$0DC0,X - Animation step
+$0DF0,X - Bounce timer
+$0E80,X - Manual animation timer
+$0EB0,X - Flags easter egg cucco
+
+====================================================================================================
+SPRITE 0C @ $06D5C1 - OCTOROK STONE
+----------------------------------------------------------------------------------------------------
+Has custom death routine intercepting sprite state 06
+----------------------------------------------------------------------------------------------------
+$0DF0,X - Death timer
+
+====================================================================================================
+SPRITE 0D @ $06D8A2 - BUZZBLOB
+SPRITE 0D @ $1AFA0C - CUKEMAN
+----------------------------------------------------------------------------------------------------
+Cukeman allocations OAM in region for mouth
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+$0E00,X - Zap timer
+$0E30,X - Cukeman message (0: $178 | 1: $179)
+$0E80,X - Manual animation timer
+$0EB0,X - Cukeman flag (0: normal | 1: cukeman)
+
+====================================================================================================
+SPRITE 0E @ $069C2B - SNAPDRAGON
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Movement type; counts down from 3 and targets Link at -1
+$0DA0,X - Animation step indexer
+$0DB0,X - Speed choice (0: slow | 1: fast)
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+
+====================================================================================================
+SPRITE 0F @ $06D6B2 - OCTOBALLOON
+----------------------------------------------------------------------------------------------------
+$0DF0,X - State timer
+$0E80,X - Manual bobbing timer
+
+====================================================================================================
+SPRITE 10 @ $06D85B - OCTOBALLOON BABY
+----------------------------------------------------------------------------------------------------
+$0E80,X - Manual existence timer
+
+====================================================================================================
+SPRITE 11 @ $069F0C - HINOX
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Manual animation timer
+$0DB0,X - Movement counter; target Link every 4 moves
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E80,X - Manual animation counter
+
+====================================================================================================
+SPRITE 12 @ $0698EB - MOBLIN
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DB0,X - Movement counter; target Link every 4 moves
+$0DC0,X - Animation step
+$0DE0,X - Head direction
+$0DF0,X - State timer
+$0E00,X - Throw timer
+$0E80,X - Animation counter
+$0E90,X - Manual animation timer
+$0EB0,X - direction
+
+====================================================================================================
+SPRITE 13 @ $06A410 - MINI HELMASAUR
+----------------------------------------------------------------------------------------------------
+$0D80,X - Turning mask ($01)
+$0D90,X - Speed towards Link ($10)
+$0DA0,X - Maximum Y speed
+$0DB0,X - Maximum X speed
+$0DC0,X - Animation step
+$0DE0,X - Direction
+
+====================================================================================================
+SPRITE 14 @ $05E294 - THIEVES TOWN GRATE
+----------------------------------------------------------------------------------------------------
+$0D90,X - Link is touching
+
+====================================================================================================
+SPRITE 15 @ $06A513 - ANTIFAIRY
+SPRITE 77 @ $06A513 - ANTIFAIRY
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+$0DF0,X - Magic drain throttle
+$0ED0,X - Collision counter
+
+====================================================================================================
+SPRITE 16 @ $05F0D5 - SAHASRAHLA / AGINAH
+----------------------------------------------------------------------------------------------------
+$0D80,X - State (Sahasrahla)
+$0DC0,X - Animation step
+$0E80,X - Subtype (0: Sahasrahla | 1: Aginah)
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 17 @ $06A874 - BUSH HOARDER
+SPRITE 3E @ $06A874 - ROCK HOARDER
+----------------------------------------------------------------------------------------------------
+$0D80,X - State (0: covered | 1: uncovered)
+$0DC0,X - Animation step
+$0DF0,X - Flee timer
+$0E80,X - Manual animation timer
+$0EB0,X - Dropped item counter
+$0ED0,X - Manual death timer; counts up to $C0
+
+====================================================================================================
+SPRITE 18 @ $06980F - MINI MOLDORM
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E80,X - Manual animation timer
+$0EB0,X - Rotational velocity
+$0ED0,X - Movement counter; target Link every 6 moves
+$7FFC00,X - Segments X low
+$7FFC80,X - Segments X high
+$7FFD00,X - Segments Y low
+$7FFD80,X - Segments Y high
+
+====================================================================================================
+SPRITE 19 @ $06968F - POE
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E30,X - Set to FE but never used
+$0E80,X - Manual animation timer
+$0E90,X - Rising out of grave (0: normal | 1: rising)
+$0EB0,X - Y speed
+$0EC0,X - X speed select
+$0ED0,X - Z speed select
+
+====================================================================================================
+SPRITE 1A @ $06B1F6 - SMITHY
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Animation counter
+$0DB0,X - Flags Link hammering
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E00,X - Hammer elitism timer
+$0E80,X - Subtype (Smithy, Spark, Froggy, Walking in)
+$0E90,X - Partner's sprite slot
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 1B @ $06B75C - ARROW
+----------------------------------------------------------------------------------------------------
+Has custom death routine intercepting sprite states except 09
+----------------------------------------------------------------------------------------------------
+$0D80,X - Deflection prep flag
+$0D90,X - Subtype (0: arrow | 1: javelin | 2: lodged | 3: moblin spear)
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - Death timer (disappears at 0)
+
+====================================================================================================
+SPRITE 1C @ $06C0F0 - STATUE
+----------------------------------------------------------------------------------------------------
+$0D90,X - Lock Link flag
+$0DC0,X - Animation step
+$0DE0,X - Being pushed
+$0DF0,X - Intertia timer
+$0E00,X - Abort movement timer
+
+====================================================================================================
+SPRITE 1D @ $06C2ED - FLUTE QUEST
+----------------------------------------------------------------------------------------------------
+[nothing]
+
+====================================================================================================
+SPRITE 1E @ $06B8D8 - CRYSTAL SWITCH
+----------------------------------------------------------------------------------------------------
+$0DF0,X - Sparkle timer
+
+====================================================================================================
+SPRITE 1F @ $06B954 - SICK KID
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Animation counter
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 20 @ $0695E0 - SLUGGULA
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE 21 @ $06BA02 - WATER SWITCH
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Animation counter
+$0DA0,X - Pushing timer
+$0DB0,X - Pushing flag
+$0DE0,X - Position
+$0DF0,X - State time
+
+====================================================================================================
+SPRITE 22 @ $069E26 - ROPA
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE 23 @ $06A244 - RED BARI
+SPRITE 24 @ $06A244 - BLUE BARI
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Movement direction counter
+$0DA0,X - Movement flip-flop
+$0DB0,X - Mode (0: bari | 01-7F: biri | 80-FF: under rock)
+$0DC0,X - Animation step
+$0DF0,X - Electrify timer
+$0E00,X - Electrify cooldown
+$0E10,X - Split timer
+$0E30,X - Set to $FF when under rock
+$0EB0,X - Tile collision check delay
+
+====================================================================================================
+SPRITE 25 @ $1DF943 - TALKING TREE
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Mouth: Talk mode (0: generic | 1: screen based)
+$0D90,X - Eyes: Base X low
+$0DA0,X - Mouth: Animation counter
+$0DA0,X - Eyes: Base X high
+$0DB0,X - Eyes: Base Y low
+$0DC0,X - Animation step
+$0DE0,X - Eyes: Direction
+$0DF0,X - State timer
+$0E80,X - Subtype (0: mouth | 1: eyeball)
+$0E90,X - Eyes: Base Y high
+$0EB0,X - Eyeball ID (0 or 1)
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 26 @ $06A467 - HARDHAT BEETLE
+----------------------------------------------------------------------------------------------------
+$0D90,X - Turning mask (red: $01 | blue: $03)
+$0DA0,X - Maximum Y speed
+$0DB0,X - Maximum X speed
+$0DC0,X - Animation step
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE 27 @ $069491 - DEADROCK
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Animation counter
+$0DA0,X - Movement counter; target Link every 4 moves
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E00,X - Stun timer
+$0E10,X - Stunned flag
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE 28 @ $06AD77 - STORYTELLER
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DF0,X - Animation timer
+$0E80,X - Subtype
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 29 @ $0DC2D1 - ADULT
+----------------------------------------------------------------------------------------------------
+$0D80,X - State (flute dad)
+$0DC0,X - Animation step
+$0DE0,X - Head direction
+$0E80,X - Subtype
+$0EB0,X - Direction
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 2A @ $0DC4A5 - SWEEPING LADY
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 2B @ $06BDC9 - HOBO
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Animation counter
+$0DC0,X - Animation step
+$0DF0,X - Animation timer / Hobo snot timer
+$0E00,X - Snot's animation timer
+$0E10,X - Hobo snot timer
+$0E80,X - Subtype
+$0E90,X - Snot bubble sprite slot
+
+====================================================================================================
+SPRITE 2C @ $0DC50B - LUMBERJACKS
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+
+====================================================================================================
+SPRITE 2D @ $0DC6DE - NECKLESS MAN [UNUSED]
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+
+====================================================================================================
+SPRITE 2E @ $06AF43 - FLUTE KID
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Petrification step
+$0DA0,X - Played music flag
+$0DB0,X - Can play music flag
+$0DC0,X - Animation step
+$0DE0,X - Animation counter
+$0DF0,X - State timer / Note timer
+$0E80,X - Identity (0: human | 1: tree)
+$0EB0,X - Subtype (0: child | 1: quaver)
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 2F @ $0DCB44 - RACE GAME LADY
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Frame counter (1 second = 63 frames)
+$0DC0,X - Animation step
+$0DE0,X - Head direction
+$0EB0,X - direction
+
+====================================================================================================
+SPRITE 30 @ $0DCBDA - RACE GAME GUY
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DE0,X - Head direction
+$0EB0,X - Direction
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 31 @ $0DC75A - FORTUNE TELLER
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Fortune price index
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E80,X - Subtype (0: fortune teller | 1: barrier used by smithy)
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 32 @ $05E00B - ARGUING BROTHERS
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DE0,X - Head direction
+$0EB0,X - Direction
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 33 @ $05E24D - RUPEE PULL
+----------------------------------------------------------------------------------------------------
+$0D90,X - Link contact
+
+====================================================================================================
+SPRITE 34 @ $05E2EA - YOUNG SNITCH
+SPRITE 3D @ $05E69A - OLD SNITCH
+SPRITE 3D @ $1AFECF - CHICKEN LADY
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - X coordinate origin low
+$0DA0,X - X coordinate origin high
+$0DB0,X - Movement edge select
+$0DC0,X - Animation step
+$0DE0,X - Head direction
+$0DF0,X - State timer
+$0EB0,X - Direction
+
+----------------------------------------------------------------------------------------------------
+OLD SNITCH only
+----------------------------------------------------------------------------------------------------
+$0E30,X - Subtype (0: snitch | 1: chicken lady)
+$0DF0,X - Chicken lady message timer
+
+====================================================================================================
+SPRITE 35 @ $05E3A7 - INNKEEPER
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 36 @ $05E3F3 - WITCH
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Stirring counter
+$0DC0,X - Animation step
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 37 @ $1AF5A5 - WATERFALL
+----------------------------------------------------------------------------------------------------
+$0E80,X - Subtype (0: waterfall | 1: bat crash)
+
+----------------------------------------------------------------------------------------------------
+BAT CRASH
+----------------------------------------------------------------------------------------------------
+$0D50,X - Manual timer
+$0D80,X - State
+$0D90,X - Animation arc counter
+$0DC0,X - SFX control
+$0DE0,X - Animation counter
+$0DF0,X - Animation timer
+$0E00,X - Flight timer
+$0EE0,X - SFX timer
+
+====================================================================================================
+SPRITE 38 @ $05E62B - EYE STATUE
+----------------------------------------------------------------------------------------------------
+$0DA0,X - Activated flag
+
+====================================================================================================
+SPRITE 39 @ $06BCB4 - LOCKSMITH
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 3A @ $05FACA - MAGIC BAT
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E00,X - Bat's state timer
+$0E80,X - Lightning's state counter
+$0EB0,X - Subtype (0: bat | 1: lightning)
+
+====================================================================================================
+SPRITE 3B @ $05FBEF - BONK ITEM
+----------------------------------------------------------------------------------------------------
+$0CBA,X - Key index [repurposed common variable]
+$0D80,X - State
+$0DC0,X - Subtype (0: book | 1: key | 2: tree)
+$0DF0,X - Tree state timer
+$0E80,X - Tree spawn counter
+
+====================================================================================================
+SPRITE 3C @ $05FF5E - KID IN KAK
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+$0DE0,X - Head direction
+$0EB0,X - Direction
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 3F @ $05D553 - TUTORIAL GUARD
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0E00,X - Turning timer
+
+====================================================================================================
+SPRITE 40 @ $1DF063 - LIGHTNING GATE
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+
+====================================================================================================
+SPRITE 41 @ $05C155 - BLUE GUARD
+SPRITE 42 @ $05C155 - GREEN GUARD
+SPRITE 43 @ $05C155 - RED GUARD
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DA0,X - Scan direction
+$0DB0,X - Subtype 0 means guard; any other value means probe and this is the parent's slot-1
+$0DC0,X - Animation step
+$0DE0,X - Head direction
+$0DF0,X - State timer
+$0E00,X - Turn timer
+$0E30,X - Scan timer?
+$0E80,X - Animation counter
+$0EB0,X - Direction
+$0EC0,X - Glancing timer
+$0ED0,X - Alerted timer
+
+====================================================================================================
+SPRITE 44 @ $05CC65 - BLUESAIN BOLT
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+$0D90,X - Spear draw
+$0DE0,X - Head direction
+$0E80,X - Animation counter
+$0EB0,X - Direction
+
+====================================================================================================
+SPRITE 45 @ $05CBE0 - USAIN BOLT
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+$0D90,X - Spear draw
+$0DE0,X - Head direction
+$0E80,X - Animation counter
+$0EB0,X - Direction
+$0ED0,X - Chase theme throttle
+
+====================================================================================================
+SPRITE 46 @ $05CDFF - BLUE ARCHER
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DE0,X - Head direction
+$0DF0,X - State timer
+$0E00,X - Turn timer
+$0E80,X - Glance timer
+$0EB0,X - Direction
+
+====================================================================================================
+SPRITE 47 @ $05D1BF - GREEN BUSH GUARD
+SPRITE 49 @ $05D1AC - RED BUSH GUARD
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Decremented / zeroed, but unused
+$0DC0,X - Animation step
+$0DE0,X - Head direction
+$0DF0,X - State timer
+$0EB0,X - Direction
+
+====================================================================================================
+SPRITE 48 @ $05CDE1 - RED JAVELIN GUARD
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DE0,X - Head direction
+$0DF0,X - State timer
+$0E00,X - Turn timer
+$0E80,X - Glance timer
+$0EB0,X - Direction
+
+====================================================================================================
+SPRITE 4A @ $05BE0A - BOMB GUARD
+----------------------------------------------------------------------------------------------------
+$0D80,X - Currently tossing flag
+$0DB0,X - Subtype (0: guard | 1: bomb)
+$0DC0,X - Animation step
+$0DE0,X - Head direction
+$0DF0,X - State timer
+$0E80,X - Arm animation
+$0EB0,X - Direction
+
+----------------------------------------------------------------------------------------------------
+SPRITE 4A @ $05BE12 - BOMB
+----------------------------------------------------------------------------------------------------
+$0DB0,X - Subtype (0: guard | 1: bomb)
+$0DC0,X - Animation step
+$0E00,X - Explosion timer
+$0E90,X - Priority override flag
+$0EE0,X - Damage check throttle (used by hidden bonk bombs on spawn)
+
+====================================================================================================
+SPRITE 4B @ $05BCA2 - GREEN KNIFE GUARD
+----------------------------------------------------------------------------------------------------
+$0D80,X - Moving flag
+$0DC0,X - Animation step
+$0DE0,X - Head direction
+$0DF0,X - State timer
+$0E00,X - Animation timer
+$0E80,X - Animation counter
+$0EB0,X - Direction
+
+====================================================================================================
+SPRITE 4C @ $05B8B3 - GELDMAN
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Origin X low
+$0DA0,X - Origin X high
+$0DB0,X - Origin Y low
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0EB0,X - Origin Y high
+
+====================================================================================================
+SPRITE 4D @ $05BA85 - TOPPO
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Origin X low
+$0DA0,X - Origin X high
+$0DB0,X - Origin Y low
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0EB0,X - Origin Y high
+
+====================================================================================================
+SPRITE 4E @ $05B80A - POPO
+SPRITE 4F @ $05B80A - POPO
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Animation counter
+$0DA0,X - Movement mask ($07 for 4E | $0F for 4F)
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE 50 @ $05B648 - CANNONBALL
+----------------------------------------------------------------------------------------------------
+$0D80,X - Size flag (nonzero is big)
+$0DC0,X - Animation step
+$0DF0,X - Despawn throttle
+$0E10,X - Collision throttle
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE 51 @ $05B703 - ARMOS STATUE
+----------------------------------------------------------------------------------------------------
+$0D80,X - Active flag
+$0DF0,X - State timer
+
+====================================================================================================
+SPRITE 52 @ $05995B - KING ZORA
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E10,X - Whirlpool animation timer
+$0E90,X - Purchased flippers flag
+
+====================================================================================================
+SPRITE 53 @ $05A036 - ARMOS KNIGHT
+SPRITE 53 @ $1DEF76 - RED ARMOS KNIGHT
+----------------------------------------------------------------------------------------------------
+$0D80,X - Overlord fealty flag
+$0D90,X - Awake flag
+$0DA0,X - Red armos target X low
+$0DB0,X - Red armos target X high
+$0DC0,X - Explosion animation step
+$0E90,X - Red armos target Y low
+$0EB0,X - Red armos target Y high
+$0ED0,X - Red armos state
+$0FF8   - Remaining knight count
+
+====================================================================================================
+SPRITE 54 @ $05A3A2 - LANMOLAS
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DA0,X - Target X low
+$0DB0,X - Target Y low
+$0DC0,X - Animation step
+$0DE0,X - Emerge origin X low
+$0DF0,X - State timer
+$0E00,X - Emerge delay
+$0E70,X - Emerge origin Y low [repurposed common variable]
+$0E80,X - Manual explosion animation timer
+$0EC0,X - Ascending flag
+$0ED0,X - Z speed index
+$7FF81E,X - Segment visibility flag [repurposes garnish array]
+$7FFC00,X - Segments X low
+$7FFC80,X - Segments X high
+$7FFD00,X - Segments Y low
+$7FFD80,X - Segments Y high
+$7FFE00,X - Used for rubble
+$7FFE80,X - Used for rubble
+$7FFF00,X - Used for rubble
+
+====================================================================================================
+SPRITE 55 @ $05967B - ZORA
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Zora origin X low
+$0DA0,X - Zora origin X high
+$0DB0,X - Zora origin Y low
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E00,X - Fireball collision throttle
+$0E90,X - Subtype (0: zora | x: fireball)
+$0EB0,X - Zora origin Y high
+
+====================================================================================================
+SPRITE 56 @ $059D4A - WALKING ZORA
+----------------------------------------------------------------------------------------------------
+$0DA0,X - State
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E70,X - Cleared but never used
+$0E80,X - Manual animation timer
+$0EB0,X - Target direction
+$0EC0,X - Water ripples flag
+$0ED0,X - Stun timer
+
+====================================================================================================
+SPRITE 57 @ $05956D - DESERT STATUE
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E80,X - Manual movement flip-flop
+$0ED0,X - Manual movement timer
+
+====================================================================================================
+SPRITE 58 @ $0594B5 - CRAB
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - Turning timer
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE 59 @ $05940E - LOST WOODS BIRD
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0E00,X - Movement delay
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE 5A @ $059468 - LOST WOODS SQUIRREL
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+$0DF0,X - Bouncing throttle
+$0E00,X - Movement delay
+
+====================================================================================================
+SPRITE 5B @ $05933F - SPARK CLOCKWISE
+SPRITE 5C @ $05933F - SPARK COUNTERCLOCKWISE
+----------------------------------------------------------------------------------------------------
+$0D80,X - Init flag
+$0DE0,X - Direction
+$0E10,X - Collision throttle
+$0E30,X - Decremented (usually to $FF)
+
+====================================================================================================
+SPRITE 5D @ $058DDE - ROLLER VERTICAL DOWN FIRST
+SPRITE 5E @ $058DDE - ROLLER VERTICAL UP FIRST
+SPRITE 5F @ $058DDE - ROLLER HORIZONTAL RIGHT FIRST
+SPRITE 60 @ $058DDE - ROLLER HORIZONTAL LEFT FIRST
+----------------------------------------------------------------------------------------------------
+$0D80,X - Size (0: short | 1: long)
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - Turn around timer
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE 61 @ $058F54 - BEAMOS
+----------------------------------------------------------------------------------------------------
+$0B6A   - Global laser counter
+$0D80,X - State
+$0DB0,X - Subtype (0: beamos | 1: laser | x: laser splat)
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E00,X - Laser draw delay
+$7FFD80,X - Laser trail subsprite X low
+$7FFE00,X - Laser trail subsprite X high
+$7FFE80,X - Laser trail subsprite Y low
+$7FFF00,X - Laser trail subsprite Y high
+
+====================================================================================================
+SPRITE 62 @ $0588C5 - MASTER SWORD
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Light spawn counter / Manual light animation counter
+$0DB0,X - Incremented but unused
+$0DC0,X - Animation step
+$0DE0,X - Light direction
+$0DF0,X - State timer
+$0E80,X - Subtype
+$0E90,X - Prop despawn throttle
+
+====================================================================================================
+SPRITE 63 @ $058531 - DEBIRANDO PIT
+----------------------------------------------------------------------------------------------------
+Becomes sprite 64 on prep and spawns SPRITE 63 that stays SPRITE 63
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DA0,X - Y drag subpixel
+$0DB0,X - X drag subpixel
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0EB0,X - Parent slot
+
+====================================================================================================
+SPRITE 64 @ $05874D - DEBIRANDO
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E80,X - Manual animation timer
+$0ED0,X - Prevent fireball flag
+
+====================================================================================================
+SPRITE 65 @ $0581FF - ARCHERY GAME
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Subtype
+$0DA0,X - Prize index
+$0DC0,X - Animation step
+$0DF0,X - Drum timer
+$0E00,X - Credits update throttle
+$0E10,X - Arrow sprite stuck timer
+$0E30,X - Arrows remaining (aggressively written to $7EF377)
+$0E80,X - Manual animation timer
+$0EB0,X - Credits remaining
+$0ED0,X - Consecutive hit counter
+
+====================================================================================================
+SPRITE 66 @ $058090 - WALL CANNON VERTICAL LEFT
+SPRITE 67 @ $058090 - WALL CANNON VERTICAL RIGHT
+SPRITE 68 @ $058090 - WALL CANNON HORIZONTAL TOP
+SPRITE 69 @ $058090 - WALL CANNON HORIZONTAL BOTTOM
+----------------------------------------------------------------------------------------------------
+$0D90,X - Direction flip-flop
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - Direction timer
+$0E10,X - Animation timer
+
+====================================================================================================
+SPRITE 6A @ $05B01B - BALL N CHAIN
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Flail angle
+$0DA0,X - Flail spin flip-flop
+$0DC0,X - Animation step
+$0DE0,X - Head direction
+$0DF0,X - State timer
+$0E10,X - Spin timer
+$0E80,X - Manual animation timer
+$0EB0,X - Direction
+
+====================================================================================================
+SPRITE 6B @ $05ABE4 - CANNONBALL
+----------------------------------------------------------------------------------------------------
+$0D80,X - Guard state
+$0D90,X - Guard arm animation
+$0DB0,X - Subtype (0: guard | x: cannonball)
+$0DC0,X - Animation step
+$0DE0,X - Guard direction
+$0DF0,X - State timer
+$0E00,X - Guard turn delay
+$0EB0,X - Guard Head direction
+
+====================================================================================================
+SPRITE 6C @ $05AF75 - MIRROR PORTAL
+----------------------------------------------------------------------------------------------------
+$0D90,X - Allow warp flag
+$0DA0,X - Touched flag
+
+====================================================================================================
+SPRITE 6D @ $05A8B0 - RAT
+----------------------------------------------------------------------------------------------------
+$0D80,X - Moving flag
+$0D90,X - Animation counter
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+
+====================================================================================================
+SPRITE 6E @ $05A973 - ROPE
+----------------------------------------------------------------------------------------------------
+$0D80,X - Moving flag
+$0D90,X - Animation counter
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - Turn delay
+$0E90,X - Falling flag
+$0ED0,X - Speed index offset
+
+====================================================================================================
+SPRITE 6F @ $05AA8B - KEESE
+----------------------------------------------------------------------------------------------------
+$0D80,X - Agitation flag
+$0D90,X - Speed index
+$0DA0,X - Movement flip-flop
+$0DC0,X - Animation step
+$0DF0,X - State timer
+
+====================================================================================================
+SPRITE 70 @ $1DEDD6 - HELMASAUR KING FIREBALL
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E80,X - Manual animation timer
+$0EB0,X - Split movement timer
+
+====================================================================================================
+SPRITE 71 @ $06CBAA - LEEVER
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Speed index
+$0DC0,X - Animation step
+$0E80,X - Manual animation/turn delay timer
+
+====================================================================================================
+SPRITE 72 @ $06C321 - FAIRY POND
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Subtype (0: fairy | x: dust)
+$0DA0,X - Visibility flag
+$0DB0,X - Tossed item index / Dust manual life timer
+$0DC0,X - Tossed item receipt ID / Donation flagging / Animation step
+$0DE0,X - Tossed item value / Donated rupees low byte
+$0DF0,X - State timer
+$0E90,X - Child fairy slot
+$0EB0,X - Upgraded item index / Donation size
+
+====================================================================================================
+SPRITE 73 @ $05DB86 - UNCLE / PRIEST / MANTLE
+----------------------------------------------------------------------------------------------------
+$0D90,X - Subtype (0: uncle | 1: priest | 2: mantle)
+
+----------------------------------------------------------------------------------------------------
+SPRITE 73 @ $05DB9B - UNCLE
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Movement step
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E80,X - Location (0: house | 1: passage)
+$0F10,X - Message throttle
+
+----------------------------------------------------------------------------------------------------
+SPRITE 73 @ $05DB9B - PRIEST
+----------------------------------------------------------------------------------------------------
+$0D80,X - Substate
+$0D90,X - Invisibility flag
+$0DC0,X - Animation step
+$0DE0,X - Head direction
+$0DF0,X - State timer
+$0E10,X - Death timer
+$0E80,X - State
+$0EB0,X - Direction
+$0F10,X - Message throttle
+
+----------------------------------------------------------------------------------------------------
+SPRITE 73 @ $05DB9B - MANTLE
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Sliding timer
+$0DB0,X - Moving
+$0DC0,X - Animation step
+$0DF0,X - Opening timer
+$0E00,X - Contact throttle
+$0E80,X - Contact state
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 74 @ $05E8A2 - RUNNING MAN
+----------------------------------------------------------------------------------------------------
+$0CBA,X - Dust garnish timer (manual) [repurposed common variable] WTF???
+$0D80,X - State
+$0D90,X - Manual running timer
+$0DC0,X - Animation step
+$0DE0,X - Head direction
+$0E30,X - Set to FF and never used?
+$0E80,X - Set to 00 and never used?
+$0EB0,X - Direction
+
+====================================================================================================
+SPRITE 75 @ $05EA71 - BOTTLE MERCHANT
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Too far off-screen flag
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E90,X - Buying item flag (0: not | 01-7F: bee | 80-FF: fish)
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 76 @ $05EC96 - ZELDA
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Movement index
+$0DC0,X - Animation step
+$0DE0,X - Head direction
+$0DF0,X - State timer
+$0E80,X - Mode (0: prison | 1: returning | 2: sanctuary)
+$0EB0,X - Direction
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 78 @ $05F469 - MRS SAHASRAHLA
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE 79 @ $1EDC55 - BEE
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Decaying timer addend
+$0DC0,X - Animation step
+$0DF0,X - Bouncing timer
+$0E90,X - Disturbed bee hive
+$0EB0,X - Good bee flag
+$0F10,X - Catch throttle
+
+====================================================================================================
+SPRITE 7A @ $1ED32A - AGAHNIM
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DB0,X - Target position X low
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E30,X - Attack counter
+$0E80,X - Manual death spin timer
+$0E90,X - Target position Y low
+$0EB0,X - Attack animation step
+$0EC0,X - Clone flag
+$0ED0,X - Shadow speed with manual acceleration
+$0F80,X - Death spin rotation subpixel [repurposed common variable]
+$0F10,X - Death spin rotation [repurposed common variable]
+
+====================================================================================================
+SPRITE 7B @ $1EDA3C - AGAHNIM BALLS
+----------------------------------------------------------------------------------------------------
+$0D90,X - Yellow ball reflected
+$0DA0,X - Subtype (0: yellow | x: blue)
+$0DC0,X - Animation step
+$0DF0,X - Blue ball homing timer
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE 7C @ $1ED293 - GREEN STALFOS
+----------------------------------------------------------------------------------------------------
+$0D90,X - Flags Link facing it, but never used
+$0DA0,X - Speed
+$0DC0,X - Animation step
+$0DE0,X - Direction
+
+====================================================================================================
+SPRITE 7D @ $1ECF41 - BIG SPIKE
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Origin X low
+$0DB0,X - Origin Y low
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - Movement timer
+
+====================================================================================================
+SPRITE 7E @ $1ED014 - FIREBAR CLOCKWISE
+SPRITE 7E @ $1ED014 - FIREBAR COUNTERCLOCKWISE
+----------------------------------------------------------------------------------------------------
+$0D90,X - Angle low
+$0DA0,X - Angle high
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE 80 @ $1ED1CB - FIRESNAKE
+----------------------------------------------------------------------------------------------------
+$0D90,X - Unused kill flag
+$0DC0,X - Animation step
+$0DE0,X - Direction
+
+====================================================================================================
+SPRITE 81 @ $1ECBFC - HOVER
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE 82 @ $1ECB91 - ANTIFAIRY CIRCLE
+----------------------------------------------------------------------------------------------------
+$0D90,X - X speed flip-flop
+$0DA0,X - Y speed flip-flop
+$0DC0,X - Animation step
+
+====================================================================================================
+SPRITE 83 @ $1EC795 - GREEN EYEGORE / GREEN MIMIC
+SPRITE 84 @ $1EC795 - RED EYEGORE / RED MIMIC
+----------------------------------------------------------------------------------------------------
+$0D80,X - Eyegore state
+$0D90,X - Mimic manual moving timer
+$0DA0,X - Mimic flag
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - Eyegore state timer
+$0E00,X - Mimic shoot timer
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE 85 @ $1EC379 - YELLOW STALFOS
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Initialization flag
+$0DA0,X - Head X offset
+$0DB0,X - Head Y offset
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0EB0,X - Head direction
+
+====================================================================================================
+SPRITE 86 @ $1EC0FD - KODONGO
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Reset but never used
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E30,X - Decremented (usually to $FF)
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE 87 @ $1EC26E - KODONGO FIRE
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+$0DF0,X - Lingering flame timer
+
+====================================================================================================
+SPRITE 88 @ $1EBE78 - MOTHULA
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Z speed flip-flop
+$0DB0,X - Movement counter; target Link every 7 moves
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E80,X - Manual animation timer
+$0EB0,X - Manual spike timer
+$0ED0,X - Manual attack timer
+$0EE0,X - Vulnerability delay
+
+====================================================================================================
+SPRITE 89 @ $1EBB3C - MOTHULABEAM
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+$0DF0,X - Collision throttle
+
+====================================================================================================
+SPRITE 8A @ $1EBCE2 - SPIKE BLOCK
+----------------------------------------------------------------------------------------------------
+$0D80,X - Mothula block state
+$0D90,X - Mothula block origin X low
+$0DA0,X - Mothula block origin Y low
+$0DE0,X - Mothula block direction
+$0DF0,X - Normal spike collision throttle / Mothula block state timer
+$0E00,X - Mothula block collision throttle
+$0E90,X - Mothula block flag
+
+====================================================================================================
+SPRITE 8B @ $1EB9A3 - GIBDO
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Target direction
+$0DA0,X - Manual animation timer
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E80,X - Animation counter
+
+====================================================================================================
+SPRITE 8C @ $1EB42D - ARRGHUS
+----------------------------------------------------------------------------------------------------
+$0B08 - Arrghi angle low
+$0B09 - Arrghi angle high
+$0B0A - Arrghi radius
+$0B0B - Movement counter; jump every 4 moves
+$0B0C - Arrghi rotation speed
+$0D80,X - State
+$0D90,X - Arrghi drift X
+$0DA0,X - Arrghi drift Y
+$0DC0,X - Animation step
+$0DE0,X - Target Y speed
+$0DF0,X - State timer
+$0E80,X - Manual animation timer
+$0EB0,X - Target X speed
+$0ED0,X - Animation counter
+
+====================================================================================================
+SPRITE 8D @ $1EB8BE - ARRGHI
+----------------------------------------------------------------------------------------------------
+$0B0F,X - Desired position X low
+$0B1F,X - Desired position X high
+$0B2F,X - Desired position Y low
+$0B3F,X - Desired position Y high
+$0D80,X - Latched to Arrghus flag
+$0DA0,X - Drag flag
+$0DC0,X - Animation step
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE 8E @ $1EB269 - TERRORPIN
+----------------------------------------------------------------------------------------------------
+$0DA0,X - Mode
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0E10,X - Invulnerability timer
+$0E80,X - Manual animation timer
+$0EB0,X - Cleared but unused
+$0ED0,X - Faster animation flag
+$0F10,X - Turn delay
+
+====================================================================================================
+SPRITE 8F @ $1EAFFC - BLOB
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DB0,X - High priority flag
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E00,X - Target Link throttle
+$0E10,X - Movement timer
+$0E80,X - Manual animation counter
+$0E90,X - Die to tile collision flag (set by overlord)
+$0EB0,X - Movement timer target
+$0ED0,X - Manual movement timer
+$0F10,X - Low priority draw timer
+
+====================================================================================================
+SPRITE 90 @ $1EAEA4 - WALLMASTER
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Grabbing Link flag
+$0DC0,X - Animation step
+$0DF0,X - State timer
+
+====================================================================================================
+SPRITE 91 @ $1EAAA7 - STALFOS KNIGHT
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DA0,X - Scan timer target
+$0DB0,X - Head animation step
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E00,X - Jump throttle
+$0EB0,X - Head direction
+
+====================================================================================================
+SPRITE 92 @ $1E8039 - HELMASAUR KING
+----------------------------------------------------------------------------------------------------
+$0B08,Y - Leg Y offset
+$0B0C   - Eyes animation step
+$0B0D,Y - Tail segment X offset
+$0B1D,Y - Tail segment Y offset
+$0B2D   - Tail rotation low
+$0B2E   - Tail rotation high
+$0B2F   - Tail swing multiplier
+$0B30   - Tail swing momentum
+$0B31   - Tail swing speed low
+$0B32   - Tail swing speed high
+$0B33   - Tail segment count
+$0D80,X - State
+$0DB0,X - Phase / Bit 7 set means mask debris
+$0DC0,X - Animation step
+$0DE0,X - Tail swing flip-flop
+$0DF0,X - State timer
+$0E00,X - Tail swipe timer / Mask debris flip timer
+$0E10,X - Mouth animation timer
+$0E30,X - Movement counter; attacks every 4 moves
+$0E80,X - Manual legs animation timer
+$0E90,X - Previous frame's phase
+$0EB0,X - Tail swipe direction
+$0EC0,X - Tail swing mode
+$0EE0,X - Tail swipe delay
+$0F10,X - Bomb damage throttle
+
+====================================================================================================
+SPRITE 93 @ $1EA982 - BUMPER
+----------------------------------------------------------------------------------------------------
+$0DF0,X - Boing timer
+
+====================================================================================================
+SPRITE 94 @ $1EA742 - PIROGUSU
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Animation counter
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E00,X - Splash timer
+$0E90,X - Subtype (0: pirogusu | x: flying tile)
+
+----------------------------------------------------------------------------------------------------
+SPRITE 94 @ $1EBBB3 - TILE
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0E80,X - Manual animation timer
+$0E90,X - Subtype (0: pirogusu | x: flying tile)
+
+====================================================================================================
+SPRITE 95 @ $1EA541 - LASER EYE LEFT
+SPRITE 96 @ $1EA541 - LASER EYE RIGHT
+SPRITE 97 @ $1EA541 - LASER EYE TOP
+SPRITE 98 @ $1EA541 - LASER EYE BOTTOM
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Subtype (0: eye | 1: laser beam)
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - Laser timer / Laser beam collision throttle
+$0EB0,X - Link must be facing flag
+$0F10,X - Blink timer
+
+====================================================================================================
+SPRITE 99 @ $1EA196 - PENGATOR
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Animation flip-flop
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+
+====================================================================================================
+SPRITE 9A @ $1E9E7B - KYAMERON
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - X coordinate origin low
+$0DA0,X - X coordinate origin high
+$0DB0,X - Y coordinate origin low
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E80,X - Manual animation timer
+$0EB0,X - Y coordinate origin high
+$0EC0,X - Ricochet counter; can bounce 3 times
+
+====================================================================================================
+SPRITE 9B @ $1E9D1B - WIZZROBE / WIZZROBE BEAM
+----------------------------------------------------------------------------------------------------
+$0D80,X - State / Unused harmlessness flag for beams
+$0DA0,X - Die when disappearing flag (set by overlord)
+$0DB0,X - Subtype (0: wizzrobe | 1: wizzrobe beam)
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E80,X - Wizzrobe beam increments but doesn't use
+
+====================================================================================================
+SPRITE 9C @ $1E9BD0 - ZORO
+----------------------------------------------------------------------------------------------------
+$0DB0,X - Initialization flag
+$0DC0,X - Animation step
+$0DF0,X - Collision throttle
+$0E80,X - Manual animation timer
+$0E90,X - Subtype (0: babasu | 1: zoro)
+
+====================================================================================================
+SPRITE 9C @ $1E9C6B - BABASU
+SPRITE 9D @ $1E9C6B - BABASU
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E90,X - Subtype (0: babasu | 1: zoro)
+
+====================================================================================================
+SPRITE 9E @ $1E995B - HAUNTED GROVE OSTRITCH
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Animation counter
+$0DC0,X - Animation step
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE 9F @ $1E9A6D - HAUNTED GROVE RABBIT
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Animation counter
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE A0 @ $1E9AEC - HAUNTED GROVE BIRD
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE A1 @ $1E981D - FREEZOR
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E00,X - Sparkle timer
+
+====================================================================================================
+SPRITE A2 @ $1E9518 - KHOLDSTARE
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Eyeball direction
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E80,X - Manual animation timer
+$0F80,X - Target Y speed [repurposed common variable]9
+$0F90,X - Target Y speed [repurposed common variable]
+
+====================================================================================================
+SPRITE A3 @ $1E9460 - KHOLDSTARE SHELL
+----------------------------------------------------------------------------------------------------
+$0D80,X - Manual melting timer
+
+====================================================================================================
+SPRITE A4 @ $1E9710 - FALLING ICE
+----------------------------------------------------------------------------------------------------
+$0D80,X - Subsubtype (0: falling ice | x: ice shard)
+$0DB0,X - Subtype (0: generator | x: ice ball)
+$0DC0,X - Animation step
+$0DF0,X - Falling timer
+
+====================================================================================================
+SPRITE A5 @ $1E919F - BLUE ZAZAK
+SPRITE A6 @ $1E919F - RED ZAZAK
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DA0,X - Subtype (0: zazak | x: phlegm)
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E00,X - Animation timer
+$0E80,X - Bone thrower flag (shared stalfos code)
+$0E80,X - Animation counter
+$0EB0,X - Head direction
+$0ED0,X - Manual animation timer
+$0EE0,X - Bone toss timer (shared stalfos code)
+
+====================================================================================================
+SPRITE A7 @ $1E906C - STALFOS
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Subtype (0: stalfos | x: bone)
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E00,X - Animation timer (unused; shared zazak code)
+$0E10,X - Invisibility timer
+$0E80,X - Bone thrower flag (shared stalfos code)
+$0E80,X - Animation counter
+$0E90,X - Mode (0: normal | x: invisible)
+$0EB0,X - Head direction
+$0ED0,X - Manual animation timer
+$0EE0,X - Bone toss timer
+
+====================================================================================================
+SPRITE A8 @ $1E8DD2 - GREEN ZIRRO
+SPRITE A9 @ $1E8DD2 - BLUE ZIRRO
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Subtype (0: zirro | x: bomb)
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E00,X - Strafe delay
+$0E30,X - Set to FE but never used
+$0E80,X - Manual animation timer
+$0ED0,X - Z speed flip-flop
+
+====================================================================================================
+SPRITE AA @ $1E8BBF - PIKIT
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Tongue X offset
+$0DA0,X - Tongue Y offset
+$0DB0,X - Movement counter; target Link every 4 moves
+$0DC0,X - Animation step
+$0DE0,X - Tongue direction
+$0DF0,X - State timer
+$0E30,X - Stolen shield level
+$0E80,X - Manual animation timer
+$0E90,X - Stolen item index
+$0ED0,X - Stolen item graphics index
+
+====================================================================================================
+SPRITE AB @ $1ECDFD - CRYSTAL MAIDEN
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Sparkle ancilla slot to copy
+$0DC0,X - Animation step
+$0E90,X - Speech flip-flop
+
+====================================================================================================
+SPRITE AC @ $1EF509 - APPLE
+----------------------------------------------------------------------------------------------------
+$0D80,X - Subtype (0: in tree | x: apple)
+$0D90,X - Manual existence timer
+$0E90,X - Release flag
+
+====================================================================================================
+SPRITE AD @ $1EE98C - OLD MAN
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DE0,X - Head direction
+$0E80,X - Mode (0: lost | 1: returning | 2: home)
+$0EB0,X - Direction
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE AE @ $1EFB72 - PIPE DOWN
+SPRITE AF @ $1EFB72 - PIPE UP
+SPRITE B0 @ $1EFB72 - PIPE RIGHT
+SPRITE B1 @ $1EFB72 - PIPE LEFT
+----------------------------------------------------------------------------------------------------
+$0D90,X - Manual movement timer
+$0DC0,X - State
+$0DE0,X - Direction
+$0E00,X - Movement delay
+$0E90,X - Tile type hit
+$0EB0,X - Previous direction
+
+====================================================================================================
+SPRITE B2 @ $1EDE5D - GOOD BEE
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Set to $40 when released but never used
+$0DA0,X - Attack counter
+$0DC0,X - Animation step
+$0E90,X - Disturbed bee hive flag
+$0EB0,X - Good bee flag
+$0F10,X - Catch throttle
+
+====================================================================================================
+SPRITE B3 @ $1EE03E - PEDESTAL PLAQUE
+----------------------------------------------------------------------------------------------------
+[nothing]
+
+====================================================================================================
+SPRITE B4 @ $1EE0D7 - PURPLE CHEST
+----------------------------------------------------------------------------------------------------
+$0D80,X - Become follower flag
+
+====================================================================================================
+SPRITE B5 @ $1EE10B - BOMB SHOP
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E80,X - Subtype
+$0E90,X - Manual animation timer
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE B6 @ $1EE2E9 - KIKI
+----------------------------------------------------------------------------------------------------
+$0D80,X - Substate
+$0D90,X - Cutscene animation step
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E00,X - Cutscene step timer
+$0E80,X - State
+
+====================================================================================================
+SPRITE B7 @ $1EE8B0 - BLIND MAIDEN
+----------------------------------------------------------------------------------------------------
+$0D80,X - Become follower flag
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0EB0,X - Direction
+
+====================================================================================================
+SPRITE B8 @ $1EEAE1 - DIALOGUE TESTER
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Message ID low
+$0DA0,X - Message ID high
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE B9 @ 1EEB2D - BULLY AND PINKBALL
+----------------------------------------------------------------------------------------------------
+$0D80,X - Bully state
+$0D90,X - Pink ball X speed cache
+$0DA0,X - Pink ball Y speed cache
+$0DB0,X -
+$0DC0,X - Animation step
+$0DE0,X - Bully direction
+$0DF0,X - Bully state timer
+$0E00,X -
+$0E10,X -
+$0E30,X -
+$0E80,X - Subtype
+$0E90,X - Kicked flag
+$0EB0,X - Pink ball upside down flip-flop / Pink ball sprite slot
+$0EC0,X -
+$0ED0,X -
+$0EE0,X -
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE BA @ $1EEE54 - WHIRLPOOL / CASTLE WARP
+----------------------------------------------------------------------------------------------------
+$0D90,X - Contact flag
+$0DC0,X - Animation step (technically always 0)
+
+====================================================================================================
+SPRITE BB @ $1EEEE3 - SHOPKEEPER
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0E80,X - Subtype
+$0EB0,X - Direction
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE BC @ $1EF5F7 - DRUNKARD
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+$0DF0,X - Animation timer
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE BD @ $1DE4C8 - VITREOUS
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Manual lightning timer
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E80,X - Manual minion sic timer
+$0ED0,X - Minion count
+$0F10,X - Lightning animation throttle
+
+====================================================================================================
+SPRITE BE @ $1DE773 - VITREOUS EYE
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - X coordinate origin low
+$0DA0,X - X coordinate origin high
+$0DB0,X - Y coordinate origin low
+$0DC0,X - Animation step
+$0DE0,X - Y coordinate origin high
+$0E30,X - Target coordinate Y high
+$0E80,X - Manual animation timer
+$0EB0,X - Target coordinate X high
+$0EC0,X - Target coordinate Y low
+$0ED0,X - Target coordinate X low
+
+====================================================================================================
+SPRITE BF @ $1DE3ED - LIGHTNING
+----------------------------------------------------------------------------------------------------
+$0D90,X - Offset index
+$0DC0,X - Animation step
+$0DF0,X - Timer
+
+====================================================================================================
+SPRITE C0 @ $1DDF49 - CATFISH
+----------------------------------------------------------------------------------------------------
+$0D80,X - State / item bounce counter
+$0D90,X - Subtype (00: catfish | 01-7F: tossed item+receipt ID | 80-FF: splash)
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E80,X - Manual animation timer
+$0EE0,X - Tossed item high priority allocation timer
+
+====================================================================================================
+SPRITE C1 @ $1DD234 - CUTSCENE AGAHNIM
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Subtype (0: Agahnim | 1: Zelda)
+$0DA0,X - Manual animation timer
+$0DB0,X - Agahnim draw (0: real | x: afterimage)
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E30,X - Spell animation object counter
+$0E80,X - Spell animation counter
+$0F10,X - Finalization throttle
+
+====================================================================================================
+SPRITE C2 @ $1DCFCB - BOULDER / SHRAPNEL
+----------------------------------------------------------------------------------------------------
+Subtype is determined by $1B
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Shrapnel animation step
+$0DE0,X - Direction
+$0E80,X - Manual animation stepper
+
+====================================================================================================
+SPRITE C3 @ $1DCCE1 - GIBO
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Split flag
+$0DA0,X - Subtype (0: body | x: nucleus)
+$0DB0,X - Split counter; target Link every 3 splits
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E00,X - Nucleus flash timer
+$0E80,X - Manual nucleus animation timer
+$0EB0,X - Nucleus slot
+$0EC0,X - Manual animation timer
+$0ED0,X - Body health I/O; nucleus collision counter
+
+====================================================================================================
+SPRITE C4 @ $1DC8D8 - THIEF
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DE0,X - Body direction
+$0DF0,X - State timer
+$0E80,X - Manual animation timer
+$0EB0,X - Head direction
+
+====================================================================================================
+SPRITE C5 @ $1DC7EB - MEDUSA / POE IN GRAVE
+----------------------------------------------------------------------------------------------------
+Subtype is determined by $1B
+----------------------------------------------------------------------------------------------------
+$0E30,X - Set to FF every frame when poe
+$0E80,X - Manual shot timer
+
+====================================================================================================
+SPRITE C6 @ $1DC869 - YOMO MEDUSA
+----------------------------------------------------------------------------------------------------
+$0DF0,X - Shoot throttle
+
+====================================================================================================
+SPRITE C7 @ $1DC64F - POKEY
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Segment counter
+$0DA0,X - Segment spacing
+$0DB0,X - Subtype (0: pokey | x: disembodied segment)
+$0DC0,X - Segment animation step
+$0DF0,X - State timer
+$0ED0,X - Collision counter
+
+====================================================================================================
+SPRITE C8 @ $1DC414 - BIG FAIRY
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Fairy spawn cloud flag / cloud dissipate delay (weirdly coded)
+$0DC0,X - Animation step
+$0E10,X - Disappear delay timer
+$0E80,X - Fairy sparkle manual sparkle spawn timer / cloud manual animation timer
+$0EB0,X - Subtype (0: fairy | x: cloud)
+$0ED0,X - Fairy manual animation timer
+
+====================================================================================================
+SPRITE C9 @ $1DC275 - TEKTITE
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DA0,X - Movement counter; target Link every 4 moves
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E00,X - Draw override timer
+$0EC0,X - Subtype (0: tektite | x: ganon object)
+$0ED0,X - Collision counter
+
+====================================================================================================
+SPRITE C9 @ $1D88BC - PHANTOM GANON
+SPRITE C9 @ $1D890E - GANON CUTSCENE BAT
+SPRITE C9 @ $1D8AB6 - TRIDENT
+SPRITE C9 @ $1D8B49 - TRAILING FIRE BAT
+SPRITE C9 @ $1D8B52 - SPIRALING FIRE BAT
+SPRITE C9 @ $1D8BD7 - LAUNCHED FIRE BAT
+----------------------------------------------------------------------------------------------------
+$0B10,X - Bat choreographed coordinate X low
+$0B20,X - Bat choreographed coordinate X high
+$0B30,X - Bat choreographed coordinate Y low
+$0B40,X - Bat choreographed coordinate Y high
+$0D80,X - State
+$0D90,X - Fire bat circle center X low
+$0DA0,X - Fire bat circle center X high
+$0DB0,X - Fire bat circle center Y low
+$0DC0,X - Animation step
+$0DE0,X - Speed Y index for bats
+$0DF0,X - State timer
+$0E00,X - Animation delay
+$0E80,X - Manual timer for animation / garnish
+$0E90,X - Fire bat circle center Y high
+$0EB0,X - Speed X index for bats
+$0EC0,X - Subtype (1: phantom ganon | 2: trident | 3: spiral bat | 4: launched bat | 5: trailer bat)
+$0ED0,X - Trident spin timer
+
+====================================================================================================
+SPRITE CA @ $1DBE7D - CHAIN CHOMP
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - X coordinate origin low
+$0DA0,X - X coordinate origin high
+$0DB0,X - Y coordinate origin low
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E80,X - Movement counter; lunges at Link every 4 moves
+$0EC0,X - Leash taut flag
+$0ED0,X - Y coordinate origin high
+$7FFC00,X - Chain segments
+$7FFD00,X - Chain segments
+
+====================================================================================================
+SPRITE CB @ $1DB0CA - TRINEXX ROCK HEAD
+----------------------------------------------------------------------------------------------------
+$0B08 - Target coordinate X low
+$0B09 - Target coordinate Y low
+$0B0A - Tail wag index
+$0B0E - Manual state timer
+$0B0F - Tail vertical offset
+$0B10 - Phase (0: first | 1: snek)
+$0D80,X - State
+$0D90,X - X coordinate origin low
+$0DA0,X - X coordinate origin high
+$0DB0,X - Y coordinate origin low
+$0DC0,X - Animation step
+$0DE0,X - Snek movement index
+$0DF0,X - State timer
+$0E00,X - Snek mode timer
+$0E30,X - Target location; bit 7 is speed of movement
+$0E80,X - Manual animation timer
+$0EA0,X - Unused timer / flag
+$0EB0,X - Drawing flag
+$0EC0,X - Movement counter / Tail segment count
+$0ED0,X - Y coordinate origin high
+$7FFC00,X - X low of segments
+$7FFC80,X - X high of segments
+$7FFD00,X - Y low of segments
+$7FFD80,X - Y high of segments
+
+====================================================================================================
+SPRITE CC @ $1DB897 - TRINEXX FIRE HEAD
+SPRITE CD @ $1DB89F - TRINEXX ICE HEAD
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Adjusted origin X low
+$0DA0,X - Adjusted origin X high
+$0DB0,X - Adjusted origin Y low
+$0DC0,X - Animation step
+$0DE0,X - Head position
+$0DF0,X - State timer
+$0E30,X - Mouth height
+$0E80,X - Explosion counter
+$0E90,X - Subtype (0: head | x: breath)
+$0ED0,X - Adjusted origin Y high
+
+====================================================================================================
+SPRITE CE @ $1DA263 - BLIND
+----------------------------------------------------------------------------------------------------
+$0B58,X - Laser cooldown [repurposed common variable]
+$0B69   - Head spin timer
+$0D80,X - Laser flag (seems unused?)
+$0D90,X - Subtype
+$0DA0,X - Blind Y speed flip-flop
+$0DB0,X - State
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E00,X - Halt for laser timer
+$0E10,X - Undress timer
+$0E30,X - Flurry rotation init
+$0E70,X - Flash timer [repurposed common variable]
+$0E80,X - Manual animation timer / state timer throttle flip-flop
+$0E90,X - Head turn timer
+$0EB0,X - Head direction / Laser animation counter
+$0EC0,X - Flying head Y direction flop-flop
+$0ED0,X - Blind movement counter and X speed flip-flop / Flying head X speed flip-flop
+$0F10,X - Invulnerability throttle
+$0F90,X - Blind head shot counter; aim at Link every 5 shots [repurposed common variable]
+
+====================================================================================================
+SPRITE CF @ $1D9CB0 - SWAMOLA
+----------------------------------------------------------------------------------------------------
+$0D80,X - State (bit 7: ripples)
+$0D90,X - X coordinate origin low
+$0DA0,X - X coordinate origin high
+$0DB0,X - Y coordinate origin low
+$0DC0,X - Animation step
+$0DE0,X - Target coordinates index
+$0DF0,X - State timer
+$0E80,X - Manual animation timer / Segment cycler
+$0EB0,X - Y coordinate origin high
+$7FFA5C,X - Segments X low
+$7FFB1C,X - Segments X high
+$7FFBDC,X - Segments Y low
+$7FFC9C,X - Segments Y high
+$7FFD5C,X - Target coordinate X low
+$7FFD62,X - Target coordinate X high
+$7FFD68,X - Target coordinate Y low
+$7FFD6E,X - Target coordinate Y high
+
+====================================================================================================
+SPRITE D0 @ $1D866A - LYNEL
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - X coordinate origin low (unused)
+$0DA0,X - X coordinate origin high (unused)
+$0DB0,X - Y coordinate origin low (unused)
+$0DC0,X - Animation step
+$0DE0,X - Direction
+$0DF0,X - State timer
+$0E80,X - Manual animation timer
+$0E90,X - Y coordinate origin high (unused)
+
+====================================================================================================
+SPRITE D1 @ $1D85E0 - BUNNYBEAM
+----------------------------------------------------------------------------------------------------
+Subtype is determined by $1B
+----------------------------------------------------------------------------------------------------
+$0D80,X - State (0: under object | x: active)
+$0DC0,X - Animation step
+$0DF0,X - State timer
+----------------------------------------------------------------------------------------------------
+SPRITE D1 @ $1D8531 - CHIMNEY SMOKE
+SPRITE D1 @ $1D859C - CHIMNEY
+----------------------------------------------------------------------------------------------------
+$0D80,X - Subtype (0: spawner | 1: smoke)
+$0DC0,X - Animation step
+$0DE0,X - Drift direction flip-flop
+$0DF0,X - Spawn timer
+$0E80,X - Manual shake timer
+
+====================================================================================================
+SPRITE D2 @ $1D8235 - FLOPPING FISH
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Gift flag (0: no rupee | x: give rupee) / Animation index
+$0DC0,X - Animation step
+$0DE0,X - Wiggle flip-flop
+$0DF0,X - State timer
+$0E80,X - Manual animation timer
+$0ED0,X - Collision counter
+
+====================================================================================================
+SPRITE D3 @ $1D8129 - STAL
+----------------------------------------------------------------------------------------------------
+$0D80,X - State (0: dormant | 1: active)
+$0DC0,X - Animation step
+$0DF0,X - Wake timer
+$0E80,X - Manual animation timer
+
+====================================================================================================
+SPRITE D4 @ $1D8099 - LANDMINE
+----------------------------------------------------------------------------------------------------
+$0DF0,X - Explosion timer
+
+====================================================================================================
+SPRITE D5 @ $1DFC38 - DIGGING GAME GUY
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E00,X - Shimmy timer
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE D6 @ $1D8EB4 - GANON
+SPRITE D7 @ $1D8EB4 - GANON
+----------------------------------------------------------------------------------------------------
+$0B08   - Circle low
+$0B09   - Circle high
+$0B0A   - Circle low
+$0B10,X - Bat choreographed coordinate X low
+$0B20,X - Bat choreographed coordinate X high
+$0B30,X - Bat choreographed coordinate Y low
+$0B40,X - Bat choreographed coordinate Y high
+$0D80,X - State (bit 7: dying)
+$0DC0,X - Animation step
+$0DE0,X - Direction (0: down | 1: up)
+$0DF0,X - State timer
+$0E00,X - Cringe timer
+$0E10,X - Darkness timer
+$0E30,X - Warp location
+$0EB0,X - Head direction
+$0EC0,X - Stomp counter
+$0ED0,X - Trident timer
+$0F10,X - Animation delay timer
+
+====================================================================================================
+SPRITE D8 @ $06CEC8 - HEART
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X -
+$0DA0,X - Ancilla drag slot minus 1
+$0DB0,X -
+$0DC0,X - Animation step
+$0DE0,X - Drift direction flip-flop
+$0DF0,X - State timer
+$0E00,X -
+$0E10,X - High priority draw timer
+$0E30,X -
+$0E80,X -
+$0E90,X - Hidden flag (set to 0 by bonks / rumbling)
+$0EB0,X -
+$0EC0,X -
+$0ED0,X -
+$0EE0,X - (Set to $30 by rumbling)
+$0F10,X -
+
+====================================================================================================
+SPRITE D9 @ $06D052 - GREEN RUPEE
+SPRITE DA @ $06D052 - BLUE RUPEE
+SPRITE DB @ $06D052 - RED RUPEE
+SPRITE DC @ $06D052 - BOMB REFILL 1
+SPRITE DD @ $06D052 - BOMB REFILL 4
+SPRITE DE @ $06D052 - BOMB REFILL 8
+SPRITE DF @ $06D052 - SMALL MAGIC DECANTER
+SPRITE E0 @ $06D052 - LARGE MAGIC DECANTER
+SPRITE E1 @ $06D052 - ARROW REFILL 5
+SPRITE E2 @ $06D052 - ARROW REFILL 10
+SPRITE E6 @ $06D052 - STOLEN SHIELD
+----------------------------------------------------------------------------------------------------
+$0B58,X - Manual blink timer [repurposed common variable]
+$0DA0,X - Ancilla drag slot minus 1
+$0DC0,X - Animation step
+$0E10,X - High priority draw timer
+$0E30,X - Shield level / Set copies dropper's $0BC0,X (only used by keys)
+$0E90,X - Hidden flag (set to 0 by bonks / rumbling)
+$0EB0,X - Arrow quantity (only for arrows)
+$0EE0,X - Set to $30 by rumbling (unused)
+$0F10,X - Collection throttle
+
+====================================================================================================
+SPRITE E3 @ $06CF9C - FAIRY
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0DA0,X - Ancilla drag slot minus 1
+$0DC0,X - Animation step
+$0E10,X - High priority draw timer
+$0E90,X - Hidden flag (set to 0 by bonks / rumbling)
+$0EE0,X - Set to $30 by rumbling (unused)
+$0F10,X - Capture cooldown / Collection throttle
+
+====================================================================================================
+SPRITE E4 @ $06D03A - SMALL KEY
+SPRITE E5 @ $06D03A - BIG KEY
+----------------------------------------------------------------------------------------------------
+$0CBA,X - Key index [repurposed common variable]
+$0DA0,X - Ancilla drag slot minus 1
+$0DC0,X - Animation step
+$0E10,X - High priority draw timer
+$0E30,X - Prepped with $FF or set by dropper to write $0BC0,X to control sprite deaths
+$0E90,X - Hidden flag (set to 0 by bonks / rumbling)
+$0EE0,X - Set to $30 by rumbling (unused)
+$0F10,X - Collection throttle
+
+====================================================================================================
+SPRITE E7 @ $05EE70 - MUSHROOM
+----------------------------------------------------------------------------------------------------
+$0DC0,X - Animation step
+
+====================================================================================================
+SPRITE E8 @ $05EEA7 - FAKE MASTER SWORD
+----------------------------------------------------------------------------------------------------
+$0DB0,X - Prevent message flag
+
+====================================================================================================
+SPRITE E9 @ $05F62B - MAGICS HOP ASSISTANT
+----------------------------------------------------------------------------------------------------
+$0D80,X - Assistant healing flag
+$0DC0,X - Animation step
+$0DF0,X - State timer / Purchase cooldown
+$0E80,X - Subtype
+$0F10,X - Message throttle
+
+====================================================================================================
+SPRITE EA @ $05EF3F - HEART CONTAINER
+----------------------------------------------------------------------------------------------------
+$0D90,X - Item given (0: sanc heart | x: boss heart) ; it's never 0 though
+$0DC0,X - Animation step
+$0E30,X - Water splash flag (only in room 0006)
+$0ED0,X - Graphics initialization flag
+
+====================================================================================================
+SPRITE EB @ $05F018 - HEART PIECE
+----------------------------------------------------------------------------------------------------
+$0D80,X - Initialization flag
+$0DC0,X - Animation step
+$0F10,X - Collection throttle
+
+====================================================================================================
+SPRITE EC @ $06AAE8 - THROWN ITEM
+----------------------------------------------------------------------------------------------------
+$0DB0,X - Subtype
+$0DC0,X - Animation step
+$0E90,X - Tile type
+$0F10,X - Damage check throttle
+
+====================================================================================================
+SPRITE ED @ $1EF6A1 - SOMARIA PLATFORM
+SPRITE EF @ $1EF6A1 - UNUSED SOMARIA PLATFORM
+SPRITE F0 @ $1EF6A1 - UNUSED SOMARIA PLATFORM
+SPRITE F1 @ $1EF6A1 - UNUSED SOMARIA PLATFORM
+----------------------------------------------------------------------------------------------------
+$0D80,X - Junction flag
+$0D90,X - Manual movement timer
+$0DB0,X - On platform flag
+$0DC0,X - State
+$0DE0,X - Direction
+$0E00,X - Movement delay
+$0E90,X - Tile type hit
+$0EB0,X - Previous direction
+$0F10,X - Poof timer
+
+====================================================================================================
+SPRITE EE @ $1AFC31 - CASTLE MANTLE
+----------------------------------------------------------------------------------------------------
+$0E80,X - Subpixel advance flip-flop
+$0ED0,X - Pushing subpixel
+
+====================================================================================================
+SPRITE F2 @ $05F296 - MEDALLION TABLET
+----------------------------------------------------------------------------------------------------
+$0D80,X - State
+$0D90,X - Contacting Link flag / Dust animation counter
+$0DC0,X - Animation step
+$0DF0,X - State timer
+$0E80,X - Subtype (0: tablet | 1: dust)
+
+====================================================================================================

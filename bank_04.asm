@@ -4465,7 +4465,7 @@ HandlePegPuzzles:
 ; Are we on the LW Turtle Rock portal screen?
 |04E7A7| LDA.b $8A
 |04E7A9| CMP.w #$0007 ; OW 07
-|04E7AC| BNE HandleStakeField
+|04E7AC| BNE HandleStakeGarden
 
 |04E7AE| LDA.l $7EF287
 |04E7B2| AND.w #$0020
@@ -4527,7 +4527,7 @@ HandlePegPuzzles:
 
 ;===================================================================================================
 
-HandleStakeField:
+HandleStakeGarden:
 ; Are we on the hammer peg field screen?
 |04E804| CMP.w #$0062 ; OW 62
 |04E807| BNE .exit

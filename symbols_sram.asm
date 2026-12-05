@@ -6,11 +6,11 @@
 ; The main location is what gets brought down to WRAM at $7E:F000.
 ; The mirrors are used if an invalid checksum is found on the main copy.
 ; If both are invalid, the file is deleted.
-;
+;===================================================================================================
 ; Use of unused SRAM is not recommended for general purpose memory
 ; As it will be kept across game sessions
 ;===================================================================================================
-; The following ASCII art is included because MathOnNapkins likes it:
+; The following ASCII art is included because MathOnNapkins likes it, and I owe him a lot:
 ;---------------------------------------------------------------------------------------------------
 ;                                                                                                   
 ;             /\/\/\/  ||\\\\ ||     |||\\      /\       ||||||||||||       /\                      
@@ -46,10 +46,10 @@ FREESRAM        = $701E00
 SRAMOFF         = $701FFE
 
 ;===================================================================================================
-; Documention is for WRAM, as SRAM is not directly accessed except when
-; verifying the file
-; loading/saving
-; Do note that the offset into any particular block of save is data is
+; Documentation is for WRAM, as SRAM is not directly accessed except when
+;  - verifying the file
+;  - loading/saving
+; Do note that the offset into any particular block of save data is
 ; just equal to the bottom 3 nibbles of the WRAM address.
 ;   e.g. $7E:F340 is an offset of +$0340 into the block
 ;===================================================================================================
@@ -964,8 +964,8 @@ GAMESPLAYED     = $7EF401
 ; Big unused block
 UNUSED_7EF403   = $7EF403
 
-; Inverse checksum for save file
-SAVEICKSML      = $7EF4FE
-SAVEICKSMH      = $7EF4FF
+; Checksum complement for save file
+SAVECKSML       = $7EF4FE
+SAVECKSMH       = $7EF4FF
 
 ;===================================================================================================

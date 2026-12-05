@@ -3728,7 +3728,7 @@ DrawLink:
 |0DA325| LSR A
 |0DA326| TAX
 
-|0DA327| LDA.l LinkSwimming_anim_offset,X
+|0DA327| LDA.l SwimAnimationStep,X
 |0DA32B| STA.b $02
 
 |0DA32D| BRL ContinueDrawingLink
@@ -3763,14 +3763,14 @@ DrawLink:
 |0DA34E| LDY.b #$05
 
 |0DA350| LDA.w $0360
-|0DA353| BEQ .no_electroction_flag
+|0DA353| BEQ .no_electrocution_flag
 
 |0DA355| LDY.b #$14
 
 |0DA357| LDA.w $0300
 |0DA35A| AND.b #$03
 
-.no_electroction_flag
+.no_electrocution_flag
 |0DA35C| STA.b $02
 
 |0DA35E| BRL ContinueDrawingLink
@@ -6454,7 +6454,7 @@ SpriteData_OAMHarm:
 |0DB0A5| db $83 ; h.. $03 | 0x25 - TALKING TREE
 |0DB0A6| db $02 ; ... $02 | 0x26 - HARDHAT BEETLE
 |0DB0A7| db $01 ; ... $01 | 0x27 - DEADROCK
-|0DB0A8| db $82 ; h.. $02 | 0x28 - DARK WORLD HINT NPC
+|0DB0A8| db $82 ; h.. $02 | 0x28 - STORYTELLER
 |0DB0A9| db $A2 ; h.w $02 | 0x29 - ADULT
 |0DB0AA| db $A2 ; h.w $02 | 0x2A - SWEEPING LADY
 |0DB0AB| db $A3 ; h.w $03 | 0x2B - HOBO
@@ -6464,7 +6464,7 @@ SpriteData_OAMHarm:
 |0DB0AF| db $82 ; h.. $02 | 0x2F - RACE GAME LADY
 |0DB0B0| db $82 ; h.. $02 | 0x30 - RACE GAME GUY
 |0DB0B1| db $83 ; h.. $03 | 0x31 - FORTUNE TELLER
-|0DB0B2| db $82 ; h.. $02 | 0x32 - ARGUE BROS
+|0DB0B2| db $82 ; h.. $02 | 0x32 - ARGUING BROTHERS
 |0DB0B3| db $80 ; h.. $00 | 0x33 - RUPEE PULL
 |0DB0B4| db $82 ; h.. $02 | 0x34 - YOUNG SNITCH
 |0DB0B5| db $82 ; h.. $02 | 0x35 - INNKEEPER
@@ -6505,8 +6505,8 @@ SpriteData_OAMHarm:
 |0DB0D8| db $02 ; ... $02 | 0x58 - CRAB
 |0DB0D9| db $01 ; ... $01 | 0x59 - LOST WOODS BIRD
 |0DB0DA| db $01 ; ... $01 | 0x5A - LOST WOODS SQUIRREL
-|0DB0DB| db $01 ; ... $01 | 0x5B - SPARK
-|0DB0DC| db $01 ; ... $01 | 0x5C - SPARK
+|0DB0DB| db $01 ; ... $01 | 0x5B - SPARK CLOCKWISE
+|0DB0DC| db $01 ; ... $01 | 0x5C - SPARK COUNTERCLOCKWISE
 |0DB0DD| db $07 ; ... $07 | 0x5D - ROLLER VERTICAL DOWN FIRST
 |0DB0DE| db $07 ; ... $07 | 0x5E - ROLLER VERTICAL UP FIRST
 |0DB0DF| db $07 ; ... $07 | 0x5F - ROLLER HORIZONTAL RIGHT FIRST
@@ -6526,11 +6526,11 @@ SpriteData_OAMHarm:
 |0DB0ED| db $00 ; ... $00 | 0x6D - RAT / CRICKET
 |0DB0EE| db $01 ; ... $01 | 0x6E - ROPE
 |0DB0EF| db $00 ; ... $00 | 0x6F - KEESE
-|0DB0F0| db $00 ; ... $00 | 0x70 - KING HELMASAUR FIREBALL
+|0DB0F0| db $00 ; ... $00 | 0x70 - HELMASAUR KING FIREBALL
 |0DB0F1| db $03 ; ... $03 | 0x71 - LEEVER
 |0DB0F2| db $8B ; h.. $0B | 0x72 - FAIRY POND TRIGGER
 |0DB0F3| db $86 ; h.. $06 | 0x73 - UNCLE / PRIEST / MANTLE
-|0DB0F4| db $C2 ; hm. $02 | 0x74 - RUNNING BOY
+|0DB0F4| db $C2 ; hm. $02 | 0x74 - RUNNING MAN
 |0DB0F5| db $82 ; h.. $02 | 0x75 - BOTTLE MERCHANT
 |0DB0F6| db $81 ; h.. $01 | 0x76 - ZELDA
 |0DB0F7| db $04 ; ... $04 | 0x77 - ANTIFAIRY
@@ -6560,7 +6560,7 @@ SpriteData_OAMHarm:
 |0DB10F| db $01 ; ... $01 | 0x8F - BLOB
 |0DB110| db $87 ; h.. $07 | 0x90 - WALLMASTER
 |0DB111| db $06 ; ... $06 | 0x91 - STALFOS KNIGHT
-|0DB112| db $00 ; ... $00 | 0x92 - KING HELMASAUR
+|0DB112| db $00 ; ... $00 | 0x92 - HELMASAUR KING
 |0DB113| db $83 ; h.. $03 | 0x93 - BUMPER
 |0DB114| db $02 ; ... $02 | 0x94 - PIROGUSU
 |0DB115| db $22 ; ..w $02 | 0x95 - LASER EYE LEFT
@@ -6702,7 +6702,7 @@ SpriteData_Health:
 |0DB198| db   0 ; 0x25 - TALKING TREE
 |0DB199| db   3 ; 0x26 - HARDHAT BEETLE
 |0DB19A| db 255 ; 0x27 - DEADROCK
-|0DB19B| db   0 ; 0x28 - DARK WORLD HINT NPC
+|0DB19B| db   0 ; 0x28 - STORYTELLER
 |0DB19C| db   3 ; 0x29 - ADULT
 |0DB19D| db   3 ; 0x2A - SWEEPING LADY
 |0DB19E| db   3 ; 0x2B - HOBO
@@ -6712,7 +6712,7 @@ SpriteData_Health:
 |0DB1A2| db   3 ; 0x2F - RACE GAME LADY
 |0DB1A3| db   3 ; 0x30 - RACE GAME GUY
 |0DB1A4| db   0 ; 0x31 - FORTUNE TELLER
-|0DB1A5| db   3 ; 0x32 - ARGUE BROS
+|0DB1A5| db   3 ; 0x32 - ARGUING BROTHERS
 |0DB1A6| db   0 ; 0x33 - RUPEE PULL
 |0DB1A7| db   3 ; 0x34 - YOUNG SNITCH
 |0DB1A8| db   3 ; 0x35 - INNKEEPER
@@ -6753,8 +6753,8 @@ SpriteData_Health:
 |0DB1CB| db   2 ; 0x58 - CRAB
 |0DB1CC| db   0 ; 0x59 - LOST WOODS BIRD
 |0DB1CD| db   0 ; 0x5A - LOST WOODS SQUIRREL
-|0DB1CE| db 255 ; 0x5B - SPARK
-|0DB1CF| db 255 ; 0x5C - SPARK
+|0DB1CE| db 255 ; 0x5B - SPARK CLOCKWISE
+|0DB1CF| db 255 ; 0x5C - SPARK COUNTERCLOCKWISE
 |0DB1D0| db 255 ; 0x5D - ROLLER VERTICAL DOWN FIRST
 |0DB1D1| db 255 ; 0x5E - ROLLER VERTICAL UP FIRST
 |0DB1D2| db 255 ; 0x5F - ROLLER HORIZONTAL RIGHT FIRST
@@ -6774,11 +6774,11 @@ SpriteData_Health:
 |0DB1E0| db   2 ; 0x6D - RAT / CRICKET
 |0DB1E1| db   4 ; 0x6E - ROPE
 |0DB1E2| db   1 ; 0x6F - KEESE
-|0DB1E3| db 255 ; 0x70 - KING HELMASAUR FIREBALL
+|0DB1E3| db 255 ; 0x70 - HELMASAUR KING FIREBALL
 |0DB1E4| db   4 ; 0x71 - LEEVER
 |0DB1E5| db 255 ; 0x72 - FAIRY POND TRIGGER
 |0DB1E6| db   0 ; 0x73 - UNCLE / PRIEST / MANTLE
-|0DB1E7| db   0 ; 0x74 - RUNNING BOY
+|0DB1E7| db   0 ; 0x74 - RUNNING MAN
 |0DB1E8| db   0 ; 0x75 - BOTTLE MERCHANT
 |0DB1E9| db   0 ; 0x76 - ZELDA
 |0DB1EA| db 255 ; 0x77 - ANTIFAIRY
@@ -6808,7 +6808,7 @@ SpriteData_Health:
 |0DB202| db   4 ; 0x8F - BLOB
 |0DB203| db   8 ; 0x90 - WALLMASTER
 |0DB204| db  64 ; 0x91 - STALFOS KNIGHT
-|0DB205| db  48 ; 0x92 - KING HELMASAUR
+|0DB205| db  48 ; 0x92 - HELMASAUR KING
 |0DB206| db 255 ; 0x93 - BUMPER
 |0DB207| db   2 ; 0x94 - PIROGUSU
 |0DB208| db 255 ; 0x95 - LASER EYE LEFT
@@ -6955,7 +6955,7 @@ SpriteData_Bump:
 |0DB28B| db $00 ; .... $0 | 0x25 - TALKING TREE
 |0DB28C| db $00 ; .... $0 | 0x26 - HARDHAT BEETLE
 |0DB28D| db $03 ; .... $3 | 0x27 - DEADROCK
-|0DB28E| db $00 ; .... $0 | 0x28 - DARK WORLD HINT NPC
+|0DB28E| db $00 ; .... $0 | 0x28 - STORYTELLER
 |0DB28F| db $00 ; .... $0 | 0x29 - ADULT
 |0DB290| db $00 ; .... $0 | 0x2A - SWEEPING LADY
 |0DB291| db $00 ; .... $0 | 0x2B - HOBO
@@ -6965,7 +6965,7 @@ SpriteData_Bump:
 |0DB295| db $00 ; .... $0 | 0x2F - RACE GAME LADY
 |0DB296| db $00 ; .... $0 | 0x30 - RACE GAME GUY
 |0DB297| db $00 ; .... $0 | 0x31 - FORTUNE TELLER
-|0DB298| db $00 ; .... $0 | 0x32 - ARGUE BROS
+|0DB298| db $00 ; .... $0 | 0x32 - ARGUING BROTHERS
 |0DB299| db $00 ; .... $0 | 0x33 - RUPEE PULL
 |0DB29A| db $00 ; .... $0 | 0x34 - YOUNG SNITCH
 |0DB29B| db $00 ; .... $0 | 0x35 - INNKEEPER
@@ -7006,8 +7006,8 @@ SpriteData_Bump:
 |0DB2BE| db $05 ; .... $5 | 0x58 - CRAB
 |0DB2BF| db $00 ; .... $0 | 0x59 - LOST WOODS BIRD
 |0DB2C0| db $00 ; .... $0 | 0x5A - LOST WOODS SQUIRREL
-|0DB2C1| db $04 ; .... $4 | 0x5B - SPARK
-|0DB2C2| db $04 ; .... $4 | 0x5C - SPARK
+|0DB2C1| db $04 ; .... $4 | 0x5B - SPARK CLOCKWISE
+|0DB2C2| db $04 ; .... $4 | 0x5C - SPARK COUNTERCLOCKWISE
 |0DB2C3| db $08 ; .... $8 | 0x5D - ROLLER VERTICAL DOWN FIRST
 |0DB2C4| db $08 ; .... $8 | 0x5E - ROLLER VERTICAL UP FIRST
 |0DB2C5| db $08 ; .... $8 | 0x5F - ROLLER HORIZONTAL RIGHT FIRST
@@ -7027,11 +7027,11 @@ SpriteData_Bump:
 |0DB2D3| db $00 ; .... $0 | 0x6D - RAT / CRICKET
 |0DB2D4| db $01 ; .... $1 | 0x6E - ROPE
 |0DB2D5| db $80 ; t... $0 | 0x6F - KEESE
-|0DB2D6| db $05 ; .... $5 | 0x70 - KING HELMASAUR FIREBALL
+|0DB2D6| db $05 ; .... $5 | 0x70 - HELMASAUR KING FIREBALL
 |0DB2D7| db $01 ; .... $1 | 0x71 - LEEVER
 |0DB2D8| db $00 ; .... $0 | 0x72 - FAIRY POND TRIGGER
 |0DB2D9| db $00 ; .... $0 | 0x73 - UNCLE / PRIEST / MANTLE
-|0DB2DA| db $00 ; .... $0 | 0x74 - RUNNING BOY
+|0DB2DA| db $00 ; .... $0 | 0x74 - RUNNING MAN
 |0DB2DB| db $40 ; .z.. $0 | 0x75 - BOTTLE MERCHANT
 |0DB2DC| db $00 ; .... $0 | 0x76 - ZELDA
 |0DB2DD| db $04 ; .... $4 | 0x77 - ANTIFAIRY
@@ -7061,7 +7061,7 @@ SpriteData_Bump:
 |0DB2F5| db $05 ; .... $5 | 0x8F - BLOB
 |0DB2F6| db $00 ; .... $0 | 0x90 - WALLMASTER
 |0DB2F7| db $05 ; .... $5 | 0x91 - STALFOS KNIGHT
-|0DB2F8| db $15 ; ...d $5 | 0x92 - KING HELMASAUR
+|0DB2F8| db $15 ; ...d $5 | 0x92 - HELMASAUR KING
 |0DB2F9| db $05 ; .... $5 | 0x93 - BUMPER
 |0DB2FA| db $05 ; .... $5 | 0x94 - PIROGUSU
 |0DB2FB| db $06 ; .... $6 | 0x95 - LASER EYE LEFT
@@ -7209,7 +7209,7 @@ SpriteData_OAMProp:
 |0DB37E| db $41 ; .i.. 0, 1 | 0x25 - TALKING TREE
 |0DB37F| db $18 ; ...s 4, 0 | 0x26 - HARDHAT BEETLE
 |0DB380| db $1B ; ...s 5, 1 | 0x27 - DEADROCK
-|0DB381| db $41 ; .i.. 0, 1 | 0x28 - DARK WORLD HINT NPC
+|0DB381| db $41 ; .i.. 0, 1 | 0x28 - STORYTELLER
 |0DB382| db $47 ; .i.. 3, 1 | 0x29 - ADULT
 |0DB383| db $0F ; .... 7, 1 | 0x2A - SWEEPING LADY
 |0DB384| db $49 ; .i.. 4, 1 | 0x2B - HOBO
@@ -7219,7 +7219,7 @@ SpriteData_OAMProp:
 |0DB388| db $47 ; .i.. 3, 1 | 0x2F - RACE GAME LADY
 |0DB389| db $49 ; .i.. 4, 1 | 0x30 - RACE GAME GUY
 |0DB38A| db $4D ; .i.. 6, 1 | 0x31 - FORTUNE TELLER
-|0DB38B| db $49 ; .i.. 4, 1 | 0x32 - ARGUE BROS
+|0DB38B| db $49 ; .i.. 4, 1 | 0x32 - ARGUING BROTHERS
 |0DB38C| db $40 ; .i.. 0, 0 | 0x33 - RUPEE PULL
 |0DB38D| db $4D ; .i.. 6, 1 | 0x34 - YOUNG SNITCH
 |0DB38E| db $47 ; .i.. 3, 1 | 0x35 - INNKEEPER
@@ -7260,8 +7260,8 @@ SpriteData_OAMProp:
 |0DB3B1| db $1B ; ...s 5, 1 | 0x58 - CRAB
 |0DB3B2| db $5B ; .i.s 5, 1 | 0x59 - LOST WOODS BIRD
 |0DB3B3| db $5D ; .i.s 6, 1 | 0x5A - LOST WOODS SQUIRREL
-|0DB3B4| db $43 ; .i.. 1, 1 | 0x5B - SPARK
-|0DB3B5| db $43 ; .i.. 1, 1 | 0x5C - SPARK
+|0DB3B4| db $43 ; .i.. 1, 1 | 0x5B - SPARK CLOCKWISE
+|0DB3B5| db $43 ; .i.. 1, 1 | 0x5C - SPARK COUNTERCLOCKWISE
 |0DB3B6| db $4D ; .i.. 6, 1 | 0x5D - ROLLER VERTICAL DOWN FIRST
 |0DB3B7| db $4D ; .i.. 6, 1 | 0x5E - ROLLER VERTICAL UP FIRST
 |0DB3B8| db $4D ; .i.. 6, 1 | 0x5F - ROLLER HORIZONTAL RIGHT FIRST
@@ -7281,11 +7281,11 @@ SpriteData_OAMProp:
 |0DB3C6| db $0D ; .... 6, 1 | 0x6D - RAT / CRICKET
 |0DB3C7| db $0D ; .... 6, 1 | 0x6E - ROPE
 |0DB3C8| db $09 ; .... 4, 1 | 0x6F - KEESE
-|0DB3C9| db $03 ; .... 1, 1 | 0x70 - KING HELMASAUR FIREBALL
+|0DB3C9| db $03 ; .... 1, 1 | 0x70 - HELMASAUR KING FIREBALL
 |0DB3CA| db $03 ; .... 1, 1 | 0x71 - LEEVER
 |0DB3CB| db $4B ; .i.. 5, 1 | 0x72 - FAIRY POND TRIGGER
 |0DB3CC| db $47 ; .i.. 3, 1 | 0x73 - UNCLE / PRIEST / MANTLE
-|0DB3CD| db $47 ; .i.. 3, 1 | 0x74 - RUNNING BOY
+|0DB3CD| db $47 ; .i.. 3, 1 | 0x74 - RUNNING MAN
 |0DB3CE| db $49 ; .i.. 4, 1 | 0x75 - BOTTLE MERCHANT
 |0DB3CF| db $49 ; .i.. 4, 1 | 0x76 - ZELDA
 |0DB3D0| db $41 ; .i.. 0, 1 | 0x77 - ANTIFAIRY
@@ -7315,7 +7315,7 @@ SpriteData_OAMProp:
 |0DB3E8| db $1B ; ...s 5, 1 | 0x8F - BLOB
 |0DB3E9| db $0A ; .... 5, 0 | 0x90 - WALLMASTER
 |0DB3EA| db $0B ; .... 5, 1 | 0x91 - STALFOS KNIGHT
-|0DB3EB| db $00 ; .... 0, 0 | 0x92 - KING HELMASAUR
+|0DB3EB| db $00 ; .... 0, 0 | 0x92 - HELMASAUR KING
 |0DB3EC| db $05 ; .... 2, 1 | 0x93 - BUMPER
 |0DB3ED| db $0D ; .... 6, 1 | 0x94 - PIROGUSU
 |0DB3EE| db $01 ; .... 0, 1 | 0x95 - LASER EYE LEFT
@@ -7461,7 +7461,7 @@ SpriteData_Hitbox:
 |0DB471| db $00 ; ... $00 | 0x25 - TALKING TREE
 |0DB472| db $00 ; ... $00 | 0x26 - HARDHAT BEETLE
 |0DB473| db $00 ; ... $00 | 0x27 - DEADROCK
-|0DB474| db $07 ; ... $07 | 0x28 - DARK WORLD HINT NPC
+|0DB474| db $07 ; ... $07 | 0x28 - STORYTELLER
 |0DB475| db $07 ; ... $07 | 0x29 - ADULT
 |0DB476| db $07 ; ... $07 | 0x2A - SWEEPING LADY
 |0DB477| db $07 ; ... $07 | 0x2B - HOBO
@@ -7471,7 +7471,7 @@ SpriteData_Hitbox:
 |0DB47B| db $07 ; ... $07 | 0x2F - RACE GAME LADY
 |0DB47C| db $07 ; ... $07 | 0x30 - RACE GAME GUY
 |0DB47D| db $07 ; ... $07 | 0x31 - FORTUNE TELLER
-|0DB47E| db $07 ; ... $07 | 0x32 - ARGUE BROS
+|0DB47E| db $07 ; ... $07 | 0x32 - ARGUING BROTHERS
 |0DB47F| db $03 ; ... $03 | 0x33 - RUPEE PULL
 |0DB480| db $07 ; ... $07 | 0x34 - YOUNG SNITCH
 |0DB481| db $07 ; ... $07 | 0x35 - INNKEEPER
@@ -7512,8 +7512,8 @@ SpriteData_Hitbox:
 |0DB4A4| db $00 ; ... $00 | 0x58 - CRAB
 |0DB4A5| db $00 ; ... $00 | 0x59 - LOST WOODS BIRD
 |0DB4A6| db $00 ; ... $00 | 0x5A - LOST WOODS SQUIRREL
-|0DB4A7| db $40 ; .s. $00 | 0x5B - SPARK
-|0DB4A8| db $40 ; .s. $00 | 0x5C - SPARK
+|0DB4A7| db $40 ; .s. $00 | 0x5B - SPARK CLOCKWISE
+|0DB4A8| db $40 ; .s. $00 | 0x5C - SPARK COUNTERCLOCKWISE
 |0DB4A9| db $10 ; ... $10 | 0x5D - ROLLER VERTICAL DOWN FIRST
 |0DB4AA| db $10 ; ... $10 | 0x5E - ROLLER VERTICAL UP FIRST
 |0DB4AB| db $2E ; ..p $0E | 0x5F - ROLLER HORIZONTAL RIGHT FIRST
@@ -7533,11 +7533,11 @@ SpriteData_Hitbox:
 |0DB4B9| db $00 ; ... $00 | 0x6D - RAT / CRICKET
 |0DB4BA| db $00 ; ... $00 | 0x6E - ROPE
 |0DB4BB| db $40 ; .s. $00 | 0x6F - KEESE
-|0DB4BC| db $19 ; ... $19 | 0x70 - KING HELMASAUR FIREBALL
+|0DB4BC| db $19 ; ... $19 | 0x70 - HELMASAUR KING FIREBALL
 |0DB4BD| db $00 ; ... $00 | 0x71 - LEEVER
 |0DB4BE| db $00 ; ... $00 | 0x72 - FAIRY POND TRIGGER
 |0DB4BF| db $0A ; ... $0A | 0x73 - UNCLE / PRIEST / MANTLE
-|0DB4C0| db $0D ; ... $0D | 0x74 - RUNNING BOY
+|0DB4C0| db $0D ; ... $0D | 0x74 - RUNNING MAN
 |0DB4C1| db $0A ; ... $0A | 0x75 - BOTTLE MERCHANT
 |0DB4C2| db $0A ; ... $0A | 0x76 - ZELDA
 |0DB4C3| db $80 ; i.. $00 | 0x77 - ANTIFAIRY
@@ -7567,7 +7567,7 @@ SpriteData_Hitbox:
 |0DB4DB| db $80 ; i.. $00 | 0x8F - BLOB
 |0DB4DC| db $00 ; ... $00 | 0x90 - WALLMASTER
 |0DB4DD| db $00 ; ... $00 | 0x91 - STALFOS KNIGHT
-|0DB4DE| db $18 ; ... $18 | 0x92 - KING HELMASAUR
+|0DB4DE| db $18 ; ... $18 | 0x92 - HELMASAUR KING
 |0DB4DF| db $5A ; .s. $1A | 0x93 - BUMPER
 |0DB4E0| db $00 ; ... $00 | 0x94 - PIROGUSU
 |0DB4E1| db $D4 ; is. $14 | 0x95 - LASER EYE LEFT
@@ -7667,9 +7667,9 @@ SpriteData_Hitbox:
 
 ;===================================================================================================
 ; tttt asbp
-;   t - tile hitbox
+;   t - tile hitbox offsets
 ;   a - deflect arrows
-;   s - resets damage queued and clears sword cooldown when hit for 0 (except from powder)
+;   s - allows for hits even when 0 damage (except from powder)
 ;   b - dies like a boss
 ;   p - ignore pits when thrown, or allow pits
 ;       This one is weird, because it does 2 distinct and opposite things.
@@ -7689,11 +7689,11 @@ SpriteData_TileInteraction:
 |0DB548| db $0A ; a.b. $0 | 0x09 - MOLDORM
 |0DB549| db $00 ; .... $0 | 0x0A - OCTOROK 4WAY
 |0DB54A| db $01 ; ...p $0 | 0x0B - CUCCO
-|0DB54B| db $30 ; .... $0 | 0x0C - OCTOROK STONE
+|0DB54B| db $30 ; .... $3 | 0x0C - OCTOROK STONE
 |0DB54C| db $00 ; .... $0 | 0x0D - BUZZBLOB
 |0DB54D| db $00 ; .... $0 | 0x0E - SNAPDRAGON
-|0DB54E| db $20 ; .... $0 | 0x0F - OCTOBALLOON
-|0DB54F| db $10 ; .... $0 | 0x10 - OCTOBALLOON BABY
+|0DB54E| db $20 ; .... $2 | 0x0F - OCTOBALLOON
+|0DB54F| db $10 ; .... $1 | 0x10 - OCTOBALLOON BABY
 |0DB550| db $00 ; .... $0 | 0x11 - HINOX
 |0DB551| db $00 ; .... $0 | 0x12 - MOBLIN
 |0DB552| db $01 ; ...p $0 | 0x13 - MINI HELMASAUR
@@ -7705,7 +7705,7 @@ SpriteData_TileInteraction:
 |0DB558| db $00 ; .... $0 | 0x19 - POE
 |0DB559| db $00 ; .... $0 | 0x1A - SMITHY
 |0DB55A| db $08 ; a... $0 | 0x1B - ARROW
-|0DB55B| db $20 ; .... $0 | 0x1C - STATUE
+|0DB55B| db $20 ; .... $2 | 0x1C - STATUE
 |0DB55C| db $00 ; .... $0 | 0x1D - FLUTE QUEST
 |0DB55D| db $04 ; .s.. $0 | 0x1E - CRYSTAL SWITCH
 |0DB55E| db $00 ; .... $0 | 0x1F - SICK KID
@@ -7717,7 +7717,7 @@ SpriteData_TileInteraction:
 |0DB564| db $00 ; .... $0 | 0x25 - TALKING TREE
 |0DB565| db $01 ; ...p $0 | 0x26 - HARDHAT BEETLE
 |0DB566| db $04 ; .s.. $0 | 0x27 - DEADROCK
-|0DB567| db $00 ; .... $0 | 0x28 - DARK WORLD HINT NPC
+|0DB567| db $00 ; .... $0 | 0x28 - STORYTELLER
 |0DB568| db $00 ; .... $0 | 0x29 - ADULT
 |0DB569| db $00 ; .... $0 | 0x2A - SWEEPING LADY
 |0DB56A| db $00 ; .... $0 | 0x2B - HOBO
@@ -7727,7 +7727,7 @@ SpriteData_TileInteraction:
 |0DB56E| db $00 ; .... $0 | 0x2F - RACE GAME LADY
 |0DB56F| db $00 ; .... $0 | 0x30 - RACE GAME GUY
 |0DB570| db $00 ; .... $0 | 0x31 - FORTUNE TELLER
-|0DB571| db $00 ; .... $0 | 0x32 - ARGUE BROS
+|0DB571| db $00 ; .... $0 | 0x32 - ARGUING BROTHERS
 |0DB572| db $00 ; .... $0 | 0x33 - RUPEE PULL
 |0DB573| db $00 ; .... $0 | 0x34 - YOUNG SNITCH
 |0DB574| db $00 ; .... $0 | 0x35 - INNKEEPER
@@ -7740,19 +7740,19 @@ SpriteData_TileInteraction:
 |0DB57B| db $00 ; .... $0 | 0x3C - KID IN KAK
 |0DB57C| db $00 ; .... $0 | 0x3D - OLD SNITCH
 |0DB57D| db $00 ; .... $0 | 0x3E - ROCK HOARDER
-|0DB57E| db $68 ; a... $0 | 0x3F - TUTORIAL GUARD
-|0DB57F| db $60 ; .... $0 | 0x40 - LIGHTNING GATE
-|0DB580| db $61 ; ...p $0 | 0x41 - BLUE GUARD
-|0DB581| db $61 ; ...p $0 | 0x42 - GREEN GUARD
-|0DB582| db $61 ; ...p $0 | 0x43 - RED SPEAR GUARD
-|0DB583| db $61 ; ...p $0 | 0x44 - BLUESAIN BOLT
-|0DB584| db $61 ; ...p $0 | 0x45 - USAIN BOLT
-|0DB585| db $61 ; ...p $0 | 0x46 - BLUE ARCHER
-|0DB586| db $61 ; ...p $0 | 0x47 - GREEN BUSH GUARD
-|0DB587| db $61 ; ...p $0 | 0x48 - RED JAVELIN GUARD
-|0DB588| db $61 ; ...p $0 | 0x49 - RED BUSH GUARD
-|0DB589| db $61 ; ...p $0 | 0x4A - BOMB GUARD
-|0DB58A| db $61 ; ...p $0 | 0x4B - GREEN KNIFE GUARD
+|0DB57E| db $68 ; a... $6 | 0x3F - TUTORIAL GUARD
+|0DB57F| db $60 ; .... $6 | 0x40 - LIGHTNING GATE
+|0DB580| db $61 ; ...p $6 | 0x41 - BLUE GUARD
+|0DB581| db $61 ; ...p $6 | 0x42 - GREEN GUARD
+|0DB582| db $61 ; ...p $6 | 0x43 - RED SPEAR GUARD
+|0DB583| db $61 ; ...p $6 | 0x44 - BLUESAIN BOLT
+|0DB584| db $61 ; ...p $6 | 0x45 - USAIN BOLT
+|0DB585| db $61 ; ...p $6 | 0x46 - BLUE ARCHER
+|0DB586| db $61 ; ...p $6 | 0x47 - GREEN BUSH GUARD
+|0DB587| db $61 ; ...p $6 | 0x48 - RED JAVELIN GUARD
+|0DB588| db $61 ; ...p $6 | 0x49 - RED BUSH GUARD
+|0DB589| db $61 ; ...p $6 | 0x4A - BOMB GUARD
+|0DB58A| db $61 ; ...p $6 | 0x4B - GREEN KNIFE GUARD
 |0DB58B| db $00 ; .... $0 | 0x4C - GELDMAN
 |0DB58C| db $00 ; .... $0 | 0x4D - TOPPO
 |0DB58D| db $00 ; .... $0 | 0x4E - POPO
@@ -7764,12 +7764,12 @@ SpriteData_TileInteraction:
 |0DB593| db $02 ; ..b. $0 | 0x54 - LANMOLAS
 |0DB594| db $00 ; .... $0 | 0x55 - ZORA / FIREBALL
 |0DB595| db $00 ; .... $0 | 0x56 - WALKING ZORA
-|0DB596| db $70 ; .... $0 | 0x57 - DESERT STATUE
+|0DB596| db $70 ; .... $7 | 0x57 - DESERT STATUE
 |0DB597| db $00 ; .... $0 | 0x58 - CRAB
 |0DB598| db $00 ; .... $0 | 0x59 - LOST WOODS BIRD
 |0DB599| db $00 ; .... $0 | 0x5A - LOST WOODS SQUIRREL
-|0DB59A| db $90 ; .... $0 | 0x5B - SPARK
-|0DB59B| db $90 ; .... $0 | 0x5C - SPARK
+|0DB59A| db $90 ; .... $9 | 0x5B - SPARK CLOCKWISE
+|0DB59B| db $90 ; .... $9 | 0x5C - SPARK COUNTERCLOCKWISE
 |0DB59C| db $00 ; .... $0 | 0x5D - ROLLER VERTICAL DOWN FIRST
 |0DB59D| db $00 ; .... $0 | 0x5E - ROLLER VERTICAL UP FIRST
 |0DB59E| db $00 ; .... $0 | 0x5F - ROLLER HORIZONTAL RIGHT FIRST
@@ -7783,26 +7783,26 @@ SpriteData_TileInteraction:
 |0DB5A6| db $00 ; .... $0 | 0x67 - WALL CANNON VERTICAL RIGHT
 |0DB5A7| db $00 ; .... $0 | 0x68 - WALL CANNON HORIZONTAL TOP
 |0DB5A8| db $00 ; .... $0 | 0x69 - WALL CANNON HORIZONTAL BOTTOM
-|0DB5A9| db $60 ; .... $0 | 0x6A - BALL N CHAIN
-|0DB5AA| db $60 ; .... $0 | 0x6B - CANNONBALL / CANNON TROOPER
+|0DB5A9| db $60 ; .... $6 | 0x6A - BALL N CHAIN
+|0DB5AA| db $60 ; .... $6 | 0x6B - CANNONBALL / CANNON TROOPER
 |0DB5AB| db $00 ; .... $0 | 0x6C - MIRROR PORTAL
 |0DB5AC| db $00 ; .... $0 | 0x6D - RAT / CRICKET
 |0DB5AD| db $00 ; .... $0 | 0x6E - ROPE
 |0DB5AE| db $00 ; .... $0 | 0x6F - KEESE
-|0DB5AF| db $00 ; .... $0 | 0x70 - KING HELMASAUR FIREBALL
+|0DB5AF| db $00 ; .... $0 | 0x70 - HELMASAUR KING FIREBALL
 |0DB5B0| db $00 ; .... $0 | 0x71 - LEEVER
 |0DB5B1| db $00 ; .... $0 | 0x72 - FAIRY POND TRIGGER
 |0DB5B2| db $00 ; .... $0 | 0x73 - UNCLE / PRIEST / MANTLE
-|0DB5B3| db $00 ; .... $0 | 0x74 - RUNNING BOY
+|0DB5B3| db $00 ; .... $0 | 0x74 - RUNNING MAN
 |0DB5B4| db $00 ; .... $0 | 0x75 - BOTTLE MERCHANT
 |0DB5B5| db $00 ; .... $0 | 0x76 - ZELDA
-|0DB5B6| db $80 ; .... $0 | 0x77 - ANTIFAIRY
+|0DB5B6| db $80 ; .... $8 | 0x77 - ANTIFAIRY
 |0DB5B7| db $00 ; .... $0 | 0x78 - SAHASRAHLAS WIFE
 |0DB5B8| db $00 ; .... $0 | 0x79 - BEE
 |0DB5B9| db $02 ; ..b. $0 | 0x7A - AGAHNIM
 |0DB5BA| db $00 ; .... $0 | 0x7B - AGAHNIMS BALLS
 |0DB5BB| db $00 ; .... $0 | 0x7C - GREEN STALFOS
-|0DB5BC| db $70 ; .... $0 | 0x7D - BIG SPIKE
+|0DB5BC| db $70 ; .... $7 | 0x7D - BIG SPIKE
 |0DB5BD| db $00 ; .... $0 | 0x7E - FIREBAR CLOCKWISE
 |0DB5BE| db $00 ; .... $0 | 0x7F - FIREBAR COUNTERCLOCKWISE
 |0DB5BF| db $00 ; .... $0 | 0x80 - FIRESNAKE
@@ -7811,11 +7811,11 @@ SpriteData_TileInteraction:
 |0DB5C2| db $00 ; .... $0 | 0x83 - GREEN EYEGORE / GREEN MIMIC
 |0DB5C3| db $00 ; .... $0 | 0x84 - RED EYEGORE / RED MIMIC
 |0DB5C4| db $00 ; .... $0 | 0x85 - YELLOW STALFOS
-|0DB5C5| db $B0 ; .... $0 | 0x86 - KODONGO
+|0DB5C5| db $B0 ; .... $B | 0x86 - KODONGO
 |0DB5C6| db $00 ; .... $0 | 0x87 - KODONGO FIRE
-|0DB5C7| db $C2 ; ..b. $0 | 0x88 - MOTHULA
+|0DB5C7| db $C2 ; ..b. $C | 0x88 - MOTHULA
 |0DB5C8| db $00 ; .... $0 | 0x89 - MOTHULA BEAM
-|0DB5C9| db $20 ; .... $0 | 0x8A - SPIKE BLOCK
+|0DB5C9| db $20 ; .... $2 | 0x8A - SPIKE BLOCK
 |0DB5CA| db $00 ; .... $0 | 0x8B - GIBDO
 |0DB5CB| db $02 ; ..b. $0 | 0x8C - ARRGHUS
 |0DB5CC| db $00 ; .... $0 | 0x8D - ARRGHI
@@ -7823,9 +7823,9 @@ SpriteData_TileInteraction:
 |0DB5CE| db $00 ; .... $0 | 0x8F - BLOB
 |0DB5CF| db $00 ; .... $0 | 0x90 - WALLMASTER
 |0DB5D0| db $00 ; .... $0 | 0x91 - STALFOS KNIGHT
-|0DB5D1| db $02 ; ..b. $0 | 0x92 - KING HELMASAUR
+|0DB5D1| db $02 ; ..b. $0 | 0x92 - HELMASAUR KING
 |0DB5D2| db $00 ; .... $0 | 0x93 - BUMPER
-|0DB5D3| db $B0 ; .... $0 | 0x94 - PIROGUSU
+|0DB5D3| db $B0 ; .... $B | 0x94 - PIROGUSU
 |0DB5D4| db $00 ; .... $0 | 0x95 - LASER EYE LEFT
 |0DB5D5| db $00 ; .... $0 | 0x96 - LASER EYE RIGHT
 |0DB5D6| db $00 ; .... $0 | 0x97 - LASER EYE TOP
@@ -7833,8 +7833,8 @@ SpriteData_TileInteraction:
 |0DB5D8| db $00 ; .... $0 | 0x99 - PENGATOR
 |0DB5D9| db $00 ; .... $0 | 0x9A - KYAMERON
 |0DB5DA| db $00 ; .... $0 | 0x9B - WIZZROBE
-|0DB5DB| db $A0 ; .... $0 | 0x9C - ZORO
-|0DB5DC| db $A0 ; .... $0 | 0x9D - BABASU
+|0DB5DB| db $A0 ; .... $A | 0x9C - ZORO
+|0DB5DC| db $A0 ; .... $A | 0x9D - BABASU
 |0DB5DD| db $00 ; .... $0 | 0x9E - HAUNTED GROVE OSTRICH
 |0DB5DE| db $00 ; .... $0 | 0x9F - HAUNTED GROVE RABBIT
 |0DB5DF| db $00 ; .... $0 | 0xA0 - HAUNTED GROVE BIRD
@@ -7866,7 +7866,7 @@ SpriteData_TileInteraction:
 |0DB5F9| db $00 ; .... $0 | 0xBA - WHIRLPOOL
 |0DB5FA| db $00 ; .... $0 | 0xBB - SHOPKEEPER / CHEST GAME GUY
 |0DB5FB| db $00 ; .... $0 | 0xBC - DRUNKARD
-|0DB5FC| db $C2 ; ..b. $0 | 0xBD - VITREOUS
+|0DB5FC| db $C2 ; ..b. $C | 0xBD - VITREOUS
 |0DB5FD| db $00 ; .... $0 | 0xBE - VITREOUS SMALL EYE
 |0DB5FE| db $00 ; .... $0 | 0xBF - LIGHTNING
 |0DB5FF| db $00 ; .... $0 | 0xC0 - CATFISH
@@ -7893,19 +7893,19 @@ SpriteData_TileInteraction:
 |0DB614| db $00 ; .... $0 | 0xD5 - DIGGING GAME GUY
 |0DB615| db $0A ; a.b. $0 | 0xD6 - GANON
 |0DB616| db $0A ; a.b. $0 | 0xD7 - GANON
-|0DB617| db $10 ; .... $0 | 0xD8 - HEART
-|0DB618| db $10 ; .... $0 | 0xD9 - GREEN RUPEE
-|0DB619| db $10 ; .... $0 | 0xDA - BLUE RUPEE
-|0DB61A| db $10 ; .... $0 | 0xDB - RED RUPEE
+|0DB617| db $10 ; .... $1 | 0xD8 - HEART
+|0DB618| db $10 ; .... $1 | 0xD9 - GREEN RUPEE
+|0DB619| db $10 ; .... $1 | 0xDA - BLUE RUPEE
+|0DB61A| db $10 ; .... $1 | 0xDB - RED RUPEE
 |0DB61B| db $00 ; .... $0 | 0xDC - BOMB REFILL 1
 |0DB61C| db $00 ; .... $0 | 0xDD - BOMB REFILL 4
 |0DB61D| db $00 ; .... $0 | 0xDE - BOMB REFILL 8
-|0DB61E| db $10 ; .... $0 | 0xDF - SMALL MAGIC DECANTER
-|0DB61F| db $10 ; .... $0 | 0xE0 - LARGE MAGIC DECANTER
-|0DB620| db $10 ; .... $0 | 0xE1 - ARROW REFILL 5
-|0DB621| db $10 ; .... $0 | 0xE2 - ARROW REFILL 10
+|0DB61E| db $10 ; .... $1 | 0xDF - SMALL MAGIC DECANTER
+|0DB61F| db $10 ; .... $1 | 0xE0 - LARGE MAGIC DECANTER
+|0DB620| db $10 ; .... $1 | 0xE1 - ARROW REFILL 5
+|0DB621| db $10 ; .... $1 | 0xE2 - ARROW REFILL 10
 |0DB622| db $00 ; .... $0 | 0xE3 - FAIRY
-|0DB623| db $10 ; .... $0 | 0xE4 - SMALL KEY
+|0DB623| db $10 ; .... $1 | 0xE4 - SMALL KEY
 |0DB624| db $00 ; .... $0 | 0xE5 - BIG KEY
 |0DB625| db $00 ; .... $0 | 0xE6 - STOLEN SHIELD
 |0DB626| db $00 ; .... $0 | 0xE7 - MUSHROOM
@@ -7970,7 +7970,7 @@ SpriteData_PrizePack:
 |0DB657| db $00 ; .... $0 | 0x25 - TALKING TREE
 |0DB658| db $00 ; .... $0 | 0x26 - HARDHAT BEETLE
 |0DB659| db $80 ; i... $0 | 0x27 - DEADROCK
-|0DB65A| db $80 ; i... $0 | 0x28 - DARK WORLD HINT NPC
+|0DB65A| db $80 ; i... $0 | 0x28 - STORYTELLER
 |0DB65B| db $80 ; i... $0 | 0x29 - ADULT
 |0DB65C| db $80 ; i... $0 | 0x2A - SWEEPING LADY
 |0DB65D| db $80 ; i... $0 | 0x2B - HOBO
@@ -7980,7 +7980,7 @@ SpriteData_PrizePack:
 |0DB661| db $80 ; i... $0 | 0x2F - RACE GAME LADY
 |0DB662| db $80 ; i... $0 | 0x30 - RACE GAME GUY
 |0DB663| db $80 ; i... $0 | 0x31 - FORTUNE TELLER
-|0DB664| db $80 ; i... $0 | 0x32 - ARGUE BROS
+|0DB664| db $80 ; i... $0 | 0x32 - ARGUING BROTHERS
 |0DB665| db $80 ; i... $0 | 0x33 - RUPEE PULL
 |0DB666| db $80 ; i... $0 | 0x34 - YOUNG SNITCH
 |0DB667| db $80 ; i... $0 | 0x35 - INNKEEPER
@@ -8021,8 +8021,8 @@ SpriteData_PrizePack:
 |0DB68A| db $91 ; i..s $1 | 0x58 - CRAB
 |0DB68B| db $80 ; i... $0 | 0x59 - LOST WOODS BIRD
 |0DB68C| db $80 ; i... $0 | 0x5A - LOST WOODS SQUIRREL
-|0DB68D| db $80 ; i... $0 | 0x5B - SPARK
-|0DB68E| db $80 ; i... $0 | 0x5C - SPARK
+|0DB68D| db $80 ; i... $0 | 0x5B - SPARK CLOCKWISE
+|0DB68E| db $80 ; i... $0 | 0x5C - SPARK COUNTERCLOCKWISE
 |0DB68F| db $80 ; i... $0 | 0x5D - ROLLER VERTICAL DOWN FIRST
 |0DB690| db $80 ; i... $0 | 0x5E - ROLLER VERTICAL UP FIRST
 |0DB691| db $80 ; i... $0 | 0x5F - ROLLER HORIZONTAL RIGHT FIRST
@@ -8042,11 +8042,11 @@ SpriteData_PrizePack:
 |0DB69F| db $82 ; i... $2 | 0x6D - RAT / CRICKET
 |0DB6A0| db $81 ; i... $1 | 0x6E - ROPE
 |0DB6A1| db $81 ; i... $1 | 0x6F - KEESE
-|0DB6A2| db $80 ; i... $0 | 0x70 - KING HELMASAUR FIREBALL
+|0DB6A2| db $80 ; i... $0 | 0x70 - HELMASAUR KING FIREBALL
 |0DB6A3| db $81 ; i... $1 | 0x71 - LEEVER
 |0DB6A4| db $80 ; i... $0 | 0x72 - FAIRY POND TRIGGER
 |0DB6A5| db $80 ; i... $0 | 0x73 - UNCLE / PRIEST / MANTLE
-|0DB6A6| db $80 ; i... $0 | 0x74 - RUNNING BOY
+|0DB6A6| db $80 ; i... $0 | 0x74 - RUNNING MAN
 |0DB6A7| db $80 ; i... $0 | 0x75 - BOTTLE MERCHANT
 |0DB6A8| db $80 ; i... $0 | 0x76 - ZELDA
 |0DB6A9| db $80 ; i... $0 | 0x77 - ANTIFAIRY
@@ -8076,7 +8076,7 @@ SpriteData_PrizePack:
 |0DB6C1| db $06 ; .... $6 | 0x8F - BLOB
 |0DB6C2| db $10 ; ...s $0 | 0x90 - WALLMASTER
 |0DB6C3| db $14 ; ...s $4 | 0x91 - STALFOS KNIGHT
-|0DB6C4| db $00 ; .... $0 | 0x92 - KING HELMASAUR
+|0DB6C4| db $00 ; .... $0 | 0x92 - HELMASAUR KING
 |0DB6C5| db $00 ; .... $0 | 0x93 - BUMPER
 |0DB6C6| db $40 ; .w.. $0 | 0x94 - PIROGUSU
 |0DB6C7| db $00 ; .... $0 | 0x95 - LASER EYE LEFT
@@ -8176,7 +8176,7 @@ SpriteData_PrizePack:
 
 ;===================================================================================================
 ; aisp chbx
-;   a - overworld activeness (0: die off screen | 1: persists)
+;   a - offscreen activeness override / overworld activeness (0: die off screen | 1: persists)
 ;   i - always die if off screen
 ;   s - marks statues and things that move, but seems unused
 ;   p - ancillae check direction against sprite (unused)
@@ -8226,7 +8226,7 @@ SpriteData_Deflection:
 |0DB74A| db $80 ; a... .... | 0x25 - TALKING TREE
 |0DB74B| db $00 ; .... .... | 0x26 - HARDHAT BEETLE
 |0DB74C| db $00 ; .... .... | 0x27 - DEADROCK
-|0DB74D| db $00 ; .... .... | 0x28 - DARK WORLD HINT NPC
+|0DB74D| db $00 ; .... .... | 0x28 - STORYTELLER
 |0DB74E| db $00 ; .... .... | 0x29 - ADULT
 |0DB74F| db $00 ; .... .... | 0x2A - SWEEPING LADY
 |0DB750| db $00 ; .... .... | 0x2B - HOBO
@@ -8236,7 +8236,7 @@ SpriteData_Deflection:
 |0DB754| db $80 ; a... .... | 0x2F - RACE GAME LADY
 |0DB755| db $80 ; a... .... | 0x30 - RACE GAME GUY
 |0DB756| db $00 ; .... .... | 0x31 - FORTUNE TELLER
-|0DB757| db $00 ; .... .... | 0x32 - ARGUE BROS
+|0DB757| db $00 ; .... .... | 0x32 - ARGUING BROTHERS
 |0DB758| db $00 ; .... .... | 0x33 - RUPEE PULL
 |0DB759| db $00 ; .... .... | 0x34 - YOUNG SNITCH
 |0DB75A| db $00 ; .... .... | 0x35 - INNKEEPER
@@ -8277,8 +8277,8 @@ SpriteData_Deflection:
 |0DB77D| db $00 ; .... .... | 0x58 - CRAB
 |0DB77E| db $00 ; .... .... | 0x59 - LOST WOODS BIRD
 |0DB77F| db $00 ; .... .... | 0x5A - LOST WOODS SQUIRREL
-|0DB780| db $00 ; .... .... | 0x5B - SPARK
-|0DB781| db $00 ; .... .... | 0x5C - SPARK
+|0DB780| db $00 ; .... .... | 0x5B - SPARK CLOCKWISE
+|0DB781| db $00 ; .... .... | 0x5C - SPARK COUNTERCLOCKWISE
 |0DB782| db $84 ; a... .h.. | 0x5D - ROLLER VERTICAL DOWN FIRST
 |0DB783| db $84 ; a... .h.. | 0x5E - ROLLER VERTICAL UP FIRST
 |0DB784| db $84 ; a... .h.. | 0x5F - ROLLER HORIZONTAL RIGHT FIRST
@@ -8298,11 +8298,11 @@ SpriteData_Deflection:
 |0DB792| db $00 ; .... .... | 0x6D - RAT / CRICKET
 |0DB793| db $00 ; .... .... | 0x6E - ROPE
 |0DB794| db $00 ; .... .... | 0x6F - KEESE
-|0DB795| db $40 ; .i.. .... | 0x70 - KING HELMASAUR FIREBALL
+|0DB795| db $40 ; .i.. .... | 0x70 - HELMASAUR KING FIREBALL
 |0DB796| db $00 ; .... .... | 0x71 - LEEVER
 |0DB797| db $00 ; .... .... | 0x72 - FAIRY POND TRIGGER
 |0DB798| db $00 ; .... .... | 0x73 - UNCLE / PRIEST / MANTLE
-|0DB799| db $00 ; .... .... | 0x74 - RUNNING BOY
+|0DB799| db $00 ; .... .... | 0x74 - RUNNING MAN
 |0DB79A| db $00 ; .... .... | 0x75 - BOTTLE MERCHANT
 |0DB79B| db $00 ; .... .... | 0x76 - ZELDA
 |0DB79C| db $00 ; .... .... | 0x77 - ANTIFAIRY
@@ -8332,7 +8332,7 @@ SpriteData_Deflection:
 |0DB7B4| db $00 ; .... .... | 0x8F - BLOB
 |0DB7B5| db $80 ; a... .... | 0x90 - WALLMASTER
 |0DB7B6| db $00 ; .... .... | 0x91 - STALFOS KNIGHT
-|0DB7B7| db $00 ; .... .... | 0x92 - KING HELMASAUR
+|0DB7B7| db $00 ; .... .... | 0x92 - HELMASAUR KING
 |0DB7B8| db $00 ; .... .... | 0x93 - BUMPER
 |0DB7B9| db $40 ; .i.. .... | 0x94 - PIROGUSU
 |0DB7BA| db $08 ; .... c... | 0x95 - LASER EYE LEFT
@@ -8907,7 +8907,7 @@ AllocateOAMInRegion:
 ;---------------------------------------------------------------------------------------------------
 
 .region_end
-|0DBA9E| dw $0171 ; Region A - [BUG] ? this doesn't give any room for the last value
+|0DBA9E| dw $0171 ; Region A - [BUG] ? this doesn't give any room for the last flicker slot?
 |0DBAA0| dw $0201 ; Region B
 |0DBAA2| dw $0031 ; Region C
 |0DBAA4| dw $00C1 ; Region D
@@ -10586,7 +10586,7 @@ Sprite_31_FortuneTeller:
 |0DC76B| dw SmithyBlockade
 
 ;===================================================================================================
-; This is so dumb.
+; [DUMB] This is so dumb.
 ;===================================================================================================
 SmithyBlockade:
 |0DC76D| JSR CheckIfActive_bank0D
@@ -10722,6 +10722,8 @@ FortuneTeller_LightWorld_HandleResponse:
 |0DC814| STA.w $0DC0,X
 
 |0DC817| RTS
+
+;---------------------------------------------------------------------------------------------------
 
 .rejected
 |0DC818| LDA.b #$02
@@ -11166,7 +11168,7 @@ FortuneTeller_DemandPayment:
 |0DCA27| CMP.w #$03E8 ; 1000
 |0DCA2A| BCC .count1E2
 
-|0DCA2C| SBC.w #$0064 ; Yes, this is 100. It should be 1000.
+|0DCA2C| SBC.w #$0064 ; [BUG] Yes, this is 100. It should be 1000.
 
 |0DCA2F| INC.b $06
 
@@ -11420,7 +11422,7 @@ RaceGameLady_TimeRun:
 |0DCBAA| INC.w $0D90,X
 
 |0DCBAD| LDA.w $0D90,X
-|0DCBB0| CMP.b #$3F
+|0DCBB0| CMP.b #$3F ; [WEIRD] she counts up to 63
 |0DCBB2| BNE .exit
 
 |0DCBB4| STZ.w $0D90,X
@@ -12441,7 +12443,7 @@ SpriteDraw_SickKid:
 
 CheckIfActive_bank0D:
 |0DD48F| LDA.w $0DD0,X
-|0DD492| CMP.b #$09
+|0DD492| CMP.b #$09 ; SPRITE STATE 09
 |0DD494| BNE .inactive
 
 |0DD496| LDA.w $0FC1
@@ -12671,7 +12673,7 @@ PlayerBee_HoneInOnTarget:
 |0DD665| LDA.w $0E20,Y
 
 |0DD668| CMP.b #$75 ; SPRITE 75
-|0DD66A| BNE .not_bottle_vendor
+|0DD66A| BNE .not_bottle_merchant
 
 |0DD66C| TXA
 |0DD66D| INC A
@@ -12681,7 +12683,7 @@ PlayerBee_HoneInOnTarget:
 
 ;---------------------------------------------------------------------------------------------------
 
-.not_bottle_vendor
+.not_bottle_merchant
 |0DD672| LDA.b #$01
 
 |0DD674| PHY
@@ -18025,7 +18027,7 @@ ItemIconPointers:
 |0DFAEF| dw ItemIcons.bottles
 |0DFAF1| dw ItemIcons.bottles
 
-; !WEIRD
+; [WEIRD]
 |0DFAF3| dw ItemIcons.white_glove
 
 ;===================================================================================================

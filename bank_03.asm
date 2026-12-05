@@ -4543,11 +4543,11 @@ NRURURU:
 ; Check for R press from player1 joypad
 |03EA1D| LDA.b $F2
 |03EA1F| AND.b #$10
-|03EA21| BNE .pressing_l
+|03EA21| BNE .pressing_r
 
 |03EA23| JMP.w DebugHandleNonBAGE
 
-.pressing_l
+.pressing_r
 |03EA26| REP #$20
 
 ; check for filename ンルルル

@@ -6069,7 +6069,7 @@ WorldMap_FadeOut:
 
 |0ABA28| LDA.l $7EF3C5
 |0ABA2C| CMP.b #$02
-|0ABA2E| BCS .zelda_rescured
+|0ABA2E| BCS .zelda_rescued
 
 ; clip to black inside color window
 |0ABA30| LDA.b #$80
@@ -6079,7 +6079,7 @@ WorldMap_FadeOut:
 |0ABA34| LDA.b #$61
 |0ABA36| STA.b $9A
 
-.zelda_rescured
+.zelda_rescued
 |0ABA38| LDA.b #$10 ; SFX3.10
 |0ABA3A| STA.w $012F
 
@@ -6174,7 +6174,7 @@ WorldMap_LoadDarkWorldMap:
 
 |0ABAAF| SEP #$30
 
-; Trigger dark world tile map update
+; Trigger dark world tilemap update
 |0ABAB1| LDA.b #$15
 |0ABAB3| STA.b $17
 
@@ -6189,7 +6189,7 @@ WorldMap_LoadSpriteGFX:
 |0ABAB9| LDA.b #$10
 |0ABABB| STA.w $0AAA
 
-|0ABABE| JSL LoadChrHalfSlot
+|0ABABE| JSL SwapSpriteSheet1
 
 |0ABAC2| STZ.w $0AAA
 
@@ -11989,7 +11989,7 @@ pool DungeonMap_DrawLocationMarker
 |0AEBA6| db $0C, $0C
 |0AEBA8| db $08, $0A
 
-.unsued
+.unused
 |0AEBAA| dw $0000, $0060, $00C0, $0120
 |0AEBB2| dw $0180, $01E0, $0240
 

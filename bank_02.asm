@@ -20,7 +20,7 @@ Intro_SetupScreen:
 |028012| LDA.b #$14
 |028014| STA.w $0AAA
 
-|028017| JSL LoadChrHalfSlot
+|028017| JSL SwapSpriteSheet1
 
 |02801B| STZ.w $0AAA
 
@@ -1246,7 +1246,7 @@ Module07_Underworld:
 
 ;---------------------------------------------------------------------------------------------------
 
-|0286BC| JSL LoadChrHalfSlot
+|0286BC| JSL SwapSpriteSheet1
 |0286C0| JSR HandleUnderworldCamera
 
 |0286C3| LDA.b $11
@@ -2676,7 +2676,7 @@ Module07_07_10_LandLinkFromFalling:
 |028DF2| LDA.b #$01
 |028DF4| STA.w $0AAA
 
-|028DF7| JSL LoadChrHalfSlot
+|028DF7| JSL SwapSpriteSheet1
 
 .exit
 |028DFB| RTS
@@ -2690,7 +2690,7 @@ Module07_07_11_CacheRoomAndSetMusic:
 
 |028E03| JSR ResetThenCacheRoomEntryProperties
 |028E06| JSR SetBossOrSancMusicUponEntry
-|028E09| JSL LoadChrHalfSlot
+|028E09| JSL SwapSpriteSheet1
 
 .exit
 |028E0D| RTS
@@ -4123,7 +4123,7 @@ RecoverPositionAfterDrowning:
 |029547| STZ.w $0418
 |02954A| STZ.b $11
 
-; [BUG] this just doen't need to be here at all
+; [BUG] this just doesn't need to be here at all
 ; but it allows 0 hp bunny revival
 |02954C| LDA.l $7EF36D
 |029550| BNE .exit
@@ -5870,20 +5870,19 @@ Module16_04_FadeAndEnd:
 |029DBE| JMP.w ExitToOverworld
 
 ;===================================================================================================
-; TODO names
-;===================================================================================================
+
 pool Module18_GanonEmerges
 
 .submodules
-|029DC1| dw Module18_00 ; 0x00
-|029DC3| dw Module18_01 ; 0x01
-|029DC5| dw Module18_02 ; 0x02
-|029DC7| dw Module18_03 ; 0x03
-|029DC9| dw Module18_04 ; 0x04
-|029DCB| dw Module18_05 ; 0x05
-|029DCD| dw EXIT_029EB7 ; 0x06
-|029DCF| dw Module18_07 ; 0x07
-|029DD1| dw Module18_08 ; 0x08
+|029DC1| dw Module18_00_CallDuck           ; 0x00
+|029DC3| dw Module18_01_InterceptExit      ; 0x01
+|029DC5| dw Module18_02_FadeOut            ; 0x02
+|029DC7| dw Module18_03_InitializePyramid  ; 0x03
+|029DC9| dw Module18_04_LoadOverworld      ; 0x04
+|029DCB| dw Module18_05_InitializeBat      ; 0x05
+|029DCD| dw EXIT_029EB7                    ; 0x06
+|029DCF| dw Module18_07_WaitForBat         ; 0x07
+|029DD1| dw Module18_08_Landing            ; 0x08
 
 endpool
 
@@ -5958,7 +5957,7 @@ Module18_GanonEmerges:
 
 ;===================================================================================================
 
-Module18_00:
+Module18_00_CallDuck:
 |029E26| JSL HandleRoomLayerEffect
 |029E2A| JSL CallForDuckIndoors
 |029E2E| JSL SaveDungeonKeys
@@ -5970,7 +5969,7 @@ Module18_00:
 
 ;===================================================================================================
 
-Module18_01:
+Module18_01_InterceptExit:
 |029E39| JSL HandleRoomLayerEffect
 
 |029E3D| LDA.b $11
@@ -5994,7 +5993,7 @@ Module18_01:
 
 ;===================================================================================================
 
-Module18_02:
+Module18_02_FadeOut:
 |029E55| JSL HandleRoomLayerEffect
 
 |029E59| DEC.b $13
@@ -6014,7 +6013,7 @@ Module18_02:
 
 ;===================================================================================================
 
-Module18_03:
+Module18_03_InitializePyramid:
 |029E6D| LDA.b #$08
 |029E6F| STA.w $1AF0
 |029E72| STZ.w $1AF1
@@ -6030,7 +6029,7 @@ Module18_03:
 
 ;===================================================================================================
 
-Module18_04:
+Module18_04_LoadOverworld:
 |029E82| JSL Overworld_LoadOverlayAndMap
 
 |029E86| LDA.b #$00
@@ -6040,7 +6039,7 @@ Module18_04:
 
 ;===================================================================================================
 
-Module18_05:
+Module18_05_InitializeBat:
 |029E8B| INC.b $13
 
 |029E8D| LDA.b $13
@@ -6077,7 +6076,7 @@ Module18_05:
 
 ;===================================================================================================
 
-Module18_07:
+Module18_07_WaitForBat:
 |029EB8| DEC.b $B0
 |029EBA| BNE EXIT_029EB7
 
@@ -6087,7 +6086,7 @@ Module18_07:
 
 ;===================================================================================================
 
-Module18_08:
+Module18_08_Landing:
 |029EC0| JSL SpawnLandingDuck
 
 |029EC4| RTS
@@ -7297,7 +7296,7 @@ Module09_00_PlayerControl:
 
 |02A4C1| SEP #$20
 
-|02A4C3| JSL LoadChrHalfSlot
+|02A4C3| JSL SwapSpriteSheet1
 |02A4C7| JSR Overworld_OperateCameraScroll
 
 |02A4CA| LDA.b $10
@@ -13002,139 +13001,139 @@ EntranceData:
 
 ; writes to $A0, $048E
 .room_id
-|02C577| dw $0104 ; 0x00
-|02C579| dw $0104 ; 0x01
-|02C57B| dw $0012 ; 0x02
-|02C57D| dw $0060 ; 0x03
-|02C57F| dw $0061 ; 0x04
-|02C581| dw $0062 ; 0x05
-|02C583| dw $00F0 ; 0x06
-|02C585| dw $00F1 ; 0x07
-|02C587| dw $00C9 ; 0x08
-|02C589| dw $0084 ; 0x09
-|02C58B| dw $0085 ; 0x0A
-|02C58D| dw $0083 ; 0x0B
-|02C58F| dw $0063 ; 0x0C
-|02C591| dw $00F2 ; 0x0D
-|02C593| dw $00F3 ; 0x0E
-|02C595| dw $00F4 ; 0x0F
-|02C597| dw $00F5 ; 0x10
-|02C599| dw $00E3 ; 0x11
-|02C59B| dw $00E2 ; 0x12
-|02C59D| dw $00F8 ; 0x13
-|02C59F| dw $00E8 ; 0x14
-|02C5A1| dw $0023 ; 0x15
-|02C5A3| dw $00FB ; 0x16
-|02C5A5| dw $00EB ; 0x17
-|02C5A7| dw $00D5 ; 0x18
-|02C5A9| dw $0024 ; 0x19
-|02C5AB| dw $00FD ; 0x1A
-|02C5AD| dw $00ED ; 0x1B
-|02C5AF| dw $00FE ; 0x1C
-|02C5B1| dw $00EE ; 0x1D
-|02C5B3| dw $00FF ; 0x1E
-|02C5B5| dw $00EF ; 0x1F
-|02C5B7| dw $00DF ; 0x20
-|02C5B9| dw $00F9 ; 0x21
-|02C5BB| dw $00FA ; 0x22
-|02C5BD| dw $00EA ; 0x23
-|02C5BF| dw $00E0 ; 0x24
-|02C5C1| dw $0028 ; 0x25
-|02C5C3| dw $004A ; 0x26
-|02C5C5| dw $0098 ; 0x27
-|02C5C7| dw $0056 ; 0x28
-|02C5C9| dw $0057 ; 0x29
-|02C5CB| dw $0058 ; 0x2A
-|02C5CD| dw $0059 ; 0x2B
-|02C5CF| dw $00E1 ; 0x2C
-|02C5D1| dw $000E ; 0x2D
-|02C5D3| dw $00E6 ; 0x2E
-|02C5D5| dw $00E7 ; 0x2F
-|02C5D7| dw $00E4 ; 0x30
-|02C5D9| dw $00E5 ; 0x31
-|02C5DB| dw $0055 ; 0x32
-|02C5DD| dw $0077 ; 0x33
-|02C5DF| dw $00DB ; 0x34
-|02C5E1| dw $00D6 ; 0x35
-|02C5E3| dw $0010 ; 0x36
-|02C5E5| dw $000C ; 0x37
-|02C5E7| dw $0008 ; 0x38
-|02C5E9| dw $002F ; 0x39
-|02C5EB| dw $003C ; 0x3A
-|02C5ED| dw $002C ; 0x3B
-|02C5EF| dw $0100 ; 0x3C
-|02C5F1| dw $011E ; 0x3D
-|02C5F3| dw $0101 ; 0x3E
-|02C5F5| dw $0101 ; 0x3F
-|02C5F7| dw $0102 ; 0x40
-|02C5F9| dw $0117 ; 0x41
-|02C5FB| dw $0103 ; 0x42
-|02C5FD| dw $0103 ; 0x43
-|02C5FF| dw $0103 ; 0x44
-|02C601| dw $0105 ; 0x45
-|02C603| dw $011F ; 0x46
-|02C605| dw $0106 ; 0x47
-|02C607| dw $0106 ; 0x48
-|02C609| dw $0107 ; 0x49
-|02C60B| dw $0107 ; 0x4A
-|02C60D| dw $0108 ; 0x4B
-|02C60F| dw $0109 ; 0x4C
-|02C611| dw $010A ; 0x4D
-|02C613| dw $010B ; 0x4E
-|02C615| dw $010C ; 0x4F
-|02C617| dw $010C ; 0x50
-|02C619| dw $011B ; 0x51
-|02C61B| dw $011B ; 0x52
-|02C61D| dw $011C ; 0x53
-|02C61F| dw $011C ; 0x54
-|02C621| dw $011E ; 0x55
-|02C623| dw $0120 ; 0x56
-|02C625| dw $0110 ; 0x57
-|02C627| dw $0112 ; 0x58
-|02C629| dw $0111 ; 0x59
-|02C62B| dw $0112 ; 0x5A
-|02C62D| dw $0113 ; 0x5B
-|02C62F| dw $0114 ; 0x5C
-|02C631| dw $0115 ; 0x5D
-|02C633| dw $0115 ; 0x5E
-|02C635| dw $010D ; 0x5F
-|02C637| dw $010F ; 0x60
-|02C639| dw $0119 ; 0x61
-|02C63B| dw $0114 ; 0x62
-|02C63D| dw $0116 ; 0x63
-|02C63F| dw $0121 ; 0x64
-|02C641| dw $0122 ; 0x65
-|02C643| dw $0122 ; 0x66
-|02C645| dw $0118 ; 0x67
-|02C647| dw $011A ; 0x68
-|02C649| dw $010E ; 0x69
-|02C64B| dw $010E ; 0x6A
-|02C64D| dw $011F ; 0x6B
-|02C64F| dw $0123 ; 0x6C
-|02C651| dw $0124 ; 0x6D
-|02C653| dw $0124 ; 0x6E
-|02C655| dw $0125 ; 0x6F
-|02C657| dw $0125 ; 0x70
-|02C659| dw $0126 ; 0x71
-|02C65B| dw $0126 ; 0x72
-|02C65D| dw $0080 ; 0x73
-|02C65F| dw $0051 ; 0x74
-|02C661| dw $0030 ; 0x75
-|02C663| dw $0058 ; 0x76
-|02C665| dw $0067 ; 0x77
-|02C667| dw $0068 ; 0x78
-|02C669| dw $0056 ; 0x79
-|02C66B| dw $00E1 ; 0x7A
-|02C66D| dw $0000 ; 0x7B
-|02C66F| dw $0018 ; 0x7C
-|02C671| dw $0055 ; 0x7D
-|02C673| dw $00E3 ; 0x7E
-|02C675| dw $00E2 ; 0x7F
-|02C677| dw $002F ; 0x80
-|02C679| dw $0011 ; 0x81
-|02C67B| dw $0003 ; 0x82
-|02C67D| dw $0127 ; 0x83
-|02C67F| dw $0120 ; 0x84
+|02C577| dw $0104 ; 0x00 - ROOM 0104
+|02C579| dw $0104 ; 0x01 - ROOM 0104
+|02C57B| dw $0012 ; 0x02 - ROOM 0012
+|02C57D| dw $0060 ; 0x03 - ROOM 0060
+|02C57F| dw $0061 ; 0x04 - ROOM 0061
+|02C581| dw $0062 ; 0x05 - ROOM 0062
+|02C583| dw $00F0 ; 0x06 - ROOM 00F0
+|02C585| dw $00F1 ; 0x07 - ROOM 00F1
+|02C587| dw $00C9 ; 0x08 - ROOM 00C9
+|02C589| dw $0084 ; 0x09 - ROOM 0084
+|02C58B| dw $0085 ; 0x0A - ROOM 0085
+|02C58D| dw $0083 ; 0x0B - ROOM 0083
+|02C58F| dw $0063 ; 0x0C - ROOM 0063
+|02C591| dw $00F2 ; 0x0D - ROOM 00F2
+|02C593| dw $00F3 ; 0x0E - ROOM 00F3
+|02C595| dw $00F4 ; 0x0F - ROOM 00F4
+|02C597| dw $00F5 ; 0x10 - ROOM 00F5
+|02C599| dw $00E3 ; 0x11 - ROOM 00E3
+|02C59B| dw $00E2 ; 0x12 - ROOM 00E2
+|02C59D| dw $00F8 ; 0x13 - ROOM 00F8
+|02C59F| dw $00E8 ; 0x14 - ROOM 00E8
+|02C5A1| dw $0023 ; 0x15 - ROOM 0023
+|02C5A3| dw $00FB ; 0x16 - ROOM 00FB
+|02C5A5| dw $00EB ; 0x17 - ROOM 00EB
+|02C5A7| dw $00D5 ; 0x18 - ROOM 00D5
+|02C5A9| dw $0024 ; 0x19 - ROOM 0024
+|02C5AB| dw $00FD ; 0x1A - ROOM 00FD
+|02C5AD| dw $00ED ; 0x1B - ROOM 00ED
+|02C5AF| dw $00FE ; 0x1C - ROOM 00FE
+|02C5B1| dw $00EE ; 0x1D - ROOM 00EE
+|02C5B3| dw $00FF ; 0x1E - ROOM 00FF
+|02C5B5| dw $00EF ; 0x1F - ROOM 00EF
+|02C5B7| dw $00DF ; 0x20 - ROOM 00DF
+|02C5B9| dw $00F9 ; 0x21 - ROOM 00F9
+|02C5BB| dw $00FA ; 0x22 - ROOM 00FA
+|02C5BD| dw $00EA ; 0x23 - ROOM 00EA
+|02C5BF| dw $00E0 ; 0x24 - ROOM 00E0
+|02C5C1| dw $0028 ; 0x25 - ROOM 0028
+|02C5C3| dw $004A ; 0x26 - ROOM 004A
+|02C5C5| dw $0098 ; 0x27 - ROOM 0098
+|02C5C7| dw $0056 ; 0x28 - ROOM 0056
+|02C5C9| dw $0057 ; 0x29 - ROOM 0057
+|02C5CB| dw $0058 ; 0x2A - ROOM 0058
+|02C5CD| dw $0059 ; 0x2B - ROOM 0059
+|02C5CF| dw $00E1 ; 0x2C - ROOM 00E1
+|02C5D1| dw $000E ; 0x2D - ROOM 000E
+|02C5D3| dw $00E6 ; 0x2E - ROOM 00E6
+|02C5D5| dw $00E7 ; 0x2F - ROOM 00E7
+|02C5D7| dw $00E4 ; 0x30 - ROOM 00E4
+|02C5D9| dw $00E5 ; 0x31 - ROOM 00E5
+|02C5DB| dw $0055 ; 0x32 - ROOM 0055
+|02C5DD| dw $0077 ; 0x33 - ROOM 0077
+|02C5DF| dw $00DB ; 0x34 - ROOM 00DB
+|02C5E1| dw $00D6 ; 0x35 - ROOM 00D6
+|02C5E3| dw $0010 ; 0x36 - ROOM 0010
+|02C5E5| dw $000C ; 0x37 - ROOM 000C
+|02C5E7| dw $0008 ; 0x38 - ROOM 0008
+|02C5E9| dw $002F ; 0x39 - ROOM 002F
+|02C5EB| dw $003C ; 0x3A - ROOM 003C
+|02C5ED| dw $002C ; 0x3B - ROOM 002C
+|02C5EF| dw $0100 ; 0x3C - ROOM 0100
+|02C5F1| dw $011E ; 0x3D - ROOM 011E
+|02C5F3| dw $0101 ; 0x3E - ROOM 0101
+|02C5F5| dw $0101 ; 0x3F - ROOM 0101
+|02C5F7| dw $0102 ; 0x40 - ROOM 0102
+|02C5F9| dw $0117 ; 0x41 - ROOM 0117
+|02C5FB| dw $0103 ; 0x42 - ROOM 0103
+|02C5FD| dw $0103 ; 0x43 - ROOM 0103
+|02C5FF| dw $0103 ; 0x44 - ROOM 0103
+|02C601| dw $0105 ; 0x45 - ROOM 0105
+|02C603| dw $011F ; 0x46 - ROOM 011F
+|02C605| dw $0106 ; 0x47 - ROOM 0106
+|02C607| dw $0106 ; 0x48 - ROOM 0106
+|02C609| dw $0107 ; 0x49 - ROOM 0107
+|02C60B| dw $0107 ; 0x4A - ROOM 0107
+|02C60D| dw $0108 ; 0x4B - ROOM 0108
+|02C60F| dw $0109 ; 0x4C - ROOM 0109
+|02C611| dw $010A ; 0x4D - ROOM 010A
+|02C613| dw $010B ; 0x4E - ROOM 010B
+|02C615| dw $010C ; 0x4F - ROOM 010C
+|02C617| dw $010C ; 0x50 - ROOM 010C
+|02C619| dw $011B ; 0x51 - ROOM 011B
+|02C61B| dw $011B ; 0x52 - ROOM 011B
+|02C61D| dw $011C ; 0x53 - ROOM 011C
+|02C61F| dw $011C ; 0x54 - ROOM 011C
+|02C621| dw $011E ; 0x55 - ROOM 011E
+|02C623| dw $0120 ; 0x56 - ROOM 0120
+|02C625| dw $0110 ; 0x57 - ROOM 0110
+|02C627| dw $0112 ; 0x58 - ROOM 0112
+|02C629| dw $0111 ; 0x59 - ROOM 0111
+|02C62B| dw $0112 ; 0x5A - ROOM 0112
+|02C62D| dw $0113 ; 0x5B - ROOM 0113
+|02C62F| dw $0114 ; 0x5C - ROOM 0114
+|02C631| dw $0115 ; 0x5D - ROOM 0115
+|02C633| dw $0115 ; 0x5E - ROOM 0115
+|02C635| dw $010D ; 0x5F - ROOM 010D
+|02C637| dw $010F ; 0x60 - ROOM 010F
+|02C639| dw $0119 ; 0x61 - ROOM 0119
+|02C63B| dw $0114 ; 0x62 - ROOM 0114
+|02C63D| dw $0116 ; 0x63 - ROOM 0116
+|02C63F| dw $0121 ; 0x64 - ROOM 0121
+|02C641| dw $0122 ; 0x65 - ROOM 0122
+|02C643| dw $0122 ; 0x66 - ROOM 0122
+|02C645| dw $0118 ; 0x67 - ROOM 0118
+|02C647| dw $011A ; 0x68 - ROOM 011A
+|02C649| dw $010E ; 0x69 - ROOM 010E
+|02C64B| dw $010E ; 0x6A - ROOM 010E
+|02C64D| dw $011F ; 0x6B - ROOM 011F
+|02C64F| dw $0123 ; 0x6C - ROOM 0123
+|02C651| dw $0124 ; 0x6D - ROOM 0124
+|02C653| dw $0124 ; 0x6E - ROOM 0124
+|02C655| dw $0125 ; 0x6F - ROOM 0125
+|02C657| dw $0125 ; 0x70 - ROOM 0125
+|02C659| dw $0126 ; 0x71 - ROOM 0126
+|02C65B| dw $0126 ; 0x72 - ROOM 0126
+|02C65D| dw $0080 ; 0x73 - ROOM 0080
+|02C65F| dw $0051 ; 0x74 - ROOM 0051
+|02C661| dw $0030 ; 0x75 - ROOM 0030
+|02C663| dw $0058 ; 0x76 - ROOM 0058
+|02C665| dw $0067 ; 0x77 - ROOM 0067
+|02C667| dw $0068 ; 0x78 - ROOM 0068
+|02C669| dw $0056 ; 0x79 - ROOM 0056
+|02C66B| dw $00E1 ; 0x7A - ROOM 00E1
+|02C66D| dw $0000 ; 0x7B - ROOM 0000
+|02C66F| dw $0018 ; 0x7C - ROOM 0018
+|02C671| dw $0055 ; 0x7D - ROOM 0055
+|02C673| dw $00E3 ; 0x7E - ROOM 00E3
+|02C675| dw $00E2 ; 0x7F - ROOM 00E2
+|02C677| dw $002F ; 0x80 - ROOM 002F
+|02C679| dw $0011 ; 0x81 - ROOM 0011
+|02C67B| dw $0003 ; 0x82 - ROOM 0003
+|02C67D| dw $0127 ; 0x83 - ROOM 0127
+|02C67F| dw $0120 ; 0x84 - ROOM 0120
 
 ;---------------------------------------------------------------------------------------------------
 
@@ -18074,7 +18073,7 @@ LoadOverworldFromSpecialOverworld:
 
 |02E837| SEP #$30
 
-|02E839| JSL ResetSwimmingState
+|02E839| JSL HaltAcceleration
 |02E83D| JSR LoadGraphicsAndScreenSize
 
 |02E840| LDA.b #$E4

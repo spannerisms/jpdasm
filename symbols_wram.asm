@@ -19,7 +19,6 @@
 ; "FREE RAM: <size>" to make finding free space easier
 ; Larger blocks will say "BIG FREE RAM"
 ;
-; For documentation on hardware registers, see «registers.asm»
 ; For documentation on save game data, see «symbols_sram.asm»
 ; For documentation on APU addresses, see «symbols_apu.asm»
 ;===================================================================================================
@@ -300,11 +299,11 @@ FSHFSH          = $7E004F
 STRAFE          = $7E0050
 
 ; Target Y coordinate Link should fall to
-; Cache's coordinates for slope detection and spiral stairs
-TARGETY         = $7E0051
-TARGETYH        = $7E0052
-TARGETX         = $7E0053
-TARGETXH        = $7E0054
+; Caches coordinates for slope detection and spiral stairs
+LANDINGY        = $7E0051
+LANDINGYH       = $7E0052
+LANDINGX        = $7E0053
+LANDINGXH       = $7E0054
 
 ; When set, Link is invisible and untouchable.
 CAPEON          = $7E0055
@@ -624,7 +623,7 @@ SCRAPBE         = $7E00BE
 ;    $D1 TMPTRG - base+$084
 ;    $D4 TMPTRH - base+$086
 ;    $D7 TMPTRI - base+$100
-;    $DA TMPTRK - base+$180
+;    $DA TMPTRJ - base+$180
 ;    $DD TMPTRK - base+$200
 TMPTRAL         = $7E00BF
 TMPTRAH         = $7E00C0
@@ -792,7 +791,7 @@ UNUSED_7E0113   = $7E0113
 TILEUW          = $7E0114
 TILEUWH         = $7E0115
 
-; Index for high bytes for VRAM tile map uploads.
+; Index for high bytes for VRAM tilemap uploads.
 ; Also used for VRAM address for various other uploads.
 ARBTMAP         = $7E0116
 ARBTMAPH        = $7E0117
@@ -954,7 +953,7 @@ URHEREXH        = $7E0216
 URHEREY         = $7E0217
 URHEREYH        = $7E0218
 
-; Location of HUD tile map in VRAM.
+; Location of HUD tilemap in VRAM.
 ; Written when loading a file and called upon during NMI.
 HUDLOC          = $7E0219
 HUDLOCH         = $7E021A
@@ -1086,7 +1085,7 @@ JUMPDELAY       = $7E02C5
 ; Seems to be a counter for Link's bouncing and how many shifts right to perform.
 BOUNCESHIFT     = $7E02C6
 
-; Link's recoil controlled by above before writing to KNOCKBZ.
+; Link's recoil controlled by above before writing to KNBZ.
 REBOUNCE        = $7E02C7
 
 ; FREE RAM: 0x01
@@ -1099,7 +1098,7 @@ PITANIMX        = $7E02C9
 ; TODO unsure of what it accomplishes.
 PUSHFALL        = $7E02CA
 
-; TODO swim stroke timer?
+; Swim stroke timer?
 STROKETIME      = $7E02CB
 
 ; Acts as a step offset for swimming.
@@ -1449,7 +1448,7 @@ AFLAGYH         = $7E0339
 AFLAGX          = $7E033A
 AFLAGXH         = $7E033B
 
-; Swim acceleration and thrust, related to gaining speed in the water.
+; Swim/ice acceleration and thrust, related to gaining speed in the water.
 SWIMACCELY      = $7E033C
 SWIMTHRUSTY     = $7E033D
 SWIMACCELX      = $7E033E
@@ -1659,7 +1658,7 @@ HOPTIME         = $7E0375
 ; w - grabbing wall
 GRABBING        = $7E0376
 
-; Frame of grabbing?
+; Frame of grabbing
 GRABFRAME       = $7E0377
 
 ; Timer related to changing directions on inter-room spiral stairs.
@@ -2160,7 +2159,7 @@ UNUSED_7E044D   = $7E044D
 
 ; Indexes layer swap doors when building rooms.
 LSWAPI          = $7E044E
-LSWAPIL         = $7E044F
+LSWAPIH         = $7E044F
 
 ; Indexes dungeon swap doors when building rooms.
 DSWAPI          = $7E0450
@@ -2303,7 +2302,7 @@ BWALLT2H        = $7E0489
 STAIRID         = $7E048A
 STAIRIDH        = $7E048B
 
-; Tile map index of stair interacted with
+; Tilemap index of stair interacted with
 STAIRT          = $7E048C
 STAIRTH         = $7E048D
 
@@ -2380,8 +2379,8 @@ M16CHXH         = $7E04AD
 STRXCLSS        = $7E04AE
 STRXCLSSH       = $7E04AF
 
-; TODO
-; Tilemap thing with unused object.
+; Tilemap thing with unused door-switch object.
+; Set to $8000 if inactive
 UTMAP           = $7E04B0
 UTMAPH          = $7E04B1
 
@@ -2434,7 +2433,7 @@ UNUSED_7E04C3   = $7E04C3
 ; Number of chances left for chest minigames.
 CREDITS         = $7E04C4
 
-; Control's Ganon's vulnerability.
+; Controls Ganon's vulnerability.
 HITPIG          = $7E04C5
 
 ; Overworld entrance cutscene to play
@@ -2452,7 +2451,7 @@ PEGCOUNTH       = $7E04C9
 BEEP            = $7E04CA
 
 ; FREE RAM: 0x25
-UNUSED_7E04CA   = $7E04CB
+UNUSED_7E04CB   = $7E04CB
 
 ; Countdown timers for torches.
 TORCHTM0        = $7E04F0
@@ -2502,7 +2501,7 @@ MANIPTYPE       = $7E0500
 ; Offset into ROM data of the object
 MANIPOBJX       = $7E0520
 
-; Tile map position for manipulables
+; Tilemap position for manipulables
 MANIPTMAPX      = $7E0540
 
 ; Replacement tiles for manipulables
@@ -2674,9 +2673,9 @@ PUSHFLIP        = $7E0641
 SPRTAG          = $7E0642
 
 ; FREE RAM: 0x03
-UNSUED_7E0643   = $7E0643
-UNSUED_7E0644   = $7E0644
-UNSUED_7E0645   = $7E0645
+UNUSED_7E0643   = $7E0643
+UNUSED_7E0644   = $7E0644
+UNUSED_7E0645   = $7E0645
 
 ; Set by somaria when on a switch
 SOMBTN          = $7E0646
@@ -3245,7 +3244,7 @@ TINKBG          = $7E0B68
 ; Also controls tutorial guard message increment.
 BLINDDIR        = $7E0B69
 
-; Used by beamos lasers and desert statues to index amongst themselves
+; Used by beamos lasers and desert statues to index/count amongst themselves
 ; Also used for Blind's current phase
 LIMSPRCT        = $7E0B6A
 
@@ -3375,7 +3374,7 @@ SPREANCID       = $7E0BBE
 SPRFANCID       = $7E0BBF
 
 ; Slots of currently loaded sprites.
-; Half redundant, but has special flagging before with negative values.
+; Half redundant, but has special flagging with negative values.
 SPR0SLOT        = $7E0BC0
 SPR1SLOT        = $7E0BC1
 SPR2SLOT        = $7E0BC2
@@ -3393,7 +3392,7 @@ SPRDSLOT        = $7E0BCD
 SPRESLOT        = $7E0BCE
 SPRFSLOT        = $7E0BCF
 
-; On the overworld, this contains a pointer to the address in OWDEATH of the sprite.
+; On the overworld, this contains a pointer to the address in OWBENCH of the sprite.
 ; Thus, the table is twice as large on the overworld
 SPR0OWDL        = $7E0BC0
 SPR0OWDH        = $7E0BC1
@@ -3428,13 +3427,7 @@ SPREOWDH        = $7E0BDD
 SPRFOWDL        = $7E0BDE
 SPRFOWDH        = $7E0BDF
 
-; TODO
-; iwbs pppp
-;   i - disable tile interaction
-;   w - something water
-;   b - sprite is blocked by shield
-;   s - taking damage sfx to use TODO name
-;   p - prize pack
+; Prize pack, etc
 SPR0PRIZE       = $7E0BE0
 SPR1PRIZE       = $7E0BE1
 SPR2PRIZE       = $7E0BE2
@@ -3685,15 +3678,7 @@ SPRDSCR         = $7E0CA7
 SPRESCR         = $7E0CA8
 SPRFSCR         = $7E0CA9
 
-; aixd tspr
-;   a - TODO
-;   i - 
-;   x - 
-;   d - 
-;   t - 
-;   s - 
-;   p - something with hookshot drag TODO
-;   r - Handles behavior with previous deaths flagged in $7F:DF80 (0: default | 1: ignore)
+; deflection
 SPR0DEFL        = $7E0CAA
 SPR1DEFL        = $7E0CAB
 SPR2DEFL        = $7E0CAC
@@ -3820,7 +3805,7 @@ DMAPROWL        = $7E0CF5
 DMAPROWH        = $7E0CF6
 
 ; Prize pack counter for bush prizes on the overworld.
-BUSHPACKX       = $7E0CF7
+BUSHPACK        = $7E0CF7
 
 ; Used for calculating SFX panning.
 PANTEMP         = $7E0CF8
@@ -3852,779 +3837,761 @@ PAL2FH          = $7E0CFF
 
 ; Sprite coordinates
 ; y low
-SPR0_YL         = $7E0D00
-SPR1_YL         = $7E0D01
-SPR2_YL         = $7E0D02
-SPR3_YL         = $7E0D03
-SPR4_YL         = $7E0D04
-SPR5_YL         = $7E0D05
-SPR6_YL         = $7E0D06
-SPR7_YL         = $7E0D07
-SPR8_YL         = $7E0D08
-SPR9_YL         = $7E0D09
-SPRA_YL         = $7E0D0A
-SPRB_YL         = $7E0D0B
-SPRC_YL         = $7E0D0C
-SPRD_YL         = $7E0D0D
-SPRE_YL         = $7E0D0E
-SPRF_YL         = $7E0D0F
+SPR0YL          = $7E0D00
+SPR1YL          = $7E0D01
+SPR2YL          = $7E0D02
+SPR3YL          = $7E0D03
+SPR4YL          = $7E0D04
+SPR5YL          = $7E0D05
+SPR6YL          = $7E0D06
+SPR7YL          = $7E0D07
+SPR8YL          = $7E0D08
+SPR9YL          = $7E0D09
+SPRAYL          = $7E0D0A
+SPRBYL          = $7E0D0B
+SPRCYL          = $7E0D0C
+SPRDYL          = $7E0D0D
+SPREYL          = $7E0D0E
+SPRFYL          = $7E0D0F
 
 ; x low
-SPR0_XL         = $7E0D10
-SPR1_XL         = $7E0D11
-SPR2_XL         = $7E0D12
-SPR3_XL         = $7E0D13
-SPR4_XL         = $7E0D14
-SPR5_XL         = $7E0D15
-SPR6_XL         = $7E0D16
-SPR7_XL         = $7E0D17
-SPR8_XL         = $7E0D18
-SPR9_XL         = $7E0D19
-SPRA_XL         = $7E0D1A
-SPRB_XL         = $7E0D1B
-SPRC_XL         = $7E0D1C
-SPRD_XL         = $7E0D1D
-SPRE_XL         = $7E0D1E
-SPRF_XL         = $7E0D1F
+SPR0XL          = $7E0D10
+SPR1XL          = $7E0D11
+SPR2XL          = $7E0D12
+SPR3XL          = $7E0D13
+SPR4XL          = $7E0D14
+SPR5XL          = $7E0D15
+SPR6XL          = $7E0D16
+SPR7XL          = $7E0D17
+SPR8XL          = $7E0D18
+SPR9XL          = $7E0D19
+SPRAXL          = $7E0D1A
+SPRBXL          = $7E0D1B
+SPRCXL          = $7E0D1C
+SPRDXL          = $7E0D1D
+SPREXL          = $7E0D1E
+SPRFXL          = $7E0D1F
 
 ; y high
-SPR0_YH         = $7E0D20
-SPR1_YH         = $7E0D21
-SPR2_YH         = $7E0D22
-SPR3_YH         = $7E0D23
-SPR4_YH         = $7E0D24
-SPR5_YH         = $7E0D25
-SPR6_YH         = $7E0D26
-SPR7_YH         = $7E0D27
-SPR8_YH         = $7E0D28
-SPR9_YH         = $7E0D29
-SPRA_YH         = $7E0D2A
-SPRB_YH         = $7E0D2B
-SPRC_YH         = $7E0D2C
-SPRD_YH         = $7E0D2D
-SPRE_YH         = $7E0D2E
-SPRF_YH         = $7E0D2F
+SPR0YH          = $7E0D20
+SPR1YH          = $7E0D21
+SPR2YH          = $7E0D22
+SPR3YH          = $7E0D23
+SPR4YH          = $7E0D24
+SPR5YH          = $7E0D25
+SPR6YH          = $7E0D26
+SPR7YH          = $7E0D27
+SPR8YH          = $7E0D28
+SPR9YH          = $7E0D29
+SPRAYH          = $7E0D2A
+SPRBYH          = $7E0D2B
+SPRCYH          = $7E0D2C
+SPRDYH          = $7E0D2D
+SPREYH          = $7E0D2E
+SPRFYH          = $7E0D2F
 
 ; x high
-SPR0_XH         = $7E0D30
-SPR1_XH         = $7E0D31
-SPR2_XH         = $7E0D32
-SPR3_XH         = $7E0D33
-SPR4_XH         = $7E0D34
-SPR5_XH         = $7E0D35
-SPR6_XH         = $7E0D36
-SPR7_XH         = $7E0D37
-SPR8_XH         = $7E0D38
-SPR9_XH         = $7E0D39
-SPRA_XH         = $7E0D3A
-SPRB_XH         = $7E0D3B
-SPRC_XH         = $7E0D3C
-SPRD_XH         = $7E0D3D
-SPRE_XH         = $7E0D3E
-SPRF_XH         = $7E0D3F
+SPR0XH          = $7E0D30
+SPR1XH          = $7E0D31
+SPR2XH          = $7E0D32
+SPR3XH          = $7E0D33
+SPR4XH          = $7E0D34
+SPR5XH          = $7E0D35
+SPR6XH          = $7E0D36
+SPR7XH          = $7E0D37
+SPR8XH          = $7E0D38
+SPR9XH          = $7E0D39
+SPRAXH          = $7E0D3A
+SPRBXH          = $7E0D3B
+SPRCXH          = $7E0D3C
+SPRDXH          = $7E0D3D
+SPREXH          = $7E0D3E
+SPRFXH          = $7E0D3F
 
-; Sprite velocity
+; Sprite speed
 ; y-axis
-SPR0_VY         = $7E0D40
-SPR1_VY         = $7E0D41
-SPR2_VY         = $7E0D42
-SPR3_VY         = $7E0D43
-SPR4_VY         = $7E0D44
-SPR5_VY         = $7E0D45
-SPR6_VY         = $7E0D46
-SPR7_VY         = $7E0D47
-SPR8_VY         = $7E0D48
-SPR9_VY         = $7E0D49
-SPRA_VY         = $7E0D4A
-SPRB_VY         = $7E0D4B
-SPRC_VY         = $7E0D4C
-SPRD_VY         = $7E0D4D
-SPRE_VY         = $7E0D4E
-SPRF_VY         = $7E0D4F
+SPR0VY          = $7E0D40
+SPR1VY          = $7E0D41
+SPR2VY          = $7E0D42
+SPR3VY          = $7E0D43
+SPR4VY          = $7E0D44
+SPR5VY          = $7E0D45
+SPR6VY          = $7E0D46
+SPR7VY          = $7E0D47
+SPR8VY          = $7E0D48
+SPR9VY          = $7E0D49
+SPRAVY          = $7E0D4A
+SPRBVY          = $7E0D4B
+SPRCVY          = $7E0D4C
+SPRDVY          = $7E0D4D
+SPREVY          = $7E0D4E
+SPRFVY          = $7E0D4F
 
 ; x-axis
-SPR0_VX         = $7E0D50
-SPR1_VX         = $7E0D51
-SPR2_VX         = $7E0D52
-SPR3_VX         = $7E0D53
-SPR4_VX         = $7E0D54
-SPR5_VX         = $7E0D55
-SPR6_VX         = $7E0D56
-SPR7_VX         = $7E0D57
-SPR8_VX         = $7E0D58
-SPR9_VX         = $7E0D59
-SPRA_VX         = $7E0D5A
-SPRB_VX         = $7E0D5B
-SPRC_VX         = $7E0D5C
-SPRD_VX         = $7E0D5D
-SPRE_VX         = $7E0D5E
-SPRF_VX         = $7E0D5F
+SPR0VX          = $7E0D50
+SPR1VX          = $7E0D51
+SPR2VX          = $7E0D52
+SPR3VX          = $7E0D53
+SPR4VX          = $7E0D54
+SPR5VX          = $7E0D55
+SPR6VX          = $7E0D56
+SPR7VX          = $7E0D57
+SPR8VX          = $7E0D58
+SPR9VX          = $7E0D59
+SPRAVX          = $7E0D5A
+SPRBVX          = $7E0D5B
+SPRCVX          = $7E0D5C
+SPRDVX          = $7E0D5D
+SPREVX          = $7E0D5E
+SPRFVX          = $7E0D5F
 
 ; subpixels
-SPR0_SUBVY      = $7E0D60
-SPR1_SUBVY      = $7E0D61
-SPR2_SUBVY      = $7E0D62
-SPR3_SUBVY      = $7E0D63
-SPR4_SUBVY      = $7E0D64
-SPR5_SUBVY      = $7E0D65
-SPR6_SUBVY      = $7E0D66
-SPR7_SUBVY      = $7E0D67
-SPR8_SUBVY      = $7E0D68
-SPR9_SUBVY      = $7E0D69
-SPRA_SUBVY      = $7E0D6A
-SPRB_SUBVY      = $7E0D6B
-SPRC_SUBVY      = $7E0D6C
-SPRD_SUBVY      = $7E0D6D
-SPRE_SUBVY      = $7E0D6E
-SPRF_SUBVY      = $7E0D6F
+SPR0SUBVY       = $7E0D60
+SPR1SUBVY       = $7E0D61
+SPR2SUBVY       = $7E0D62
+SPR3SUBVY       = $7E0D63
+SPR4SUBVY       = $7E0D64
+SPR5SUBVY       = $7E0D65
+SPR6SUBVY       = $7E0D66
+SPR7SUBVY       = $7E0D67
+SPR8SUBVY       = $7E0D68
+SPR9SUBVY       = $7E0D69
+SPRASUBVY       = $7E0D6A
+SPRBSUBVY       = $7E0D6B
+SPRCSUBVY       = $7E0D6C
+SPRDSUBVY       = $7E0D6D
+SPRESUBVY       = $7E0D6E
+SPRFSUBVY       = $7E0D6F
 
-SPR0_SUBVX      = $7E0D70
-SPR1_SUBVX      = $7E0D71
-SPR2_SUBVX      = $7E0D72
-SPR3_SUBVX      = $7E0D73
-SPR4_SUBVX      = $7E0D74
-SPR5_SUBVX      = $7E0D75
-SPR6_SUBVX      = $7E0D76
-SPR7_SUBVX      = $7E0D77
-SPR8_SUBVX      = $7E0D78
-SPR9_SUBVX      = $7E0D79
-SPRA_SUBVX      = $7E0D7A
-SPRB_SUBVX      = $7E0D7B
-SPRC_SUBVX      = $7E0D7C
-SPRD_SUBVX      = $7E0D7D
-SPRE_SUBVX      = $7E0D7E
-SPRF_SUBVX      = $7E0D7F
+SPR0SUBVX       = $7E0D70
+SPR1SUBVX       = $7E0D71
+SPR2SUBVX       = $7E0D72
+SPR3SUBVX       = $7E0D73
+SPR4SUBVX       = $7E0D74
+SPR5SUBVX       = $7E0D75
+SPR6SUBVX       = $7E0D76
+SPR7SUBVX       = $7E0D77
+SPR8SUBVX       = $7E0D78
+SPR9SUBVX       = $7E0D79
+SPRASUBVX       = $7E0D7A
+SPRBSUBVX       = $7E0D7B
+SPRCSUBVX       = $7E0D7C
+SPRDSUBVX       = $7E0D7D
+SPRESUBVX       = $7E0D7E
+SPRFSUBVX       = $7E0D7F
 
-; TODO
-SPR0_0D80       = $7E0D80
-SPR1_0D80       = $7E0D81
-SPR2_0D80       = $7E0D82
-SPR3_0D80       = $7E0D83
-SPR4_0D80       = $7E0D84
-SPR5_0D80       = $7E0D85
-SPR6_0D80       = $7E0D86
-SPR7_0D80       = $7E0D87
-SPR8_0D80       = $7E0D88
-SPR9_0D80       = $7E0D89
-SPRA_0D80       = $7E0D8A
-SPRB_0D80       = $7E0D8B
-SPRC_0D80       = $7E0D8C
-SPRD_0D80       = $7E0D8D
-SPRE_0D80       = $7E0D8E
-SPRF_0D80       = $7E0D8F
+; Misc variable; mostly used for AI state
+SPR0AI          = $7E0D80
+SPR1AI          = $7E0D81
+SPR2AI          = $7E0D82
+SPR3AI          = $7E0D83
+SPR4AI          = $7E0D84
+SPR5AI          = $7E0D85
+SPR6AI          = $7E0D86
+SPR7AI          = $7E0D87
+SPR8AI          = $7E0D88
+SPR9AI          = $7E0D89
+SPRAAI          = $7E0D8A
+SPRBAI          = $7E0D8B
+SPRCAI          = $7E0D8C
+SPRDAI          = $7E0D8D
+SPREAI          = $7E0D8E
+SPRFAI          = $7E0D8F
 
-; TODO
-SPR0_0D90       = $7E0D90
-SPR1_0D90       = $7E0D91
-SPR2_0D90       = $7E0D92
-SPR3_0D90       = $7E0D93
-SPR4_0D90       = $7E0D94
-SPR5_0D90       = $7E0D95
-SPR6_0D90       = $7E0D96
-SPR7_0D90       = $7E0D97
-SPR8_0D90       = $7E0D98
-SPR9_0D90       = $7E0D99
-SPRA_0D90       = $7E0D9A
-SPRB_0D90       = $7E0D9B
-SPRC_0D90       = $7E0D9C
-SPRD_0D90       = $7E0D9D
-SPRE_0D90       = $7E0D9E
-SPRF_0D90       = $7E0D9F
+; Misc variable
+SPR0MISCA       = $7E0D90
+SPR1MISCA       = $7E0D91
+SPR2MISCA       = $7E0D92
+SPR3MISCA       = $7E0D93
+SPR4MISCA       = $7E0D94
+SPR5MISCA       = $7E0D95
+SPR6MISCA       = $7E0D96
+SPR7MISCA       = $7E0D97
+SPR8MISCA       = $7E0D98
+SPR9MISCA       = $7E0D99
+SPRAMISCA       = $7E0D9A
+SPRBMISCA       = $7E0D9B
+SPRCMISCA       = $7E0D9C
+SPRDMISCA       = $7E0D9D
+SPREMISCA       = $7E0D9E
+SPRFMISCA       = $7E0D9F
 
-; TODO
-SPR0_0DA0       = $7E0DA0
-SPR1_0DA0       = $7E0DA1
-SPR2_0DA0       = $7E0DA2
-SPR3_0DA0       = $7E0DA3
-SPR4_0DA0       = $7E0DA4
-SPR5_0DA0       = $7E0DA5
-SPR6_0DA0       = $7E0DA6
-SPR7_0DA0       = $7E0DA7
-SPR8_0DA0       = $7E0DA8
-SPR9_0DA0       = $7E0DA9
-SPRA_0DA0       = $7E0DAA
-SPRB_0DA0       = $7E0DAB
-SPRC_0DA0       = $7E0DAC
-SPRD_0DA0       = $7E0DAD
-SPRE_0DA0       = $7E0DAE
-SPRF_0DA0       = $7E0DAF
+; Misc variable
+SPR0MISCB       = $7E0DA0
+SPR1MISCB       = $7E0DA1
+SPR2MISCB       = $7E0DA2
+SPR3MISCB       = $7E0DA3
+SPR4MISCB       = $7E0DA4
+SPR5MISCB       = $7E0DA5
+SPR6MISCB       = $7E0DA6
+SPR7MISCB       = $7E0DA7
+SPR8MISCB       = $7E0DA8
+SPR9MISCB       = $7E0DA9
+SPRAMISCB       = $7E0DAA
+SPRBMISCB       = $7E0DAB
+SPRCMISCB       = $7E0DAC
+SPRDMISCB       = $7E0DAD
+SPREMISCB       = $7E0DAE
+SPRFMISCB       = $7E0DAF
 
-; TODO
-SPR0_0DB0       = $7E0DB0
-SPR1_0DB0       = $7E0DB1
-SPR2_0DB0       = $7E0DB2
-SPR3_0DB0       = $7E0DB3
-SPR4_0DB0       = $7E0DB4
-SPR5_0DB0       = $7E0DB5
-SPR6_0DB0       = $7E0DB6
-SPR7_0DB0       = $7E0DB7
-SPR8_0DB0       = $7E0DB8
-SPR9_0DB0       = $7E0DB9
-SPRA_0DB0       = $7E0DBA
-SPRB_0DB0       = $7E0DBB
-SPRC_0DB0       = $7E0DBC
-SPRD_0DB0       = $7E0DBD
-SPRE_0DB0       = $7E0DBE
-SPRF_0DB0       = $7E0DBF
+; Misc variable
+SPR0MISCC       = $7E0DB0
+SPR1MISCC       = $7E0DB1
+SPR2MISCC       = $7E0DB2
+SPR3MISCC       = $7E0DB3
+SPR4MISCC       = $7E0DB4
+SPR5MISCC       = $7E0DB5
+SPR6MISCC       = $7E0DB6
+SPR7MISCC       = $7E0DB7
+SPR8MISCC       = $7E0DB8
+SPR9MISCC       = $7E0DB9
+SPRAMISCC       = $7E0DBA
+SPRBMISCC       = $7E0DBB
+SPRCMISCC       = $7E0DBC
+SPRDMISCC       = $7E0DBD
+SPREMISCC       = $7E0DBE
+SPRFMISCC       = $7E0DBF
 
 ; Mostly used as graphics control
-SPR0_POSE       = $7E0DC0
-SPR1_POSE       = $7E0DC1
-SPR2_POSE       = $7E0DC2
-SPR3_POSE       = $7E0DC3
-SPR4_POSE       = $7E0DC4
-SPR5_POSE       = $7E0DC5
-SPR6_POSE       = $7E0DC6
-SPR7_POSE       = $7E0DC7
-SPR8_POSE       = $7E0DC8
-SPR9_POSE       = $7E0DC9
-SPRA_POSE       = $7E0DCA
-SPRB_POSE       = $7E0DCB
-SPRC_POSE       = $7E0DCC
-SPRD_POSE       = $7E0DCD
-SPRE_POSE       = $7E0DCE
-SPRF_POSE       = $7E0DCF
+SPR0ANIM        = $7E0DC0
+SPR1ANIM        = $7E0DC1
+SPR2ANIM        = $7E0DC2
+SPR3ANIM        = $7E0DC3
+SPR4ANIM        = $7E0DC4
+SPR5ANIM        = $7E0DC5
+SPR6ANIM        = $7E0DC6
+SPR7ANIM        = $7E0DC7
+SPR8ANIM        = $7E0DC8
+SPR9ANIM        = $7E0DC9
+SPRAANIM        = $7E0DCA
+SPRBANIM        = $7E0DCB
+SPRCANIM        = $7E0DCC
+SPRDANIM        = $7E0DCD
+SPREANIM        = $7E0DCE
+SPRFANIM        = $7E0DCF
 
 ; Main AI state of the sprite
-SPR0_STATE      = $7E0DD0
-SPR1_STATE      = $7E0DD1
-SPR2_STATE      = $7E0DD2
-SPR3_STATE      = $7E0DD3
-SPR4_STATE      = $7E0DD4
-SPR5_STATE      = $7E0DD5
-SPR6_STATE      = $7E0DD6
-SPR7_STATE      = $7E0DD7
-SPR8_STATE      = $7E0DD8
-SPR9_STATE      = $7E0DD9
-SPRA_STATE      = $7E0DDA
-SPRB_STATE      = $7E0DDB
-SPRC_STATE      = $7E0DDC
-SPRD_STATE      = $7E0DDD
-SPRE_STATE      = $7E0DDE
-SPRF_STATE      = $7E0DDF
+SPR0STATE       = $7E0DD0
+SPR1STATE       = $7E0DD1
+SPR2STATE       = $7E0DD2
+SPR3STATE       = $7E0DD3
+SPR4STATE       = $7E0DD4
+SPR5STATE       = $7E0DD5
+SPR6STATE       = $7E0DD6
+SPR7STATE       = $7E0DD7
+SPR8STATE       = $7E0DD8
+SPR9STATE       = $7E0DD9
+SPRASTATE       = $7E0DDA
+SPRBSTATE       = $7E0DDB
+SPRCSTATE       = $7E0DDC
+SPRDSTATE       = $7E0DDD
+SPRESTATE       = $7E0DDE
+SPRFSTATE       = $7E0DDF
 
-; TODO
-SPR0_0DE0       = $7E0DE0
-SPR1_0DE0       = $7E0DE1
-SPR2_0DE0       = $7E0DE2
-SPR3_0DE0       = $7E0DE3
-SPR4_0DE0       = $7E0DE4
-SPR5_0DE0       = $7E0DE5
-SPR6_0DE0       = $7E0DE6
-SPR7_0DE0       = $7E0DE7
-SPR8_0DE0       = $7E0DE8
-SPR9_0DE0       = $7E0DE9
-SPRA_0DE0       = $7E0DEA
-SPRB_0DE0       = $7E0DEB
-SPRC_0DE0       = $7E0DEC
-SPRD_0DE0       = $7E0DED
-SPRE_0DE0       = $7E0DEE
-SPRF_0DE0       = $7E0DEF
+; Misc variable; often direction
+SPR0MISCD       = $7E0DE0
+SPR1MISCD       = $7E0DE1
+SPR2MISCD       = $7E0DE2
+SPR3MISCD       = $7E0DE3
+SPR4MISCD       = $7E0DE4
+SPR5MISCD       = $7E0DE5
+SPR6MISCD       = $7E0DE6
+SPR7MISCD       = $7E0DE7
+SPR8MISCD       = $7E0DE8
+SPR9MISCD       = $7E0DE9
+SPRAMISCD       = $7E0DEA
+SPRBMISCD       = $7E0DEB
+SPRCMISCD       = $7E0DEC
+SPRDMISCD       = $7E0DED
+SPREMISCD       = $7E0DEE
+SPRFMISCD       = $7E0DEF
 
-; Auto-decremented timers
-SPR0_TIMER_A    = $7E0DF0
-SPR1_TIMER_A    = $7E0DF1
-SPR2_TIMER_A    = $7E0DF2
-SPR3_TIMER_A    = $7E0DF3
-SPR4_TIMER_A    = $7E0DF4
-SPR5_TIMER_A    = $7E0DF5
-SPR6_TIMER_A    = $7E0DF6
-SPR7_TIMER_A    = $7E0DF7
-SPR8_TIMER_A    = $7E0DF8
-SPR9_TIMER_A    = $7E0DF9
-SPRA_TIMER_A    = $7E0DFA
-SPRB_TIMER_A    = $7E0DFB
-SPRC_TIMER_A    = $7E0DFC
-SPRD_TIMER_A    = $7E0DFD
-SPRE_TIMER_A    = $7E0DFE
-SPRF_TIMER_A    = $7E0DFF
+; Auto-decremented timer
+SPR0TIMERA      = $7E0DF0
+SPR1TIMERA      = $7E0DF1
+SPR2TIMERA      = $7E0DF2
+SPR3TIMERA      = $7E0DF3
+SPR4TIMERA      = $7E0DF4
+SPR5TIMERA      = $7E0DF5
+SPR6TIMERA      = $7E0DF6
+SPR7TIMERA      = $7E0DF7
+SPR8TIMERA      = $7E0DF8
+SPR9TIMERA      = $7E0DF9
+SPRATIMERA      = $7E0DFA
+SPRBTIMERA      = $7E0DFB
+SPRCTIMERA      = $7E0DFC
+SPRDTIMERA      = $7E0DFD
+SPRETIMERA      = $7E0DFE
+SPRFTIMERA      = $7E0DFF
 
-; TODO
-SPR0_TIMER_B    = $7E0E00
-SPR1_TIMER_B    = $7E0E01
-SPR2_TIMER_B    = $7E0E02
-SPR3_TIMER_B    = $7E0E03
-SPR4_TIMER_B    = $7E0E04
-SPR5_TIMER_B    = $7E0E05
-SPR6_TIMER_B    = $7E0E06
-SPR7_TIMER_B    = $7E0E07
-SPR8_TIMER_B    = $7E0E08
-SPR9_TIMER_B    = $7E0E09
-SPRA_TIMER_B    = $7E0E0A
-SPRB_TIMER_B    = $7E0E0B
-SPRC_TIMER_B    = $7E0E0C
-SPRD_TIMER_B    = $7E0E0D
-SPRE_TIMER_B    = $7E0E0E
-SPRF_TIMER_B    = $7E0E0F
+; Auto-decremented timer
+SPR0TIMERB      = $7E0E00
+SPR1TIMERB      = $7E0E01
+SPR2TIMERB      = $7E0E02
+SPR3TIMERB      = $7E0E03
+SPR4TIMERB      = $7E0E04
+SPR5TIMERB      = $7E0E05
+SPR6TIMERB      = $7E0E06
+SPR7TIMERB      = $7E0E07
+SPR8TIMERB      = $7E0E08
+SPR9TIMERB      = $7E0E09
+SPRATIMERB      = $7E0E0A
+SPRBTIMERB      = $7E0E0B
+SPRCTIMERB      = $7E0E0C
+SPRDTIMERB      = $7E0E0D
+SPRETIMERB      = $7E0E0E
+SPRFTIMERB      = $7E0E0F
 
-; TODO
-SPR0_TIMER_C    = $7E0E10
-SPR1_TIMER_C    = $7E0E11
-SPR2_TIMER_C    = $7E0E12
-SPR3_TIMER_C    = $7E0E13
-SPR4_TIMER_C    = $7E0E14
-SPR5_TIMER_C    = $7E0E15
-SPR6_TIMER_C    = $7E0E16
-SPR7_TIMER_C    = $7E0E17
-SPR8_TIMER_C    = $7E0E18
-SPR9_TIMER_C    = $7E0E19
-SPRA_TIMER_C    = $7E0E1A
-SPRB_TIMER_C    = $7E0E1B
-SPRC_TIMER_C    = $7E0E1C
-SPRD_TIMER_C    = $7E0E1D
-SPRE_TIMER_C    = $7E0E1E
-SPRF_TIMER_C    = $7E0E1F
+; Auto-decremented timer
+SPR0TIMERC      = $7E0E10
+SPR1TIMERC      = $7E0E11
+SPR2TIMERC      = $7E0E12
+SPR3TIMERC      = $7E0E13
+SPR4TIMERC      = $7E0E14
+SPR5TIMERC      = $7E0E15
+SPR6TIMERC      = $7E0E16
+SPR7TIMERC      = $7E0E17
+SPR8TIMERC      = $7E0E18
+SPR9TIMERC      = $7E0E19
+SPRATIMERC      = $7E0E1A
+SPRBTIMERC      = $7E0E1B
+SPRCTIMERC      = $7E0E1C
+SPRDTIMERC      = $7E0E1D
+SPRETIMERC      = $7E0E1E
+SPRFTIMERC      = $7E0E1F
 
-; Which sprite is it?
-SPR0_ID         = $7E0E20
-SPR1_ID         = $7E0E21
-SPR2_ID         = $7E0E22
-SPR3_ID         = $7E0E23
-SPR4_ID         = $7E0E24
-SPR5_ID         = $7E0E25
-SPR6_ID         = $7E0E26
-SPR7_ID         = $7E0E27
-SPR8_ID         = $7E0E28
-SPR9_ID         = $7E0E29
-SPRA_ID         = $7E0E2A
-SPRB_ID         = $7E0E2B
-SPRC_ID         = $7E0E2C
-SPRD_ID         = $7E0E2D
-SPRE_ID         = $7E0E2E
-SPRF_ID         = $7E0E2F
+; Sprite id
+SPR0ID          = $7E0E20
+SPR1ID          = $7E0E21
+SPR2ID          = $7E0E22
+SPR3ID          = $7E0E23
+SPR4ID          = $7E0E24
+SPR5ID          = $7E0E25
+SPR6ID          = $7E0E26
+SPR7ID          = $7E0E27
+SPR8ID          = $7E0E28
+SPR9ID          = $7E0E29
+SPRAID          = $7E0E2A
+SPRBID          = $7E0E2B
+SPRCID          = $7E0E2C
+SPRDID          = $7E0E2D
+SPREID          = $7E0E2E
+SPRFID          = $7E0E2F
 
-; TODO
-SPR0_AUXS       = $7E0E30
-SPR1_AUXS       = $7E0E31
-SPR2_AUXS       = $7E0E32
-SPR3_AUXS       = $7E0E33
-SPR4_AUXS       = $7E0E34
-SPR5_AUXS       = $7E0E35
-SPR6_AUXS       = $7E0E36
-SPR7_AUXS       = $7E0E37
-SPR8_AUXS       = $7E0E38
-SPR9_AUXS       = $7E0E39
-SPRA_AUXS       = $7E0E3A
-SPRB_AUXS       = $7E0E3B
-SPRC_AUXS       = $7E0E3C
-SPRD_AUXS       = $7E0E3D
-SPRE_AUXS       = $7E0E3E
-SPRF_AUXS       = $7E0E3F
+; Misc variable; also used in subcollision
+SPR0MISCE       = $7E0E30
+SPR1MISCE       = $7E0E31
+SPR2MISCE       = $7E0E32
+SPR3MISCE       = $7E0E33
+SPR4MISCE       = $7E0E34
+SPR5MISCE       = $7E0E35
+SPR6MISCE       = $7E0E36
+SPR7MISCE       = $7E0E37
+SPR8MISCE       = $7E0E38
+SPR9MISCE       = $7E0E39
+SPRAMISCE       = $7E0E3A
+SPRBMISCE       = $7E0E3B
+SPRCMISCE       = $7E0E3C
+SPRDMISCE       = $7E0E3D
+SPREMISCE       = $7E0E3E
+SPRFMISCE       = $7E0E3F
 
 ; Controls OAM allocation and a couple other properties
-; set from $0D:B080
-; hmwo oooo
-;   h - harmless sprite
-;   m - something with mastersword TODO
-;   w - something with walls? TODO
-;   o - oam allocation
-SPR0_OAMHARM    = $7E0E40
-SPR1_OAMHARM    = $7E0E41
-SPR2_OAMHARM    = $7E0E42
-SPR3_OAMHARM    = $7E0E43
-SPR4_OAMHARM    = $7E0E44
-SPR5_OAMHARM    = $7E0E45
-SPR6_OAMHARM    = $7E0E46
-SPR7_OAMHARM    = $7E0E47
-SPR8_OAMHARM    = $7E0E48
-SPR9_OAMHARM    = $7E0E49
-SPRA_OAMHARM    = $7E0E4A
-SPRB_OAMHARM    = $7E0E4B
-SPRC_OAMHARM    = $7E0E4C
-SPRD_OAMHARM    = $7E0E4D
-SPRE_OAMHARM    = $7E0E4E
-SPRF_OAMHARM    = $7E0E4F
+SPR0OAMHARM     = $7E0E40
+SPR1OAMHARM     = $7E0E41
+SPR2OAMHARM     = $7E0E42
+SPR3OAMHARM     = $7E0E43
+SPR4OAMHARM     = $7E0E44
+SPR5OAMHARM     = $7E0E45
+SPR6OAMHARM     = $7E0E46
+SPR7OAMHARM     = $7E0E47
+SPR8OAMHARM     = $7E0E48
+SPR9OAMHARM     = $7E0E49
+SPRAOAMHARM     = $7E0E4A
+SPRBOAMHARM     = $7E0E4B
+SPRCOAMHARM     = $7E0E4C
+SPRDOAMHARM     = $7E0E4D
+SPREOAMHARM     = $7E0E4E
+SPRFOAMHARM     = $7E0E4F
 
 ; Sprite's hitpoints | set from $0DB173
-SPR0_HP         = $7E0E50
-SPR1_HP         = $7E0E51
-SPR2_HP         = $7E0E52
-SPR3_HP         = $7E0E53
-SPR4_HP         = $7E0E54
-SPR5_HP         = $7E0E55
-SPR6_HP         = $7E0E56
-SPR7_HP         = $7E0E57
-SPR8_HP         = $7E0E58
-SPR9_HP         = $7E0E59
-SPRA_HP         = $7E0E5A
-SPRB_HP         = $7E0E5B
-SPRC_HP         = $7E0E5C
-SPRD_HP         = $7E0E5D
-SPRE_HP         = $7E0E5E
-SPRF_HP         = $7E0E5F
+SPR0HP          = $7E0E50
+SPR1HP          = $7E0E51
+SPR2HP          = $7E0E52
+SPR3HP          = $7E0E53
+SPR4HP          = $7E0E54
+SPR5HP          = $7E0E55
+SPR6HP          = $7E0E56
+SPR7HP          = $7E0E57
+SPR8HP          = $7E0E58
+SPR9HP          = $7E0E59
+SPRAHP          = $7E0E5A
+SPRBHP          = $7E0E5B
+SPRCHP          = $7E0E5C
+SPRDHP          = $7E0E5D
+SPREHP          = $7E0E5E
+SPRFHP          = $7E0E5F
 
 ; Mostly controls graphics
-; nios pppt
-;   n - death anim stuff? TODO
-;   i - impervious to attacks and collision? TODO
-;   o - shadow size (0: normal | 1: small)
-;   s - shadow (0: no shadow | 1: shadow)
-;   p - palette used for OAM props
-;   t - name table used for OAM props
-SPR0_PROPS      = $7E0E60
-SPR1_PROPS      = $7E0E61
-SPR2_PROPS      = $7E0E62
-SPR3_PROPS      = $7E0E63
-SPR4_PROPS      = $7E0E64
-SPR5_PROPS      = $7E0E65
-SPR6_PROPS      = $7E0E66
-SPR7_PROPS      = $7E0E67
-SPR8_PROPS      = $7E0E68
-SPR9_PROPS      = $7E0E69
-SPRA_PROPS      = $7E0E6A
-SPRB_PROPS      = $7E0E6B
-SPRC_PROPS      = $7E0E6C
-SPRD_PROPS      = $7E0E6D
-SPRE_PROPS      = $7E0E6E
-SPRF_PROPS      = $7E0E6F
+SPR0PROPS       = $7E0E60
+SPR1PROPS       = $7E0E61
+SPR2PROPS       = $7E0E62
+SPR3PROPS       = $7E0E63
+SPR4PROPS       = $7E0E64
+SPR5PROPS       = $7E0E65
+SPR6PROPS       = $7E0E66
+SPR7PROPS       = $7E0E67
+SPR8PROPS       = $7E0E68
+SPR9PROPS       = $7E0E69
+SPRAPROPS       = $7E0E6A
+SPRBPROPS       = $7E0E6B
+SPRCPROPS       = $7E0E6C
+SPRDPROPS       = $7E0E6D
+SPREPROPS       = $7E0E6E
+SPRFPROPS       = $7E0E6F
 
-; TODO
-SPR0_COL        = $7E0E70
-SPR1_COL        = $7E0E71
-SPR2_COL        = $7E0E72
-SPR3_COL        = $7E0E73
-SPR4_COL        = $7E0E74
-SPR5_COL        = $7E0E75
-SPR6_COL        = $7E0E76
-SPR7_COL        = $7E0E77
-SPR8_COL        = $7E0E78
-SPR9_COL        = $7E0E79
-SPRA_COL        = $7E0E7A
-SPRB_COL        = $7E0E7B
-SPRC_COL        = $7E0E7C
-SPRD_COL        = $7E0E7D
-SPRE_COL        = $7E0E7E
-SPRF_COL        = $7E0E7F
+; Flags collision checks
+SPR0COL         = $7E0E70
+SPR1COL         = $7E0E71
+SPR2COL         = $7E0E72
+SPR3COL         = $7E0E73
+SPR4COL         = $7E0E74
+SPR5COL         = $7E0E75
+SPR6COL         = $7E0E76
+SPR7COL         = $7E0E77
+SPR8COL         = $7E0E78
+SPR9COL         = $7E0E79
+SPRACOL         = $7E0E7A
+SPRBCOL         = $7E0E7B
+SPRCCOL         = $7E0E7C
+SPRDCOL         = $7E0E7D
+SPRECOL         = $7E0E7E
+SPRFCOL         = $7E0E7F
 
-; TODO
-SPR0_0E80       = $7E0E80
-SPR1_0E80       = $7E0E81
-SPR2_0E80       = $7E0E82
-SPR3_0E80       = $7E0E83
-SPR4_0E80       = $7E0E84
-SPR5_0E80       = $7E0E85
-SPR6_0E80       = $7E0E86
-SPR7_0E80       = $7E0E87
-SPR8_0E80       = $7E0E88
-SPR9_0E80       = $7E0E89
-SPRA_0E80       = $7E0E8A
-SPRB_0E80       = $7E0E8B
-SPRC_0E80       = $7E0E8C
-SPRD_0E80       = $7E0E8D
-SPRE_0E80       = $7E0E8E
-SPRF_0E80       = $7E0E8F
+; Misc variable; often an animation timer
+SPR0MISCF       = $7E0E80
+SPR1MISCF       = $7E0E81
+SPR2MISCF       = $7E0E82
+SPR3MISCF       = $7E0E83
+SPR4MISCF       = $7E0E84
+SPR5MISCF       = $7E0E85
+SPR6MISCF       = $7E0E86
+SPR7MISCF       = $7E0E87
+SPR8MISCF       = $7E0E88
+SPR9MISCF       = $7E0E89
+SPRAMISCF       = $7E0E8A
+SPRBMISCF       = $7E0E8B
+SPRCMISCF       = $7E0E8C
+SPRDMISCF       = $7E0E8D
+SPREMISCF       = $7E0E8E
+SPRFMISCF       = $7E0E8F
 
-; TODO
-SPR0_0E90       = $7E0E90
-SPR1_0E90       = $7E0E91
-SPR2_0E90       = $7E0E92
-SPR3_0E90       = $7E0E93
-SPR4_0E90       = $7E0E94
-SPR5_0E90       = $7E0E95
-SPR6_0E90       = $7E0E96
-SPR7_0E90       = $7E0E97
-SPR8_0E90       = $7E0E98
-SPR9_0E90       = $7E0E99
-SPRA_0E90       = $7E0E9A
-SPRB_0E90       = $7E0E9B
-SPRC_0E90       = $7E0E9C
-SPRD_0E90       = $7E0E9D
-SPRE_0E90       = $7E0E9E
-SPRF_0E90       = $7E0E9F
+; Misc variable
+SPR0MISCG       = $7E0E90
+SPR1MISCG       = $7E0E91
+SPR2MISCG       = $7E0E92
+SPR3MISCG       = $7E0E93
+SPR4MISCG       = $7E0E94
+SPR5MISCG       = $7E0E95
+SPR6MISCG       = $7E0E96
+SPR7MISCG       = $7E0E97
+SPR8MISCG       = $7E0E98
+SPR9MISCG       = $7E0E99
+SPRAMISCG       = $7E0E9A
+SPRBMISCG       = $7E0E9B
+SPRCMISCG       = $7E0E9C
+SPRDMISCG       = $7E0E9D
+SPREMISCG       = $7E0E9E
+SPRFMISCG       = $7E0E9F
 
 ; sprite knockback timer
-SPR0_KNBTM      = $7E0EA0
-SPR1_KNBTM      = $7E0EA1
-SPR2_KNBTM      = $7E0EA2
-SPR3_KNBTM      = $7E0EA3
-SPR4_KNBTM      = $7E0EA4
-SPR5_KNBTM      = $7E0EA5
-SPR6_KNBTM      = $7E0EA6
-SPR7_KNBTM      = $7E0EA7
-SPR8_KNBTM      = $7E0EA8
-SPR9_KNBTM      = $7E0EA9
-SPRA_KNBTM      = $7E0EAA
-SPRB_KNBTM      = $7E0EAB
-SPRC_KNBTM      = $7E0EAC
-SPRD_KNBTM      = $7E0EAD
-SPRE_KNBTM      = $7E0EAE
-SPRF_KNBTM      = $7E0EAF
+SPR0KNBTM       = $7E0EA0
+SPR1KNBTM       = $7E0EA1
+SPR2KNBTM       = $7E0EA2
+SPR3KNBTM       = $7E0EA3
+SPR4KNBTM       = $7E0EA4
+SPR5KNBTM       = $7E0EA5
+SPR6KNBTM       = $7E0EA6
+SPR7KNBTM       = $7E0EA7
+SPR8KNBTM       = $7E0EA8
+SPR9KNBTM       = $7E0EA9
+SPRAKNBTM       = $7E0EAA
+SPRBKNBTM       = $7E0EAB
+SPRCKNBTM       = $7E0EAC
+SPRDKNBTM       = $7E0EAD
+SPREKNBTM       = $7E0EAE
+SPRFKNBTM       = $7E0EAF
 
-; TODO
-SPR0_0EB0       = $7E0EB0
-SPR1_0EB0       = $7E0EB1
-SPR2_0EB0       = $7E0EB2
-SPR3_0EB0       = $7E0EB3
-SPR4_0EB0       = $7E0EB4
-SPR5_0EB0       = $7E0EB5
-SPR6_0EB0       = $7E0EB6
-SPR7_0EB0       = $7E0EB7
-SPR8_0EB0       = $7E0EB8
-SPR9_0EB0       = $7E0EB9
-SPRA_0EB0       = $7E0EBA
-SPRB_0EB0       = $7E0EBB
-SPRC_0EB0       = $7E0EBC
-SPRD_0EB0       = $7E0EBD
-SPRE_0EB0       = $7E0EBE
-SPRF_0EB0       = $7E0EBF
+; Misc variable
+SPR0MISCH       = $7E0EB0
+SPR1MISCH       = $7E0EB1
+SPR2MISCH       = $7E0EB2
+SPR3MISCH       = $7E0EB3
+SPR4MISCH       = $7E0EB4
+SPR5MISCH       = $7E0EB5
+SPR6MISCH       = $7E0EB6
+SPR7MISCH       = $7E0EB7
+SPR8MISCH       = $7E0EB8
+SPR9MISCH       = $7E0EB9
+SPRAMISCH       = $7E0EBA
+SPRBMISCH       = $7E0EBB
+SPRCMISCH       = $7E0EBC
+SPRDMISCH       = $7E0EBD
+SPREMISCH       = $7E0EBE
+SPRFMISCH       = $7E0EBF
 
-; TODO
-SPR0_0EC0       = $7E0EC0
-SPR1_0EC0       = $7E0EC1
-SPR2_0EC0       = $7E0EC2
-SPR3_0EC0       = $7E0EC3
-SPR4_0EC0       = $7E0EC4
-SPR5_0EC0       = $7E0EC5
-SPR6_0EC0       = $7E0EC6
-SPR7_0EC0       = $7E0EC7
-SPR8_0EC0       = $7E0EC8
-SPR9_0EC0       = $7E0EC9
-SPRA_0EC0       = $7E0ECA
-SPRB_0EC0       = $7E0ECB
-SPRC_0EC0       = $7E0ECC
-SPRD_0EC0       = $7E0ECD
-SPRE_0EC0       = $7E0ECE
-SPRF_0EC0       = $7E0ECF
+; Misc variable
+SPR0MISCI       = $7E0EC0
+SPR1MISCI       = $7E0EC1
+SPR2MISCI       = $7E0EC2
+SPR3MISCI       = $7E0EC3
+SPR4MISCI       = $7E0EC4
+SPR5MISCI       = $7E0EC5
+SPR6MISCI       = $7E0EC6
+SPR7MISCI       = $7E0EC7
+SPR8MISCI       = $7E0EC8
+SPR9MISCI       = $7E0EC9
+SPRAMISCI       = $7E0ECA
+SPRBMISCI       = $7E0ECB
+SPRCMISCI       = $7E0ECC
+SPRDMISCI       = $7E0ECD
+SPREMISCI       = $7E0ECE
+SPRFMISCI       = $7E0ECF
 
-; TODO
-SPR0_0ED0       = $7E0ED0
-SPR1_0ED0       = $7E0ED1
-SPR2_0ED0       = $7E0ED2
-SPR3_0ED0       = $7E0ED3
-SPR4_0ED0       = $7E0ED4
-SPR5_0ED0       = $7E0ED5
-SPR6_0ED0       = $7E0ED6
-SPR7_0ED0       = $7E0ED7
-SPR8_0ED0       = $7E0ED8
-SPR9_0ED0       = $7E0ED9
-SPRA_0ED0       = $7E0EDA
-SPRB_0ED0       = $7E0EDB
-SPRC_0ED0       = $7E0EDC
-SPRD_0ED0       = $7E0EDD
-SPRE_0ED0       = $7E0EDE
-SPRF_0ED0       = $7E0EDF
+; Misc variable
+SPR0MISCJ       = $7E0ED0
+SPR1MISCJ       = $7E0ED1
+SPR2MISCJ       = $7E0ED2
+SPR3MISCJ       = $7E0ED3
+SPR4MISCJ       = $7E0ED4
+SPR5MISCJ       = $7E0ED5
+SPR6MISCJ       = $7E0ED6
+SPR7MISCJ       = $7E0ED7
+SPR8MISCJ       = $7E0ED8
+SPR9MISCJ       = $7E0ED9
+SPRAMISCJ       = $7E0EDA
+SPRBMISCJ       = $7E0EDB
+SPRCMISCJ       = $7E0EDC
+SPRDMISCJ       = $7E0EDD
+SPREMISCJ       = $7E0EDE
+SPRFMISCJ       = $7E0EDF
 
-; TODO
-SPR0_TIMER_D    = $7E0EE0
-SPR1_TIMER_D    = $7E0EE1
-SPR2_TIMER_D    = $7E0EE2
-SPR3_TIMER_D    = $7E0EE3
-SPR4_TIMER_D    = $7E0EE4
-SPR5_TIMER_D    = $7E0EE5
-SPR6_TIMER_D    = $7E0EE6
-SPR7_TIMER_D    = $7E0EE7
-SPR8_TIMER_D    = $7E0EE8
-SPR9_TIMER_D    = $7E0EE9
-SPRA_TIMER_D    = $7E0EEA
-SPRB_TIMER_D    = $7E0EEB
-SPRC_TIMER_D    = $7E0EEC
-SPRD_TIMER_D    = $7E0EED
-SPRE_TIMER_D    = $7E0EEE
-SPRF_TIMER_D    = $7E0EEF
+; Auto-decremented timer
+SPR0TIMERD      = $7E0EE0
+SPR1TIMERD      = $7E0EE1
+SPR2TIMERD      = $7E0EE2
+SPR3TIMERD      = $7E0EE3
+SPR4TIMERD      = $7E0EE4
+SPR5TIMERD      = $7E0EE5
+SPR6TIMERD      = $7E0EE6
+SPR7TIMERD      = $7E0EE7
+SPR8TIMERD      = $7E0EE8
+SPR9TIMERD      = $7E0EE9
+SPRATIMERD      = $7E0EEA
+SPRBTIMERD      = $7E0EEB
+SPRCTIMERD      = $7E0EEC
+SPRDTIMERD      = $7E0EED
+SPRETIMERD      = $7E0EEE
+SPRFTIMERD      = $7E0EEF
 
-; damage timer
-SPR0_DMGTM      = $7E0EF0
-SPR1_DMGTM      = $7E0EF1
-SPR2_DMGTM      = $7E0EF2
-SPR3_DMGTM      = $7E0EF3
-SPR4_DMGTM      = $7E0EF4
-SPR5_DMGTM      = $7E0EF5
-SPR6_DMGTM      = $7E0EF6
-SPR7_DMGTM      = $7E0EF7
-SPR8_DMGTM      = $7E0EF8
-SPR9_DMGTM      = $7E0EF9
-SPRA_DMGTM      = $7E0EFA
-SPRB_DMGTM      = $7E0EFB
-SPRC_DMGTM      = $7E0EFC
-SPRD_DMGTM      = $7E0EFD
-SPRE_DMGTM      = $7E0EFE
-SPRF_DMGTM      = $7E0EFF
+; Damage timer
+SPR0DMGTM       = $7E0EF0
+SPR1DMGTM       = $7E0EF1
+SPR2DMGTM       = $7E0EF2
+SPR3DMGTM       = $7E0EF3
+SPR4DMGTM       = $7E0EF4
+SPR5DMGTM       = $7E0EF5
+SPR6DMGTM       = $7E0EF6
+SPR7DMGTM       = $7E0EF7
+SPR8DMGTM       = $7E0EF8
+SPR9DMGTM       = $7E0EF9
+SPRADMGTM       = $7E0EFA
+SPRBDMGTM       = $7E0EFB
+SPRCDMGTM       = $7E0EFC
+SPRDDMGTM       = $7E0EFD
+SPREDMGTM       = $7E0EFE
+SPRFDMGTM       = $7E0EFF
 
-; TODO
-SPR0_HALT       = $7E0F00
-SPR1_HALT       = $7E0F01
-SPR2_HALT       = $7E0F02
-SPR3_HALT       = $7E0F03
-SPR4_HALT       = $7E0F04
-SPR5_HALT       = $7E0F05
-SPR6_HALT       = $7E0F06
-SPR7_HALT       = $7E0F07
-SPR8_HALT       = $7E0F08
-SPR9_HALT       = $7E0F09
-SPRA_HALT       = $7E0F0A
-SPRB_HALT       = $7E0F0B
-SPRC_HALT       = $7E0F0C
-SPRD_HALT       = $7E0F0D
-SPRE_HALT       = $7E0F0E
-SPRF_HALT       = $7E0F0F
+; Freezes sprites when off screen
+SPR0HALT        = $7E0F00
+SPR1HALT        = $7E0F01
+SPR2HALT        = $7E0F02
+SPR3HALT        = $7E0F03
+SPR4HALT        = $7E0F04
+SPR5HALT        = $7E0F05
+SPR6HALT        = $7E0F06
+SPR7HALT        = $7E0F07
+SPR8HALT        = $7E0F08
+SPR9HALT        = $7E0F09
+SPRAHALT        = $7E0F0A
+SPRBHALT        = $7E0F0B
+SPRCHALT        = $7E0F0C
+SPRDHALT        = $7E0F0D
+SPREHALT        = $7E0F0E
+SPRFHALT        = $7E0F0F
 
-; TODO
-SPR0_TIMER_E    = $7E0F10
-SPR1_TIMER_E    = $7E0F11
-SPR2_TIMER_E    = $7E0F12
-SPR3_TIMER_E    = $7E0F13
-SPR4_TIMER_E    = $7E0F14
-SPR5_TIMER_E    = $7E0F15
-SPR6_TIMER_E    = $7E0F16
-SPR7_TIMER_E    = $7E0F17
-SPR8_TIMER_E    = $7E0F18
-SPR9_TIMER_E    = $7E0F19
-SPRA_TIMER_E    = $7E0F1A
-SPRB_TIMER_E    = $7E0F1B
-SPRC_TIMER_E    = $7E0F1C
-SPRD_TIMER_E    = $7E0F1D
-SPRE_TIMER_E    = $7E0F1E
-SPRF_TIMER_E    = $7E0F1F
+; Auto-decremented timer
+SPR0TIMERE      = $7E0F10
+SPR1TIMERE      = $7E0F11
+SPR2TIMERE      = $7E0F12
+SPR3TIMERE      = $7E0F13
+SPR4TIMERE      = $7E0F14
+SPR5TIMERE      = $7E0F15
+SPR6TIMERE      = $7E0F16
+SPR7TIMERE      = $7E0F17
+SPR8TIMERE      = $7E0F18
+SPR9TIMERE      = $7E0F19
+SPRATIMERE      = $7E0F1A
+SPRBTIMERE      = $7E0F1B
+SPRCTIMERE      = $7E0F1C
+SPRDTIMERE      = $7E0F1D
+SPRETIMERE      = $7E0F1E
+SPRFTIMERE      = $7E0F1F
 
-; TODO
-SPR0_LAYER      = $7E0F20
-SPR1_LAYER      = $7E0F21
-SPR2_LAYER      = $7E0F22
-SPR3_LAYER      = $7E0F23
-SPR4_LAYER      = $7E0F24
-SPR5_LAYER      = $7E0F25
-SPR6_LAYER      = $7E0F26
-SPR7_LAYER      = $7E0F27
-SPR8_LAYER      = $7E0F28
-SPR9_LAYER      = $7E0F29
-SPRA_LAYER      = $7E0F2A
-SPRB_LAYER      = $7E0F2B
-SPRC_LAYER      = $7E0F2C
-SPRD_LAYER      = $7E0F2D
-SPRE_LAYER      = $7E0F2E
-SPRF_LAYER      = $7E0F2F
+; Sprite's layer
+SPR0LAYER       = $7E0F20
+SPR1LAYER       = $7E0F21
+SPR2LAYER       = $7E0F22
+SPR3LAYER       = $7E0F23
+SPR4LAYER       = $7E0F24
+SPR5LAYER       = $7E0F25
+SPR6LAYER       = $7E0F26
+SPR7LAYER       = $7E0F27
+SPR8LAYER       = $7E0F28
+SPR9LAYER       = $7E0F29
+SPRALAYER       = $7E0F2A
+SPRBLAYER       = $7E0F2B
+SPRCLAYER       = $7E0F2C
+SPRDLAYER       = $7E0F2D
+SPRELAYER       = $7E0F2E
+SPRFLAYER       = $7E0F2F
 
 ; Sprite knockback
 ; y-axis
-SPR0_KNBY       = $7E0F30
-SPR1_KNBY       = $7E0F31
-SPR2_KNBY       = $7E0F32
-SPR3_KNBY       = $7E0F33
-SPR4_KNBY       = $7E0F34
-SPR5_KNBY       = $7E0F35
-SPR6_KNBY       = $7E0F36
-SPR7_KNBY       = $7E0F37
-SPR8_KNBY       = $7E0F38
-SPR9_KNBY       = $7E0F39
-SPRA_KNBY       = $7E0F3A
-SPRB_KNBY       = $7E0F3B
-SPRC_KNBY       = $7E0F3C
-SPRD_KNBY       = $7E0F3D
-SPRE_KNBY       = $7E0F3E
-SPRF_KNBY       = $7E0F3F
+SPR0KNBY        = $7E0F30
+SPR1KNBY        = $7E0F31
+SPR2KNBY        = $7E0F32
+SPR3KNBY        = $7E0F33
+SPR4KNBY        = $7E0F34
+SPR5KNBY        = $7E0F35
+SPR6KNBY        = $7E0F36
+SPR7KNBY        = $7E0F37
+SPR8KNBY        = $7E0F38
+SPR9KNBY        = $7E0F39
+SPRAKNBY        = $7E0F3A
+SPRBKNBY        = $7E0F3B
+SPRCKNBY        = $7E0F3C
+SPRDKNBY        = $7E0F3D
+SPREKNBY        = $7E0F3E
+SPRFKNBY        = $7E0F3F
 
 ; x-axis
-SPR0_KNBX       = $7E0F40
-SPR1_KNBX       = $7E0F41
-SPR2_KNBX       = $7E0F42
-SPR3_KNBX       = $7E0F43
-SPR4_KNBX       = $7E0F44
-SPR5_KNBX       = $7E0F45
-SPR6_KNBX       = $7E0F46
-SPR7_KNBX       = $7E0F47
-SPR8_KNBX       = $7E0F48
-SPR9_KNBX       = $7E0F49
-SPRA_KNBX       = $7E0F4A
-SPRB_KNBX       = $7E0F4B
-SPRC_KNBX       = $7E0F4C
-SPRD_KNBX       = $7E0F4D
-SPRE_KNBX       = $7E0F4E
-SPRF_KNBX       = $7E0F4F
+SPR0KNBX        = $7E0F40
+SPR1KNBX        = $7E0F41
+SPR2KNBX        = $7E0F42
+SPR3KNBX        = $7E0F43
+SPR4KNBX        = $7E0F44
+SPR5KNBX        = $7E0F45
+SPR6KNBX        = $7E0F46
+SPR7KNBX        = $7E0F47
+SPR8KNBX        = $7E0F48
+SPR9KNBX        = $7E0F49
+SPRAKNBX        = $7E0F4A
+SPRBKNBX        = $7E0F4B
+SPRCKNBX        = $7E0F4C
+SPRDKNBX        = $7E0F4D
+SPREKNBX        = $7E0F4E
+SPRFKNBX        = $7E0F4F
 
 ; Actual props copied to OAM
-SPR0_OAMPROP    = $7E0F50
-SPR1_OAMPROP    = $7E0F51
-SPR2_OAMPROP    = $7E0F52
-SPR3_OAMPROP    = $7E0F53
-SPR4_OAMPROP    = $7E0F54
-SPR5_OAMPROP    = $7E0F55
-SPR6_OAMPROP    = $7E0F56
-SPR7_OAMPROP    = $7E0F57
-SPR8_OAMPROP    = $7E0F58
-SPR9_OAMPROP    = $7E0F59
-SPRA_OAMPROP    = $7E0F5A
-SPRB_OAMPROP    = $7E0F5B
-SPRC_OAMPROP    = $7E0F5C
-SPRD_OAMPROP    = $7E0F5D
-SPRE_OAMPROP    = $7E0F5E
-SPRF_OAMPROP    = $7E0F5F
+SPR0OAMPROP     = $7E0F50
+SPR1OAMPROP     = $7E0F51
+SPR2OAMPROP     = $7E0F52
+SPR3OAMPROP     = $7E0F53
+SPR4OAMPROP     = $7E0F54
+SPR5OAMPROP     = $7E0F55
+SPR6OAMPROP     = $7E0F56
+SPR7OAMPROP     = $7E0F57
+SPR8OAMPROP     = $7E0F58
+SPR9OAMPROP     = $7E0F59
+SPRAOAMPROP     = $7E0F5A
+SPRBOAMPROP     = $7E0F5B
+SPRCOAMPROP     = $7E0F5C
+SPRDOAMPROP     = $7E0F5D
+SPREOAMPROP     = $7E0F5E
+SPRFOAMPROP     = $7E0F5F
 
 ; Mostly controls collision related stuff
-; isph hhhh
-;   i - ignore collision stuff?
-;   s - "statis"; sprite doesn't count for kill rooms if set
-;   p - overworld activeness
-;   h - hitbox ID
-SPR0_COLPROP    = $7E0F60
-SPR1_COLPROP    = $7E0F61
-SPR2_COLPROP    = $7E0F62
-SPR3_COLPROP    = $7E0F63
-SPR4_COLPROP    = $7E0F64
-SPR5_COLPROP    = $7E0F65
-SPR6_COLPROP    = $7E0F66
-SPR7_COLPROP    = $7E0F67
-SPR8_COLPROP    = $7E0F68
-SPR9_COLPROP    = $7E0F69
-SPRA_COLPROP    = $7E0F6A
-SPRB_COLPROP    = $7E0F6B
-SPRC_COLPROP    = $7E0F6C
-SPRD_COLPROP    = $7E0F6D
-SPRE_COLPROP    = $7E0F6E
-SPRF_COLPROP    = $7E0F6F
+SPR0COLPROP     = $7E0F60
+SPR1COLPROP     = $7E0F61
+SPR2COLPROP     = $7E0F62
+SPR3COLPROP     = $7E0F63
+SPR4COLPROP     = $7E0F64
+SPR5COLPROP     = $7E0F65
+SPR6COLPROP     = $7E0F66
+SPR7COLPROP     = $7E0F67
+SPR8COLPROP     = $7E0F68
+SPR9COLPROP     = $7E0F69
+SPRACOLPROP     = $7E0F6A
+SPRBCOLPROP     = $7E0F6B
+SPRCCOLPROP     = $7E0F6C
+SPRDCOLPROP     = $7E0F6D
+SPRECOLPROP     = $7E0F6E
+SPRFCOLPROP     = $7E0F6F
 
 ; Z coordinate
-SPR0_Z          = $7E0F70
-SPR1_Z          = $7E0F71
-SPR2_Z          = $7E0F72
-SPR3_Z          = $7E0F73
-SPR4_Z          = $7E0F74
-SPR5_Z          = $7E0F75
-SPR6_Z          = $7E0F76
-SPR7_Z          = $7E0F77
-SPR8_Z          = $7E0F78
-SPR9_Z          = $7E0F79
-SPRA_Z          = $7E0F7A
-SPRB_Z          = $7E0F7B
-SPRC_Z          = $7E0F7C
-SPRD_Z          = $7E0F7D
-SPRE_Z          = $7E0F7E
-SPRF_Z          = $7E0F7F
+SPR0Z           = $7E0F70
+SPR1Z           = $7E0F71
+SPR2Z           = $7E0F72
+SPR3Z           = $7E0F73
+SPR4Z           = $7E0F74
+SPR5Z           = $7E0F75
+SPR6Z           = $7E0F76
+SPR7Z           = $7E0F77
+SPR8Z           = $7E0F78
+SPR9Z           = $7E0F79
+SPRAZ           = $7E0F7A
+SPRBZ           = $7E0F7B
+SPRCZ           = $7E0F7C
+SPRDZ           = $7E0F7D
+SPREZ           = $7E0F7E
+SPRFZ           = $7E0F7F
 
-; TODO
-SPR0_VZ         = $7E0F80
-SPR1_VZ         = $7E0F81
-SPR2_VZ         = $7E0F82
-SPR3_VZ         = $7E0F83
-SPR4_VZ         = $7E0F84
-SPR5_VZ         = $7E0F85
-SPR6_VZ         = $7E0F86
-SPR7_VZ         = $7E0F87
-SPR8_VZ         = $7E0F88
-SPR9_VZ         = $7E0F89
-SPRA_VZ         = $7E0F8A
-SPRB_VZ         = $7E0F8B
-SPRC_VZ         = $7E0F8C
-SPRD_VZ         = $7E0F8D
-SPRE_VZ         = $7E0F8E
-SPRF_VZ         = $7E0F8F
+; Z velocity
+SPR0VZ          = $7E0F80
+SPR1VZ          = $7E0F81
+SPR2VZ          = $7E0F82
+SPR3VZ          = $7E0F83
+SPR4VZ          = $7E0F84
+SPR5VZ          = $7E0F85
+SPR6VZ          = $7E0F86
+SPR7VZ          = $7E0F87
+SPR8VZ          = $7E0F88
+SPR9VZ          = $7E0F89
+SPRAVZ          = $7E0F8A
+SPRBVZ          = $7E0F8B
+SPRCVZ          = $7E0F8C
+SPRDVZ          = $7E0F8D
+SPREVZ          = $7E0F8E
+SPRFVZ          = $7E0F8F
 
-; TODO
-SPR0_SUBZ       = $7E0F90
-SPR1_SUBZ       = $7E0F91
-SPR2_SUBZ       = $7E0F92
-SPR3_SUBZ       = $7E0F93
-SPR4_SUBZ       = $7E0F94
-SPR5_SUBZ       = $7E0F95
-SPR6_SUBZ       = $7E0F96
-SPR7_SUBZ       = $7E0F97
-SPR8_SUBZ       = $7E0F98
-SPR9_SUBZ       = $7E0F99
-SPRA_SUBZ       = $7E0F9A
-SPRB_SUBZ       = $7E0F9B
-SPRC_SUBZ       = $7E0F9C
-SPRD_SUBZ       = $7E0F9D
-SPRE_SUBZ       = $7E0F9E
-SPRF_SUBZ       = $7E0F9F
+; Z subpixel
+SPR0SUBZ        = $7E0F90
+SPR1SUBZ        = $7E0F91
+SPR2SUBZ        = $7E0F92
+SPR3SUBZ        = $7E0F93
+SPR4SUBZ        = $7E0F94
+SPR5SUBZ        = $7E0F95
+SPR6SUBZ        = $7E0F96
+SPR7SUBZ        = $7E0F97
+SPR8SUBZ        = $7E0F98
+SPR9SUBZ        = $7E0F99
+SPRASUBZ        = $7E0F9A
+SPRBSUBZ        = $7E0F9B
+SPRCSUBZ        = $7E0F9C
+SPRDSUBZ        = $7E0F9D
+SPRESUBZ        = $7E0F9E
+SPRFSUBZ        = $7E0F9F
 
 ; Current sprite slot being executed during the main sprite loop.
 SPRSLOT         = $7E0FA0
@@ -4686,7 +4653,7 @@ SPRSCRAP        = $7E0FB6
 
 ; Counts up every frame in the overworld.
 ; Bit 0 is checked to alternate the behavior of proximity based sprite activation.
-OWLOADSWAP      = $7E0FB7
+OWPROX          = $7E0FB7
 
 ; Edge coordinates used for calculating proximity of sprites to load on overworld
 OWLDWXL         = $7E0FB8
@@ -4860,7 +4827,7 @@ DOOR6BDIRT      = $7E199D
 DOOR7BTYPE      = $7E199E
 DOOR7BDIRT      = $7E199F
 
-; Door tile map location. Also caches door data temporarily.
+; Door tilemap location. Also caches door data temporarily.
 DOOR0ATMAPL     = $7E19A0
 DOOR0ATMAPH     = $7E19A1
 DOOR1ATMAPL     = $7E19A2
@@ -4936,7 +4903,7 @@ DOOR7BDIRH      = $7E19DF
 EXITI           = $7E19E0
 EXITIH          = $7E19E1
 
-; Tile map location of doors modified into exits
+; Tilemap location of doors modified into exits
 EXIT0TX         = $7E19E2
 EXIT0TXH        = $7E19E3
 EXIT1TX         = $7E19E4
@@ -5094,7 +5061,7 @@ MSGVWFCTR       = $7E1CDF
 MSGWAIT         = $7E1CE0
 MSGWAITH        = $7E1CE1
 
-; Initialized to $3980 and incremented to fill the message box tile map.
+; Initialized to $3980 and incremented to fill the message box tilemap.
 MSGFILL         = $7E1CE2
 MSGFILLH        = $7E1CE3
 
@@ -5374,7 +5341,7 @@ UNKNOWN_7E1FBC  = $7E1FBC
 ; FREE RAM: 0x03
 UNUSED_7E1FBD   = $7E1FBD
 UNUSED_7E1FBE   = $7E1FBE
-UNUSED_7E1FBF   = $7E1FBE
+UNUSED_7E1FBF   = $7E1FBF
 
 ; TODO
 UNKNOWN_7E1FC0  = $7E1FC0
@@ -6559,8 +6526,8 @@ AUXPALSAVE      = $7FDE00
 ;    0x00 indicates no sprite in this slot
 UWDEATH         = $7FDF80
 
-; Flags overworld sprite deaths/enemies already spawned
-OWDEATH         = $7FEF80
+; Flags overworld sprites waiting to spawn in 
+OWBENCH         = $7FEF80
 
 ;---------------------------------------------------------------------------------------------------
 
@@ -7179,12 +7146,21 @@ SPREDASHED      = $7FFA5A
 SPRFDASHED      = $7FFA5B
 
 ; Sprite variable caching during transitions
+; Also used by swmaole for segments
 SPRCACHE_7FFA5C = $7FFA5C
 SPRCACHE_7FFA6C = $7FFA6C
 SPRCACHE_7FFA7C = $7FFA7C
 SPRCACHE_7FFA8C = $7FFA8C
 SPRCACHE_7FFA9C = $7FFA9C
 SPRCACHE_7FFAAC = $7FFAAC
+
+; Several slots for swamola coordinates
+SWAMSEGXLA      = $7FFA5C
+SWAMSEGXLB      = $7FFA7C
+SWAMSEGXLC      = $7FFA8C
+SWAMSEGXLD      = $7FFABC
+SWAMSEGXLE      = $7FFADC
+SWAMSEGXLF      = $7FFAFC
 
 ; Also has tile the sprite is on
 SPR0TILE2       = $7FFABC
@@ -7213,34 +7189,44 @@ UNUSED_7FFAEC   = $7FFAEC
 
 ;---------------------------------------------------------------------------------------------------
 
-; TODO
-SWAMSEG2A       = $7FFB1C
-SWAMSEG2B       = $7FFB3C
-SWAMSEG2C       = $7FFB5C
-SWAMSEG2D       = $7FFB7C
-SWAMSEG2E       = $7FFB9C
-SWAMSEG2F       = $7FFBBC
+; Several slots for swamola coordinates
+SWAMSEGXHA      = $7FFB1C
+SWAMSEGXHB      = $7FFB3C
+SWAMSEGXHC      = $7FFB5C
+SWAMSEGXHD      = $7FFB7C
+SWAMSEGXHE      = $7FFB9C
+SWAMSEGXHF      = $7FFBBC
 
-; TODO
-SWAMSEG1A       = $7FFBDC
-SWAMSEG1B       = $7FFBFC
-SWAMSEG1C       = $7FFC1C
-SWAMSEG1D       = $7FFC3C
-SWAMSEG1E       = $7FFC5C
-SWAMSEG1F       = $7FFC7C
+; Several slots for swamola coordinates
+SWAMSEGYLA      = $7FFBDC
+SWAMSEGYLB      = $7FFBFC
+SWAMSEGYLC      = $7FFC1C
+SWAMSEGYLD      = $7FFC3C
+SWAMSEGYLE      = $7FFC5C
+SWAMSEGYLF      = $7FFC7C
+
+; Several slots for swamola coordinates
+SWAMSEGYHA      = $7FFC9C
+SWAMSEGYHB      = $7FFCBC
+SWAMSEGYHC      = $7FFCDC
+SWAMSEGYHD      = $7FFCFC
+SWAMSEGYHE      = $7FFD1C
+SWAMSEGYHF      = $7FFD3C
 
 ; Used with drawing segmented enemies
 SEGMENTS_7FFC00 = $7FFC00
-SEGMENTS_7FFC80 = $7FFC00
-SWAMOLA_7FFC9C  = $7FFC00
-SEGMENTS_7FFD00 = $7FFC00
+SEGMENTS_7FFC80 = $7FFC80
+SEGMENTS_7FFC9C = $7FFC9C
+SEGMENTS_7FFD00 = $7FFD00
 
-; Used to calculate Ganon's warp location
-; Seems to have space for multiple slots
-; even though Ganon only uses 1 slot himself
-; In fact, the trident catch only uses that slot
-GANONWARPX      = $7FFD5C
-GANONWARPY      = $7FFD68
+; Used to calculate destination targets
+; Ganon warps
+; Swamola jumps
+; Only only has 6 slots...
+DESTXL          = $7FFD5C
+DESTXH          = $7FFD62
+DESTYL          = $7FFD68
+DESTYH          = $7FFD6E
 
 ; Used with drawing segmented enemies
 SEGMENTS_7FFD80 = $7FFD80

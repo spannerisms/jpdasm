@@ -6590,7 +6590,7 @@ Epilogue_SpriteDraw_Venus:
 |0ECE49| LDA.b #$3B
 |0ECE4B| STA.w $0F50,X
 
-|0ECE4E| LDA.b #$09
+|0ECE4E| LDA.b #$09 ; SPRITE STATE 09
 |0ECE50| STA.w $0DD0,X
 |0ECE53| STA.w $0DA0,X
 
@@ -6951,7 +6951,7 @@ Epilogue_SpriteDraw_ActivateAndRunSprite:
 
 |0ED0D2| STZ.b $11
 
-|0ED0D4| LDA.b #$09
+|0ED0D4| LDA.b #$09 ; SPRITE STATE 09
 |0ED0D6| STA.w $0DD0,X
 
 |0ED0D9| JSL SpriteModule_Active_long
@@ -7661,7 +7661,7 @@ Epilogue_SpriteDraw_Grove:
 
 |0ED4C9| LDA.b #$60
 |0ED4CB| STA.w $0DF0,X
-|0ED4CE| STA.w $0DD0,X
+|0ED4CE| STA.w $0DD0,X ; [WTF] why is this $60
 
 |0ED4D1| STZ.w $0D50,X
 
@@ -7681,7 +7681,7 @@ Epilogue_SpriteDraw_Grove:
 
 .delay_quaver
 |0ED4E8| LDA.w $0DD0,X
-|0ED4EB| BEQ .eigth_rest
+|0ED4EB| BEQ .eighth_rest
 
 |0ED4ED| LDA.b #$F8
 |0ED4EF| STA.w $0D40,X
@@ -7718,7 +7718,7 @@ Epilogue_SpriteDraw_Grove:
 
 ;---------------------------------------------------------------------------------------------------
 
-.eigth_rest
+.eighth_rest
 |0ED51A| INX
 |0ED51B| CPX.b #$05
 |0ED51D| BCC .next_quaver
@@ -13780,7 +13780,7 @@ RenderText_ScrollText:
 |0EF955| PHA
 |0EF956| PLB
 
-; !WEIRD hold A = fast text scroll? poorly implemented???
+; [WEIRD] hold A = fast text scroll? poorly implemented???
 |0EF957| LDA.b $F2
 |0EF959| AND.b #$80
 |0EF95B| BEQ .no_a_press

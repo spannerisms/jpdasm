@@ -11750,7 +11750,7 @@ OverworldEntranceScreens:
 |1BBA39| dw $0051 ; 0x65 - OW 51  - Dark World fortune teller
 |1BBA3B| dw $0029 ; 0x66 - OW 29  - South of Kakariko chest game
 |1BBA3D| dw $005E ; 0x67 - OW 5E  - Broccoli's house
-|1BBA3F| dw $006F ; 0x68 - OW 6F  - Bird hint NPC cave
+|1BBA3F| dw $006F ; 0x68 - OW 6F  - Bird storyteller cave
 |1BBA41| dw $0077 ; 0x69 - OW 77  - Hamburger Helper's cave
 |1BBA43| dw $0037 ; 0x6A - OW 37  - Ice rod cave golden bee
 |1BBA45| dw $0034 ; 0x6B - OW 34  - Big fairy (South of Link's house)
@@ -11772,7 +11772,7 @@ OverworldEntranceScreens:
 |1BBA65| dw $0077 ; 0x7B - OW 77  - Dark Lake Hylia falls spike cave
 |1BBA67| dw $0035 ; 0x7C - OW 35  - Mini moldorm cave
 |1BBA69| dw $0030 ; 0x7D - OW 30  - Checkerboard cave heart piece
-|1BBA6B| dw $0062 ; 0x7E - OW 62  - Stake puzzle heart piece cave
+|1BBA6B| dw $0062 ; 0x7E - OW 62  - Stake Garden heart piece cave
 |1BBA6D| dw $0037 ; 0x7F - OW 37  - Ice rod cave
 |1BBA6F| dw $0077 ; 0x80 - OW 77  - Dark ice rod big fairy
 
@@ -11883,7 +11883,7 @@ OverworldEntranceTileIndex:
 |1BBB3B| dw $089E ; 0x65 - Dark World fortune teller
 |1BBB3D| dw $092C ; 0x66 - South of Kakariko chest game
 |1BBB3F| dw $0FB2 ; 0x67 - Broccoli's house
-|1BBB41| dw $0934 ; 0x68 - Bird hint NPC cave
+|1BBB41| dw $0934 ; 0x68 - Bird storyteller cave
 |1BBB43| dw $0212 ; 0x69 - Hamburger Helper's cave
 |1BBB45| dw $0212 ; 0x6A - Ice rod cave golden bee
 |1BBB47| dw $0330 ; 0x6B - Big fairy (South of Link's house)
@@ -11905,7 +11905,7 @@ OverworldEntranceTileIndex:
 |1BBB67| dw $040C ; 0x7B - Dark Lake Hylia falls spike cave
 |1BBB69| dw $178C ; 0x7C - Mini moldorm cave
 |1BBB6B| dw $0358 ; 0x7D - Checkerboard cave heart piece
-|1BBB6D| dw $0D20 ; 0x7E - Stake puzzle heart piece cave
+|1BBB6D| dw $0D20 ; 0x7E - Stake Garden heart piece cave
 |1BBB6F| dw $0208 ; 0x7F - Ice rod cave
 |1BBB71| dw $0208 ; 0x80 - Dark ice rod big fairy
 
@@ -12016,7 +12016,7 @@ OverworldEntranceID:
 |1BBBD8| db $66 ; 0x65 - ENTRANCE 66 - Dark World fortune teller
 |1BBBD9| db $67 ; 0x66 - ENTRANCE 67 - South of Kakariko chest game
 |1BBBDA| db $68 ; 0x67 - ENTRANCE 68 - Broccoli's house
-|1BBBDB| db $69 ; 0x68 - ENTRANCE 69 - Bird hint NPC cave
+|1BBBDB| db $69 ; 0x68 - ENTRANCE 69 - Bird storyteller cave
 |1BBBDC| db $6A ; 0x69 - ENTRANCE 6A - Hamburger Helper's cave
 |1BBBDD| db $56 ; 0x6A - ENTRANCE 56 - Ice rod cave golden bee
 |1BBBDE| db $5E ; 0x6B - ENTRANCE 5E - Big fairy (South of Link's house)
@@ -12038,7 +12038,7 @@ OverworldEntranceID:
 |1BBBEE| db $70 ; 0x7B - ENTRANCE 70 - Dark Lake Hylia falls spike cave
 |1BBBEF| db $6C ; 0x7C - ENTRANCE 6C - Mini moldorm cave
 |1BBBF0| db $72 ; 0x7D - ENTRANCE 72 - Checkerboard cave heart piece
-|1BBBF1| db $83 ; 0x7E - ENTRANCE 83 - Stake puzzle heart piece cave
+|1BBBF1| db $83 ; 0x7E - ENTRANCE 83 - Stake Garden heart piece cave
 |1BBBF2| db $84 ; 0x7F - ENTRANCE 84 - Ice rod cave
 |1BBBF3| db $5E ; 0x80 - ENTRANCE 5E - Dark ice rod big fairy
 
@@ -13365,7 +13365,7 @@ OverworldData_HiddenItems:
 |1BC315| dw OverworldData_HiddenItems_Screen_05 ; 0x0E - East Death Mountain
 |1BC317| dw OverworldData_HiddenItems_Screen_0F ; 0x0F - Waterfall of Wishing
 |1BC319| dw OverworldData_HiddenItems_Screen_10 ; 0x10 - Lost Woods Alcove
-|1BC31B| dw OverworldData_HiddenItems_Screen_11 ; 0x11 - North of Kakariko
+|1BC31B| dw OverworldData_HiddenItems_Screen_11 ; 0x11 - Kakariko Fortune Teller
 |1BC31D| dw OverworldData_HiddenItems_Screen_12 ; 0x12 - Northwest Pond
 |1BC31F| dw OverworldData_HiddenItems_Screen_13 ; 0x13 - Sanctuary
 |1BC321| dw OverworldData_HiddenItems_Screen_14 ; 0x14 - Graveyard
@@ -13377,7 +13377,7 @@ OverworldData_HiddenItems:
 |1BC32D| dw OverworldData_HiddenItems_Screen_1A ; 0x1A - Kakariko Orchard
 |1BC32F| dw OverworldData_HiddenItems_Screen_1B ; 0x1B - Hyrule Castle
 |1BC331| dw OverworldData_HiddenItems_Screen_1B ; 0x1C - Hyrule Castle
-|1BC333| dw OverworldData_HiddenItems_Screen_1D ; 0x1D - Hylia River Peninsula
+|1BC333| dw OverworldData_HiddenItems_Screen_1D ; 0x1D - Hylia River Wooden Bridge
 |1BC335| dw OverworldData_HiddenItems_Screen_1E ; 0x1E - Eastern Ruins
 |1BC337| dw OverworldData_HiddenItems_Screen_1E ; 0x1F - Eastern Ruins
 |1BC339| dw OverworldData_HiddenItems_Screen_18 ; 0x20 - Kakariko Village
@@ -13445,17 +13445,17 @@ OverworldData_HiddenItems:
 |1BC3AD| dw OverworldData_HiddenItems_Screen_5A ; 0x5A - Outcasts Orchard
 |1BC3AF| dw OverworldData_HiddenItems_Screen_5B ; 0x5B - Pyramid of Power
 |1BC3B1| dw OverworldData_HiddenItems_Screen_5B ; 0x5C - Pyramid of Power
-|1BC3B3| dw OverworldData_HiddenItems_Screen_5D ; 0x5D - Dark Hylia River Peninsula
-|1BC3B5| dw OverworldData_HiddenItems_Screen_5E ; 0x5E - Palace of Darkness Maze
-|1BC3B7| dw OverworldData_HiddenItems_Screen_5E ; 0x5F - Palace of Darkness Maze
+|1BC3B3| dw OverworldData_HiddenItems_Screen_5D ; 0x5D - Dark Hylia River Broken Bridge
+|1BC3B5| dw OverworldData_HiddenItems_Screen_5E ; 0x5E - Garden Maze
+|1BC3B7| dw OverworldData_HiddenItems_Screen_5E ; 0x5F - Garden Maze
 |1BC3B9| dw OverworldData_HiddenItems_Screen_58 ; 0x60 - Village of Outcasts
 |1BC3BB| dw OverworldData_HiddenItems_Screen_58 ; 0x61 - Village of Outcasts
-|1BC3BD| dw OverworldData_HiddenItems_Screen_62 ; 0x62 - Stake Puzzle
+|1BC3BD| dw OverworldData_HiddenItems_Screen_62 ; 0x62 - Stake Garden
 |1BC3BF| dw OverworldData_HiddenItems_Screen_5B ; 0x63 - Pyramid of Power
 |1BC3C1| dw OverworldData_HiddenItems_Screen_5B ; 0x64 - Pyramid of Power
-|1BC3C3| dw OverworldData_HiddenItems_Screen_65 ; 0x65 - Boulder Field
-|1BC3C5| dw OverworldData_HiddenItems_Screen_5E ; 0x66 - Palace of Darkness Maze
-|1BC3C7| dw OverworldData_HiddenItems_Screen_5E ; 0x67 - Palace of Darkness Maze
+|1BC3C3| dw OverworldData_HiddenItems_Screen_65 ; 0x65 - Dark Boulder Field
+|1BC3C5| dw OverworldData_HiddenItems_Screen_5E ; 0x66 - Garden Maze
+|1BC3C7| dw OverworldData_HiddenItems_Screen_5E ; 0x67 - Garden Maze
 |1BC3C9| dw OverworldData_HiddenItems_Screen_68 ; 0x68 - Digging Game
 |1BC3CB| dw OverworldData_HiddenItems_Screen_69 ; 0x69 - South of Outcasts
 |1BC3CD| dw OverworldData_HiddenItems_Screen_6A ; 0x6A - Stumpy Grove
@@ -13681,7 +13681,7 @@ OverworldData_HiddenItems_Screen_1B:
 
 ;===================================================================================================
 
-; Hylia River Peninsula
+; Hylia River Wooden Bridge
 OverworldData_HiddenItems_Screen_1D:
 |1BC52C| dw $0230 : db $01 ; Green rupee  xy:{ 0x180, 0x040 }
 |1BC52F| dw $0234 : db $05 ; Bomb         xy:{ 0x1A0, 0x040 }
@@ -14092,15 +14092,15 @@ OverworldData_HiddenItems_Screen_5B:
 
 ;===================================================================================================
 
-; Dark Hylia River Peninsula
-; Palace of Darkness Maze
+; Dark Hylia River Broken Bridge
+; Garden Maze
 OverworldData_HiddenItems_Screen_5D:
 OverworldData_HiddenItems_Screen_5E:
 |1BC79C| dw $FFFF
 
 ;===================================================================================================
 
-; Stake Puzzle
+; Stake Garden
 OverworldData_HiddenItems_Screen_62:
 |1BC79E| dw $0428 : db $04 ; Random pack  xy:{ 0x140, 0x080 }
 |1BC7A1| dw $0B92 : db $01 ; Green rupee  xy:{ 0x090, 0x160 }
@@ -14112,7 +14112,7 @@ OverworldData_HiddenItems_Screen_62:
 
 ;===================================================================================================
 
-; Boulder Field
+; Dark Boulder Field
 OverworldData_HiddenItems_Screen_65:
 |1BC7B2| dw $0908 : db $06 ; Heart        xy:{ 0x040, 0x120 }
 |1BC7B5| dw $FFFF
@@ -14532,7 +14532,7 @@ DrawMap16Anywhere:
 |1BC9DD| RTL
 
 ;===================================================================================================
-; Extremely important routine related to tile map
+; Extremely important routine related to tilemap
 ; X = Index of tile - exits +2
 ; A = New tile - exits +1
 ;===================================================================================================
@@ -17839,7 +17839,7 @@ PaletteLoad_DungeonMapSprite:
 |1BEDF4| RTL
 
 ;===================================================================================================
-; Reload's armor from whatever
+; Reloads armor from whatever
 ;===================================================================================================
 Palettes_LinkGloveColors:
 ; #RRGGBB :  B0B8A0, B0D800

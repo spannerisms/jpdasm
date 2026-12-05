@@ -191,13 +191,13 @@ AncillaAdd_FireRodShot:
 |0880BB| BPL .free_slot
 
 |0880BD| LDA.b $00
-|0880BF| CMP.b #$01
-|0880C1| BEQ .no_RefundMagic
+|0880BF| CMP.b #$01 ; ANCILLA 01
+|0880C1| BEQ .no_refund
 
 |0880C3| LDX.b #$00
 |0880C5| JSL RefundMagic
 
-.no_RefundMagic
+.no_refund
 |0880C9| BRL .exit_a
 
 ;---------------------------------------------------------------------------------------------------
@@ -563,7 +563,7 @@ Bomb_CheckSpriteDamage:
 |08829F| BNE .different_layer
 
 |0882A1| LDA.w $0DD0,Y
-|0882A4| CMP.b #$09
+|0882A4| CMP.b #$09 ; SPRITE STATE 09, SPRITE STATE 0A, SPRITE STATE 0B
 |0882A6| BCC .skip
 
 |0882A8| LDA.w $0C04,X
@@ -2887,7 +2887,7 @@ Ancilla_CheckSpriteCollision:
 
 .arrow_or_hook
 |088D7F| LDA.w $0DD0,Y
-|088D82| CMP.b #$09
+|088D82| CMP.b #$09 ; SPRITE STATE 09, SPRITE STATE 0A, SPRITE STATE 0B
 |088D84| BCC .skip
 
 |088D86| LDA.w $0CAA,Y
@@ -7457,7 +7457,7 @@ Ancilla0A_LodgedArrow:
 |08A482| BMI .not_sprite_collided
 
 |08A484| LDA.w $0DD0,Y
-|08A487| CMP.b #$09
+|08A487| CMP.b #$09 ; SPRITE STATE 09, SPRITE STATE 0A, SPRITE STATE 0B
 |08A489| BCC Arrow_DeleteSelf
 
 |08A48B| LDA.w $0F70,Y
@@ -11871,7 +11871,7 @@ Powder_CheckDamageToSprites:
 |08BB83| BNE .skip_sprite
 
 |08BB85| LDA.w $0DD0,Y
-|08BB88| CMP.b #$09
+|08BB88| CMP.b #$09 ; SPRITE STATE 09
 |08BB8A| BNE .skip_sprite
 
 |08BB8C| LDA.w $0CD2,Y
@@ -19271,7 +19271,7 @@ Ancilla_CheckBasicSpriteCollision:
 |08E218| BNE .skip
 
 |08E21A| LDA.w $0DD0,Y
-|08E21D| CMP.b #$09
+|08E21D| CMP.b #$09 ; SPRITE STATE 09, SPRITE STATE 0A, SPRITE STATE 0B
 |08E21F| BCC .skip
 
 |08E221| LDA.w $0CAA,Y
@@ -21887,7 +21887,7 @@ Gravestone_ActAsBarrier:
 |08EEBB| ADC.b $20
 |08EEBD| STA.b $20
 
-; [BUG] technically u think, since it doesn't AND.w #$00FF
+; [BUG] technically... I think, since it doesn't AND.w #$00FF
 ; though it probably never matters
 |08EEBF| LDA.b $30
 |08EEC1| CMP.w #$0080

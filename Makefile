@@ -1,5 +1,4 @@
 TARGET:=	alttp_reasm.sfc
-FLAGS:=		-wnoW1006 --fix-checksum=off
 
 BINDIRS:=	bin/brr	\
 			bin/gfx
@@ -19,6 +18,6 @@ binfiles: $(BINDIRS)
 $(BINDIRS):
 	@$(MAKE) -C $@
 
-$(TARGET): binfiles *.asm
+$(TARGET): binfiles alttp.futaba *.asm
 	@rm -f $(TARGET)
-	@asarmon $(FLAGS) main.asm $@
+	@futaba build alttp.futaba -1

@@ -9388,7 +9388,7 @@ SpawnSuperficialExplosion:
 |09AE42| JSL SpawnSpriteDynamically
 |09AE46| BMI .exit
 
-|09AE48| LDA.b #$06
+|09AE48| LDA.b #$06 ; SPRITE STATE 06
 |09AE4A| STA.w $0DD0,Y
 
 |09AE4D| LDA.b #$1F
@@ -9435,7 +9435,7 @@ SpawnDummyDeathAnimation:
 
 |09AE86| JSL SetSpawnedSpriteCoordinates
 
-|09AE8A| LDA.b #$06
+|09AE8A| LDA.b #$06 ; SPRITE STATE 06
 |09AE8C| STA.w $0DD0,Y
 
 |09AE8F| LDA.b #$0F
@@ -9918,7 +9918,7 @@ pool HandleSingleGarnish
 |09B0B0| db $08 ; Withering bat flame
 |09B0B1| db $04 ; Sparkle
 |09B0B2| db $04 ; Pyramid debris
-|09B0B3| db $04 ; Running kid dash dust
+|09B0B3| db $04 ; Running man dash dust
 |09B0B4| db $08 ; Arrghus splash
 |09B0B5| db $10 ; Thrown item debris
 
@@ -11962,7 +11962,7 @@ SpawnFlyingTile:
 |09BA84| LDA.w $0B40,X
 |09BA87| STA.w $0F20,Y
 
-|09BA8A| LDA.b #$04
+|09BA8A| LDA.b #$04 ; [USELESS]
 |09BA8C| STA.w $0E50,Y
 
 |09BA8F| LDA.b #$00
@@ -12475,8 +12475,8 @@ Overlord08_BlobSpawner:
 ;===================================================================================================
 
 Overlord07_MovingFloor:
-|09BD3F| LDA.w $0DD0
-|09BD42| CMP.b #$04
+|09BD3F| LDA.w $0DD0 ; [HARDCODED] slot check
+|09BD42| CMP.b #$04 ; SPRITE STATE 04
 |09BD44| BNE .boss_not_dying
 
 |09BD46| STZ.w $0B00,X
@@ -13355,7 +13355,7 @@ Underworld_CacheTransSprites:
 |09C1A9| BNE .skip
 
 |09C1AB| LDA.w $0DD0,X
-|09C1AE| CMP.b #$04
+|09C1AE| CMP.b #$04 ; SPRITE STATE 04
 |09C1B0| BEQ .skip
 
 |09C1B2| CMP.b #$0A
@@ -13735,7 +13735,7 @@ LoadSingleUnderworldSprite:
 |09C385| DEY
 |09C386| DEY
 
-|09C387| LDA.b #$08 ; set sprite to "prep" mode
+|09C387| LDA.b #$08 ; SPRITE STATE 08 - set sprite to "prep" mode
 |09C389| STA.w $0DD0,X
 
 |09C38C| LDA.b ($00),Y
@@ -14212,18 +14212,18 @@ ProximalSpriteActivation:
 .good_submode
 |09C59E| LDA.w $0FB7
 |09C5A1| AND.b #$01
-|09C5A3| BNE .big_screen
+|09C5A3| BNE .skip_horizontal
 
 |09C5A5| JSR ActivateSpriteWhenProximal_Horizontal
 
-.big_screen
+.skip_horizontal
 |09C5A8| LDA.w $0FB7
 |09C5AB| AND.b #$01
-|09C5AD| BEQ .not_big
+|09C5AD| BEQ .skip_vertical
 
 |09C5AF| JSR ActivateSpriteWhenProximal_Vertical
 
-.not_big
+.skip_vertical
 |09C5B2| INC.w $0FB7
 
 |09C5B5| PLB
@@ -14524,6 +14524,8 @@ LoadSingleOverworldSprite:
 
 ; Heart containers
 ; dev typo? There are none on the overworld
+; But there's also full heal code with a certain flag...?
+; So maybe full hearts on the overworld were a thing at some point.
 |09C78C| CMP.b #$EB ; SPRITE EA +1
 |09C78E| BEQ .slot14
 
@@ -14582,7 +14584,7 @@ LoadSingleOverworldSprite:
 |09C7C6| DEC A
 |09C7C7| STA.w $0E20,X
 
-|09C7CA| LDA.b #$08
+|09C7CA| LDA.b #$08 ; SPRITE STATE 08 - set sprite to "prep" mode
 |09C7CC| STA.w $0DD0,X
 
 |09C7CF| LDA.b $00
@@ -14748,7 +14750,7 @@ Overworld_SpritePointers:
 |09C89D| dw Overworld_Sprites_EMPTY        ; 0E - East Death Mountain
 |09C89F| dw Overworld_Sprites_EMPTY        ; 0F - Waterfall of Wishing
 |09C8A1| dw Overworld_Sprites_EMPTY        ; 10 - Lost Woods Alcove
-|09C8A3| dw Overworld_Sprites_EMPTY        ; 11 - North of Kakariko
+|09C8A3| dw Overworld_Sprites_EMPTY        ; 11 - Kakariko Fortune Teller
 |09C8A5| dw Overworld_Sprites_EMPTY        ; 12 - Northwest Pond
 |09C8A7| dw Overworld_Sprites_EMPTY        ; 13 - Sanctuary
 |09C8A9| dw Overworld_Sprites_EMPTY        ; 14 - Graveyard
@@ -14760,7 +14762,7 @@ Overworld_SpritePointers:
 |09C8B5| dw Overworld_Sprites_EMPTY        ; 1A - Kakariko Orchard
 |09C8B7| dw Overworld_Sprites_Screen1B_0   ; 1B - Hyrule Castle
 |09C8B9| dw Overworld_Sprites_EMPTY        ; 1C - Hyrule Castle
-|09C8BB| dw Overworld_Sprites_Screen1D_0   ; 1D - Hylia River Peninsula
+|09C8BB| dw Overworld_Sprites_Screen1D_0   ; 1D - Hylia River Wooden Bridge
 |09C8BD| dw Overworld_Sprites_EMPTY        ; 1E - Eastern Ruins
 |09C8BF| dw Overworld_Sprites_EMPTY        ; 1F - Eastern Ruins
 |09C8C1| dw Overworld_Sprites_EMPTY        ; 20 - Kakariko Village
@@ -14816,7 +14818,7 @@ Overworld_SpritePointers:
 |09C91D| dw Overworld_Sprites_EMPTY        ; 0E - East Death Mountain
 |09C91F| dw Overworld_Sprites_Screen0F_1   ; 0F - Waterfall of Wishing
 |09C921| dw Overworld_Sprites_Screen10_1   ; 10 - Lost Woods Alcove
-|09C923| dw Overworld_Sprites_Screen11_1   ; 11 - North of Kakariko
+|09C923| dw Overworld_Sprites_Screen11_1   ; 11 - Kakariko Fortune Teller
 |09C925| dw Overworld_Sprites_Screen12_1   ; 12 - Northwest Pond
 |09C927| dw Overworld_Sprites_Screen13_1   ; 13 - Sanctuary
 |09C929| dw Overworld_Sprites_Screen14_1   ; 14 - Graveyard
@@ -14828,7 +14830,7 @@ Overworld_SpritePointers:
 |09C935| dw Overworld_Sprites_Screen1A_1   ; 1A - Kakariko Orchard
 |09C937| dw Overworld_Sprites_Screen1B_1   ; 1B - Hyrule Castle
 |09C939| dw Overworld_Sprites_EMPTY        ; 1C - Hyrule Castle
-|09C93B| dw Overworld_Sprites_Screen1D_1   ; 1D - Hylia River Peninsula
+|09C93B| dw Overworld_Sprites_Screen1D_1   ; 1D - Hylia River Wooden Bridge
 |09C93D| dw Overworld_Sprites_Screen1E_1   ; 1E - Eastern Ruins
 |09C93F| dw Overworld_Sprites_EMPTY        ; 1F - Eastern Ruins
 |09C941| dw Overworld_Sprites_EMPTY        ; 20 - Kakariko Village
@@ -14892,17 +14894,17 @@ Overworld_SpritePointers:
 |09C9B5| dw Overworld_Sprites_Screen5A     ; 5A - Outcasts Orchard
 |09C9B7| dw Overworld_Sprites_Screen5B     ; 5B - Pyramid of Power
 |09C9B9| dw Overworld_Sprites_EMPTY        ; 5C - Pyramid of Power
-|09C9BB| dw Overworld_Sprites_Screen5D     ; 5D - Dark Hylia River Peninsula
-|09C9BD| dw Overworld_Sprites_Screen5E     ; 5E - Palace of Darkness Maze
-|09C9BF| dw Overworld_Sprites_EMPTY        ; 5F - Palace of Darkness Maze
+|09C9BB| dw Overworld_Sprites_Screen5D     ; 5D - Dark Hylia River Broken Bridge
+|09C9BD| dw Overworld_Sprites_Screen5E     ; 5E - Garden Maze
+|09C9BF| dw Overworld_Sprites_EMPTY        ; 5F - Garden Maze
 |09C9C1| dw Overworld_Sprites_EMPTY        ; 60 - Village of Outcasts
 |09C9C3| dw Overworld_Sprites_EMPTY        ; 61 - Village of Outcasts
-|09C9C5| dw Overworld_Sprites_Screen62     ; 62 - Stake Puzzle
+|09C9C5| dw Overworld_Sprites_Screen62     ; 62 - Stake Garden
 |09C9C7| dw Overworld_Sprites_EMPTY        ; 63 - Pyramid of Power
 |09C9C9| dw Overworld_Sprites_EMPTY        ; 64 - Pyramid of Power
-|09C9CB| dw Overworld_Sprites_Screen65     ; 65 - Boulder Field
-|09C9CD| dw Overworld_Sprites_EMPTY        ; 66 - Palace of Darkness Maze
-|09C9CF| dw Overworld_Sprites_EMPTY        ; 67 - Palace of Darkness Maze
+|09C9CB| dw Overworld_Sprites_Screen65     ; 65 - Dark Boulder Field
+|09C9CD| dw Overworld_Sprites_EMPTY        ; 66 - Garden Maze
+|09C9CF| dw Overworld_Sprites_EMPTY        ; 67 - Garden Maze
 |09C9D1| dw Overworld_Sprites_Screen68     ; 68 - Digging Game
 |09C9D3| dw Overworld_Sprites_Screen69     ; 69 - South of Outcasts
 |09C9D5| dw Overworld_Sprites_Screen6A     ; 6A - Stumpy Grove
@@ -14964,7 +14966,7 @@ Overworld_SpritePointers:
 |09CA3D| dw Overworld_Sprites_EMPTY        ; 0E - East Death Mountain
 |09CA3F| dw Overworld_Sprites_Screen0F_2   ; 0F - Waterfall of Wishing
 |09CA41| dw Overworld_Sprites_Screen10_2   ; 10 - Lost Woods Alcove
-|09CA43| dw Overworld_Sprites_Screen11_2   ; 11 - North of Kakariko
+|09CA43| dw Overworld_Sprites_Screen11_2   ; 11 - Kakariko Fortune Teller
 |09CA45| dw Overworld_Sprites_Screen12_2   ; 12 - Northwest Pond
 |09CA47| dw Overworld_Sprites_Screen13_2   ; 13 - Sanctuary
 |09CA49| dw Overworld_Sprites_Screen14_2   ; 14 - Graveyard
@@ -14976,7 +14978,7 @@ Overworld_SpritePointers:
 |09CA55| dw Overworld_Sprites_Screen1A_2   ; 1A - Kakariko Orchard
 |09CA57| dw Overworld_Sprites_Screen1B_2   ; 1B - Hyrule Castle
 |09CA59| dw Overworld_Sprites_EMPTY        ; 1C - Hyrule Castle
-|09CA5B| dw Overworld_Sprites_Screen1D_2   ; 1D - Hylia River Peninsula
+|09CA5B| dw Overworld_Sprites_Screen1D_2   ; 1D - Hylia River Wooden Bridge
 |09CA5D| dw Overworld_Sprites_Screen1E_2   ; 1E - Eastern Ruins
 |09CA5F| dw Overworld_Sprites_EMPTY        ; 1F - Eastern Ruins
 |09CA61| dw Overworld_Sprites_EMPTY        ; 20 - Kakariko Village
@@ -15040,17 +15042,17 @@ Overworld_SpritePointers:
 |09CAD5| dw Overworld_Sprites_Screen5A     ; 5A - Outcasts Orchard
 |09CAD7| dw Overworld_Sprites_Screen5B     ; 5B - Pyramid of Power
 |09CAD9| dw Overworld_Sprites_EMPTY        ; 5C - Pyramid of Power
-|09CADB| dw Overworld_Sprites_Screen5D     ; 5D - Dark Hylia River Peninsula
-|09CADD| dw Overworld_Sprites_Screen5E     ; 5E - Palace of Darkness Maze
-|09CADF| dw Overworld_Sprites_EMPTY        ; 5F - Palace of Darkness Maze
+|09CADB| dw Overworld_Sprites_Screen5D     ; 5D - Dark Hylia River Broken Bridge
+|09CADD| dw Overworld_Sprites_Screen5E     ; 5E - Garden Maze
+|09CADF| dw Overworld_Sprites_EMPTY        ; 5F - Garden Maze
 |09CAE1| dw Overworld_Sprites_EMPTY        ; 60 - Village of Outcasts
 |09CAE3| dw Overworld_Sprites_EMPTY        ; 61 - Village of Outcasts
-|09CAE5| dw Overworld_Sprites_Screen62     ; 62 - Stake Puzzle
+|09CAE5| dw Overworld_Sprites_Screen62     ; 62 - Stake Garden
 |09CAE7| dw Overworld_Sprites_EMPTY        ; 63 - Pyramid of Power
 |09CAE9| dw Overworld_Sprites_EMPTY        ; 64 - Pyramid of Power
-|09CAEB| dw Overworld_Sprites_Screen65     ; 65 - Boulder Field
-|09CAED| dw Overworld_Sprites_EMPTY        ; 66 - Palace of Darkness Maze
-|09CAEF| dw Overworld_Sprites_EMPTY        ; 67 - Palace of Darkness Maze
+|09CAEB| dw Overworld_Sprites_Screen65     ; 65 - Dark Boulder Field
+|09CAED| dw Overworld_Sprites_EMPTY        ; 66 - Garden Maze
+|09CAEF| dw Overworld_Sprites_EMPTY        ; 67 - Garden Maze
 |09CAF1| dw Overworld_Sprites_Screen68     ; 68 - Digging Game
 |09CAF3| dw Overworld_Sprites_Screen69     ; 69 - South of Outcasts
 |09CAF5| dw Overworld_Sprites_Screen6A     ; 6A - Stumpy Grove
@@ -20130,7 +20132,7 @@ SpriteModule_Explode:
 
 .next
 |09EDB6| LDA.w $0DD0,Y
-|09EDB9| CMP.b #$04
+|09EDB9| CMP.b #$04 ; SPRITE STATE 04
 |09EDBB| BEQ .exit
 
 |09EDBD| DEY
@@ -20258,6 +20260,7 @@ VerifyExplosionPrize:
 |09EE53| JSL SpawnSpriteDynamically.slot_limited
 |09EE57| JSL SetSpawnedSpriteCoordinates
 
+; Technically this is okay? Since the screen must be clear at this point
 |09EE5B| LDA.b #$20
 |09EE5D| STA.w $0F80,Y
 
@@ -20376,7 +20379,7 @@ SpawnExplosion:
 |09EEEC| LDA.b #$0B
 |09EEEE| STA.w $0AAA
 
-|09EEF1| LDA.b #$04
+|09EEF1| LDA.b #$04 ; SPRITE STATE 04
 |09EEF3| STA.w $0DD0,Y
 
 |09EEF6| LDA.b #$03
@@ -20469,7 +20472,7 @@ KillFellowSprites:
 |09EF6C| CMP.b #$7A ; SPRITE 7A
 |09EF6E| BEQ .skip
 
-|09EF70| LDA.b #$06
+|09EF70| LDA.b #$06 ; SPRITE STATE 06
 |09EF72| STA.w $0DD0,Y
 
 |09EF75| LDA.b #$0F
@@ -21260,7 +21263,7 @@ GameOver_SplatAndFade:
 |09F44B| LDA.b #$0F
 |09F44D| STA.w $0AAA
 
-|09F450| JSL LoadChrHalfSlot
+|09F450| JSL SwapSpriteSheet1
 
 |09F454| STZ.w $0AAA
 
@@ -21278,7 +21281,7 @@ GameOver_LoadGAMEOVR:
 |09F460| LDA.b #$0F
 |09F462| STA.w $0AAA
 
-|09F465| JSL LoadChrHalfSlot
+|09F465| JSL SwapSpriteSheet1
 
 |09F469| STZ.w $0AAA
 
@@ -21810,7 +21813,7 @@ GameOver_Restore0D:
 |09F71F| LDA.b #$01
 |09F721| STA.w $0AAA
 
-|09F724| JSL LoadChrHalfSlot
+|09F724| JSL SwapSpriteSheet1
 
 |09F728| LDA.l $7EC017
 |09F72C| JSL ApplyGrayscaleFixed_Parameterized
@@ -21820,7 +21823,7 @@ GameOver_Restore0D:
 ;===================================================================================================
 
 GameOver_Restore0E:
-|09F732| JSL LoadChrHalfSlot
+|09F732| JSL SwapSpriteSheet1
 
 |09F736| LDA.l $7EC212
 |09F73A| STA.b $1D

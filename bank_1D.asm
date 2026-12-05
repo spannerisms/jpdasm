@@ -6,7 +6,7 @@ org $1D8000
 
 ;===================================================================================================
 
-Shakeyshake:
+ShakeShakeShake:
 
 .low
 |1D8000| db  1, -1
@@ -93,7 +93,7 @@ CreateDeflectedArrow:
 |1D8061| LDA.w $0C0E,X
 |1D8064| STA.w $0D20,Y
 
-|1D8067| LDA.b #$06
+|1D8067| LDA.b #$06 ; SPRITE STATE 06
 |1D8069| STA.w $0DD0,Y
 
 |1D806C| LDA.b #$1F
@@ -185,7 +185,7 @@ Landmine_Explode:
 |1D80C6| JSR SpawnSpriteBomb
 |1D80C9| BMI .exit
 
-|1D80CB| LDA.b #$06
+|1D80CB| LDA.b #$06 ; SPRITE STATE 06
 |1D80CD| STA.w $0DD0,Y
 
 |1D80D0| LDA.b #$02
@@ -311,6 +311,8 @@ Stal_Dormant:
 
 .exit
 |1D817F| RTS
+
+;---------------------------------------------------------------------------------------------------
 
 .activated
 |1D8180| STZ.w $0BA0,X
@@ -444,7 +446,7 @@ Sprite_D2_FloppingFish:
 
 .bad_gfx
 |1D823F| LDA.w $0DD0,X
-|1D8242| CMP.b #$0A
+|1D8242| CMP.b #$0A ; SPRITE STATE 0A
 |1D8244| BNE .not_held
 
 |1D8246| LDA.b #$04
@@ -705,7 +707,7 @@ FloppingFish_Flop:
 |1D839B| BEQ .skip_shake
 
 |1D839D| CLC
-|1D839E| ADC.w Shakeyshake.low,Y
+|1D839E| ADC.w ShakeShakeShake.low,Y
 |1D83A1| STA.w $0D90,X
 
 ;---------------------------------------------------------------------------------------------------
@@ -950,7 +952,7 @@ ChimneySmoke:
 
 |1D856E| LDA.w $0D50,X
 |1D8571| CLC
-|1D8572| ADC.w Shakeyshake.low,Y
+|1D8572| ADC.w ShakeShakeShake.low,Y
 |1D8575| STA.w $0D50,X
 
 |1D8578| CMP.w .speed_target,Y
@@ -1320,14 +1322,14 @@ Lynel_Fire:
 
 |1D8758| JSL Sprite_SpawnFirePhlegm
 
-; THIS NEVER BRANCHES!!!!!!!!!
-; The routine above ends with a PLB, so even on failure, the N flag will not be set
-; IN FACT!!! THIS ENTIRE PIECE OF CODE IS USELESS!
+; [BUG] THIS NEVER BRANCHES!!!!!!!!!
+; The routine above ends with a PLB, so even on failure, the N flag will not be set.
+; [USELESS] IN FACT!!! THIS ENTIRE PIECE OF CODE IS USELESS!
+; The callee already performs this check and sets the flag!
 |1D875C| BMI .dont_fire
 
-; Makes the fire blockable with the mirror shield
 |1D875E| LDA.l $7EF35A
-|1D8762| CMP.b #$03
+|1D8762| CMP.b #$03 ; Check for mirror shield
 |1D8764| BEQ .dont_fire
 
 |1D8766| LDA.b #$00
@@ -1562,7 +1564,7 @@ GanonBat:
 
 |1D8940| LDA.w $0D40,X
 |1D8943| CLC
-|1D8944| ADC.w Shakeyshake.low,Y
+|1D8944| ADC.w ShakeShakeShake.low,Y
 |1D8947| STA.w $0D40,X
 
 |1D894A| CMP.w .max_speed_y,Y
@@ -1577,7 +1579,7 @@ GanonBat:
 
 |1D8958| LDA.w $0D50,X
 |1D895B| CLC
-|1D895C| ADC.w Shakeyshake.low,Y
+|1D895C| ADC.w ShakeShakeShake.low,Y
 |1D895F| STA.w $0D50,X
 
 |1D8962| BNE .no_sfx
@@ -1837,24 +1839,24 @@ endpool
 ;---------------------------------------------------------------------------------------------------
 
 GanonTrident_TakeAim:
-; [HARDCODED] slots, that assume Ganon is in slot 0
+; Assumes Ganon is in slot 0
 |1D8B0B| LDY.w $0DE0 ; Ganon's direction to find the offset
 
-|1D8B0E| LDA.w $0D10
+|1D8B0E| LDA.w $0D10 ; [HARDCODED] slot
 |1D8B11| CLC
 |1D8B12| ADC.w .offset_x_low,Y
 |1D8B15| STA.b $04
 
-|1D8B17| LDA.w $0D30
+|1D8B17| LDA.w $0D30 ; [HARDCODED] slot
 |1D8B1A| ADC.w .offset_x_high,Y
 |1D8B1D| STA.b $05
 
-|1D8B1F| LDA.w $0D00
+|1D8B1F| LDA.w $0D00 ; [HARDCODED] slot
 |1D8B22| CLC
 |1D8B23| ADC.b #$F0
 |1D8B25| STA.b $06
 
-|1D8B27| LDA.w $0D20
+|1D8B27| LDA.w $0D20 ; [HARDCODED] slot
 |1D8B2A| ADC.b #$FF
 |1D8B2C| STA.b $07
 
@@ -1864,10 +1866,10 @@ GanonTrident_TakeAim:
 |1D8B33| STZ.w $0DD0,X
 
 |1D8B36| LDA.b #$03
-|1D8B38| STA.w $0D80
+|1D8B38| STA.w $0D80 ; [HARDCODED] slot
 
 |1D8B3B| LDA.b #$10
-|1D8B3D| STA.w $0DF0
+|1D8B3D| STA.w $0DF0 ; [HARDCODED] slot
 
 .miss
 |1D8B40| LDA.b #$20
@@ -2008,7 +2010,7 @@ FireBat_Launched:
 ;===================================================================================================
 
 GetPositionRelativeToTheGreatOverlordGanon:
-|1D8BEE| LDY.w $0DE0
+|1D8BEE| LDY.w $0DE0 ; [HARDCODED] slot
 
 |1D8BF1| LDA.w $0B10,X
 |1D8BF4| CLC
@@ -2109,6 +2111,8 @@ FireBat_LaunchedFlying:
 |1D8C6C| STA.w $0DC0,X
 
 |1D8C6F| RTS
+
+;---------------------------------------------------------------------------------------------------
 
 .begin_anim
 |1D8C70| LDA.w $0DF0,X
@@ -2461,10 +2465,10 @@ Ganon_HandleFireBatCircle:
 
 .delay_tick_a
 |1D8E20| CLC
-|1D8E21| ADC.w $0D10
+|1D8E21| ADC.w $0D10 ; [HARDCODED] slot
 |1D8E24| STA.w $0B11,X
 
-|1D8E27| LDA.w $0D30
+|1D8E27| LDA.w $0D30 ; [HARDCODED] slot
 |1D8E2A| ADC.b $0A
 |1D8E2C| STA.w $0B21,X
 
@@ -2803,10 +2807,10 @@ Ganon_Phase4_Stunned:
 
 pool Ganon_Phase4_Attack
 
-.draw_aaa ; TODO better names
+.draw_jump
 |1D8FB8| db $06, $0E
 
-.draw_bbb
+.draw_stomp
 |1D8FBA| db $07, $0A
 
 endpool
@@ -2816,7 +2820,7 @@ endpool
 Ganon_Phase4_Attack:
 |1D8FBC| LDY.w $0DE0,X
 
-|1D8FBF| LDA.w .draw_aaa,Y
+|1D8FBF| LDA.w .draw_jump,Y
 |1D8FC2| STA.w $0DC0,X
 
 |1D8FC5| LDA.w $0DF0,X
@@ -2844,7 +2848,7 @@ Ganon_Phase4_Attack:
 
 |1D8FDB| LDY.w $0DE0,X
 
-|1D8FDE| LDA.w .draw_bbb,Y
+|1D8FDE| LDA.w .draw_stomp,Y
 |1D8FE1| STA.w $0DC0,X
 
 .greater_than_52
@@ -2999,10 +3003,10 @@ Ganon_Phase3_DropTiles:
 |1D9087| AND.b #$01
 |1D9089| TAY
 
-|1D908A| LDA.w Shakeyshake.low,Y
+|1D908A| LDA.w ShakeShakeShake.low,Y
 |1D908D| STA.w $011C
 
-|1D9090| LDA.w Shakeyshake.high,Y
+|1D9090| LDA.w ShakeShakeShake.high,Y
 |1D9093| STA.w $011D
 
 |1D9096| LDA.b #$01
@@ -3273,17 +3277,16 @@ Ganon_SpawnFireBat:
 |1D91B4| LDA.b #$10
 |1D91B6| STA.w $0DF0,Y
 
-; [HARDCODED] assumption of Ganon's slot
-|1D91B9| LDA.w $0D10
+|1D91B9| LDA.w $0D10 ; [HARDCODED] slot
 |1D91BC| STA.w $0D90,Y
 
-|1D91BF| LDA.w $0D30
+|1D91BF| LDA.w $0D30 ; [HARDCODED] slot
 |1D91C2| STA.w $0DA0,Y
 
-|1D91C5| LDA.w $0D00
+|1D91C5| LDA.w $0D00 ; [HARDCODED] slot
 |1D91C8| STA.w $0DB0,Y
 
-|1D91CB| LDA.w $0D20
+|1D91CB| LDA.w $0D20 ; [HARDCODED] slot
 |1D91CE| STA.w $0E90,Y
 
 |1D91D1| JMP.w Ganon_SetSpawnedEntityProperties
@@ -4712,6 +4715,7 @@ Sprite_CF_Swamola:
 |1D9CC1| JSR CheckIfActive_bank1D
 
 |1D9CC4| INC.w $0E80,X
+
 |1D9CC7| JSR CheckDamageToAndFromLink_bank1D
 
 |1D9CCA| LDA.w $0D40,X
@@ -4808,14 +4812,14 @@ Swamola_Emerge:
 Swamola_Ascend:
 |1D9D67| LDA.w $0E80,X
 |1D9D6A| AND.b #$03
-|1D9D6C| BNE .dont_accel
+|1D9D6C| BNE .dont_advance
 
 |1D9D6E| INC.w $0F80,X
-|1D9D71| BNE .dont_accel
+|1D9D71| BNE .dont_advance
 
 |1D9D73| INC.w $0D80,X
 
-.dont_accel
+.dont_advance
 |1D9D76| LDA.w $0E80,X
 |1D9D79| AND.b #$03
 |1D9D7B| BNE .exit
@@ -5292,7 +5296,7 @@ SpriteDraw_Swamola:
 Blind_SpawnFromMaiden:
 |1DA03C| LDX.b #$00
 
-|1DA03E| LDA.b #$09
+|1DA03E| LDA.b #$09 ; SPRITE STATE 09
 |1DA040| STA.w $0DD0,X
 
 |1DA043| LDA.b #$CE ; SPRITE CE
@@ -5568,7 +5572,7 @@ Blind_Head:
 |1DA1A5| BEQ .dont_accelerate_x
 
 |1DA1A7| CLC
-|1DA1A8| ADC.w Shakeyshake.low,Y
+|1DA1A8| ADC.w ShakeShakeShake.low,Y
 |1DA1AB| STA.w $0D50,X
 
 ;---------------------------------------------------------------------------------------------------
@@ -5596,7 +5600,7 @@ Blind_Head:
 |1DA1CE| BEQ .dont_accelerate_y
 
 |1DA1D0| CLC
-|1DA1D1| ADC.w Shakeyshake.low,Y
+|1DA1D1| ADC.w ShakeShakeShake.low,Y
 |1DA1D4| STA.w $0D40,X
 
 ;---------------------------------------------------------------------------------------------------
@@ -5948,8 +5952,7 @@ Blind_HandleAI:
 |1DA3B0| STZ.w $0D80,X
 
 .refuse_laser
-; [HARDCODED] to always be in the same quadrant as Link
-|1DA3B3| LDA.b $23
+|1DA3B3| LDA.b $23 ; [WTF] forced to always be in the same quadrant as Link
 |1DA3B5| STA.w $0D30,X
 
 |1DA3B8| LDA.b $21
@@ -6358,7 +6361,7 @@ Blind_Shimmy:
 
 |1DA5B0| LDA.w $0D40,X
 |1DA5B3| CLC
-|1DA5B4| ADC.w Shakeyshake.low,Y
+|1DA5B4| ADC.w ShakeShakeShake.low,Y
 |1DA5B7| STA.w $0D40,X
 
 |1DA5BA| CMP.w .speed_limit_y,Y
@@ -6376,7 +6379,7 @@ Blind_Shimmy:
 |1DA5CE| BEQ .at_max_x_speed
 
 |1DA5D0| CLC
-|1DA5D1| ADC.w Shakeyshake.low,Y
+|1DA5D1| ADC.w ShakeShakeShake.low,Y
 |1DA5D4| STA.w $0D50,X
 
 .at_max_x_speed
@@ -8033,9 +8036,8 @@ Trinexx_RetreatIntoShell:
 ;===================================================================================================
 
 Trinexx_RockHead_Phase1:
-; [HARDCODED] slot assumption
-|1DB1D1| LDA.w $0DD1
-|1DB1D4| ORA.w $0DD2
+|1DB1D1| LDA.w $0DD1 ; [HARDCODED] slot
+|1DB1D4| ORA.w $0DD2 ; [HARDCODED] slot
 |1DB1D7| BNE .side_head_alive
 
 |1DB1D9| LDA.w $0D80,X
@@ -8095,20 +8097,22 @@ Trinexx_RockHead_Phase1:
 .dont_tick_timer
 |1DB221| RTS
 
+;---------------------------------------------------------------------------------------------------
+
 .run_ai
 ; Check if the heads are breathing
-|1DB222| LDA.w $0DD1
+|1DB222| LDA.w $0DD1 ; [HARDCODED] slot
 |1DB225| BEQ .check_ice
 
-|1DB227| LDA.w $0D81
+|1DB227| LDA.w $0D81 ; [HARDCODED] slot
 |1DB22A| CMP.b #$03
 |1DB22C| BEQ .exit
 
 .check_ice
-|1DB22E| LDA.w $0DD2
+|1DB22E| LDA.w $0DD2 ; [HARDCODED] slot
 |1DB231| BEQ .handle_ai
 
-|1DB233| LDA.w $0D82
+|1DB233| LDA.w $0D82 ; [HARDCODED] slot
 |1DB236| CMP.b #$03
 |1DB238| BEQ .exit
 
@@ -8121,6 +8125,8 @@ Trinexx_RockHead_Phase1:
 |1DB243| dw Trinexx_MoveBody
 |1DB245| dw Trinexx_PrepareLunge
 |1DB247| dw Trinexx_LungeHead
+
+;---------------------------------------------------------------------------------------------------
 
 .exit
 |1DB249| RTS
@@ -8151,7 +8157,7 @@ Trinexx_ChooseNextAction:
 |1DB262| AND.b #$03
 |1DB264| TAY ; remember the location
 
-; Do nothing if we're moving to the same location
+; Do nothing if moving to the same location
 |1DB265| CMP.b $00
 |1DB267| BEQ .exit
 
@@ -8446,7 +8452,7 @@ Trinexx_WagTail:
 
 |1DB3CA| LDA.w $0B0A
 |1DB3CD| CLC
-|1DB3CE| ADC.w Shakeyshake.low,Y
+|1DB3CE| ADC.w ShakeShakeShake.low,Y
 |1DB3D1| STA.w $0B0A
 
 |1DB3D4| CMP.w .limits,Y
@@ -9166,7 +9172,7 @@ Sidenexx:
 |1DB8AB| SBC.b #$CC ; SPRITE CC
 |1DB8AD| TAY
 
-|1DB8AE| LDA.w $0D90
+|1DB8AE| LDA.w $0D90 ; [HARDCODED] slot
 |1DB8B1| CLC
 |1DB8B2| ADC.w .base_offset_low,Y
 |1DB8B5| STA.w $0D90,X
@@ -9175,7 +9181,7 @@ Sidenexx:
 |1DB8BB| ADC.w .base_offset_high,Y
 |1DB8BE| STA.w $0DA0,X
 
-|1DB8C1| LDA.w $0DB0
+|1DB8C1| LDA.w $0DB0 ; [HARDCODED] slot
 |1DB8C4| SEC
 |1DB8C5| SBC.b #$20
 |1DB8C7| STA.w $0DB0,X
@@ -10131,7 +10137,7 @@ TrinexxBreath:
 |1DBD53| BEQ .no_shake
 
 |1DBD55| CLC
-|1DBD56| ADC.w Shakeyshake.low,Y
+|1DBD56| ADC.w ShakeShakeShake.low,Y
 |1DBD59| STA.w $0D50,X
 
 .no_shake
@@ -10365,7 +10371,9 @@ SpritePrep_Chainchomp:
 Sprite_CA_ChainChomp:
 |1DBE7D| JSR SpriteDraw_ChainChomp
 |1DBE80| JSR CheckIfActive_bank1D
+
 |1DBE83| JSR CheckDamageToAndFromLink_bank1D
+
 |1DBE86| JSR ChainChomp_HandleLeash
 
 |1DBE89| TXA
@@ -10449,8 +10457,8 @@ Sprite_CA_ChainChomp:
 |1DBF00| JSL JumpTableLocal
 |1DBF04| dw ChainChomp_Idle
 |1DBF06| dw ChainChomp_Meander
-|1DBF08| dw ChainChomp_InvertLunge
-|1DBF0A| dw ChainChomp_Lunge
+|1DBF08| dw ChainChomp_Lunge
+|1DBF0A| dw ChainChomp_HoldLunge
 
 ;===================================================================================================
 
@@ -10476,8 +10484,11 @@ ChainChomp_Idle:
 
 |1DBF34| LDA.w $0E80,X
 |1DBF37| CMP.b #$04
-|1DBF39| BNE .choose_from_more
+|1DBF39| BNE .lunge
 
+;---------------------------------------------------------------------------------------------------
+
+; pick a new meander speed
 |1DBF3B| STZ.w $0E80,X
 
 |1DBF3E| LDA.b #$02
@@ -10497,9 +10508,8 @@ ChainChomp_Idle:
 |1DBF56| ASL A
 |1DBF57| STA.w $0D40,X
 
-; This always fails
 |1DBF5A| JSL GetRandomNumber
-|1DBF5E| AND.b #$00
+|1DBF5E| AND.b #$00 ; This always fails
 |1DBF60| BNE .use_random_location
 
 |1DBF62| LDA.b #$40
@@ -10513,8 +10523,7 @@ ChainChomp_Idle:
 
 ;---------------------------------------------------------------------------------------------------
 
-; Seems to also last longer when it lunges
-.choose_from_more
+.lunge
 |1DBF6F| JSL GetRandomNumber
 |1DBF73| AND.b #$1F
 |1DBF75| ADC.b #$10
@@ -10603,9 +10612,8 @@ ChainChomp_Meander:
 |1DBFE4| RTS
 
 ;===================================================================================================
-; Seems unreachable?
-;===================================================================================================
-ChainChomp_InvertLunge:
+
+ChainChomp_Lunge:
 |1DBFE5| LDA.w $0EC0,X
 |1DBFE8| BNE .stay_true
 
@@ -10632,7 +10640,7 @@ ChainChomp_InvertLunge:
 
 ;---------------------------------------------------------------------------------------------------
 
-#ChainChomp_Lunge:
+#ChainChomp_HoldLunge:
 |1DC00C| LDA.w $0E00,X
 |1DC00F| BNE .handle_chain
 
@@ -11283,9 +11291,10 @@ Tektite_Idle:
 |1DC338| BNE .random_direction
 
 ;---------------------------------------------------------------------------------------------------
-
 ; jump towards link
+;---------------------------------------------------------------------------------------------------
 |1DC33A| STZ.w $0DA0,X
+
 |1DC33D| INC.w $0D80,X
 
 |1DC340| JSL GetRandomNumber
@@ -11462,6 +11471,7 @@ FairyCloud:
 |1DC420| JSR CheckIfActive_bank1D
 
 |1DC423| INC.w $0E80,X
+
 |1DC426| JSR SpawnFairySparkle
 
 |1DC429| LDA.w $0E80,X
@@ -11510,8 +11520,8 @@ FairyCloud_ApproachLink:
 |1DC470| CMP.w #$0006
 |1DC473| BCS .exit
 
-; It adds health even though $A0 is the max
-; how peculiar
+; It adds health even though $A0 is the max.
+; How peculiar...
 |1DC475| LDA.w #$00A0
 |1DC478| CLC
 |1DC479| ADC.l $7EF372
@@ -11536,7 +11546,7 @@ FairyCloud_WaitForHeal:
 |1DC493| INC.w $0D80,X
 
 |1DC496| LDA.b #$70
-|1DC498| STA.w $0E10
+|1DC498| STA.w $0E10 ; [HARDCODED] slot
 
 .need_more_health
 |1DC49B| RTS
@@ -11548,6 +11558,7 @@ FairyCloud_Dissipate:
 |1DC49F| AND.b #$0F
 |1DC4A1| BNE .exit
 
+; [WTF]
 |1DC4A3| LDA.w $0D90,X
 |1DC4A6| BMI .exit
 
@@ -11833,7 +11844,7 @@ PokeyPart:
 |1DC682| CMP.b #$03
 |1DC684| BCC .exit
 
-|1DC686| LDA.b #$06
+|1DC686| LDA.b #$06 ; SPRITE STATE 06
 |1DC688| STA.w $0DD0,X
 
 |1DC68B| LDA.b #$0A
@@ -11956,6 +11967,8 @@ Pokey_ResetBounce:
 |1DC72B| STA.w $0F80,X
 
 |1DC72E| RTS
+
+;---------------------------------------------------------------------------------------------------
 
 .delay
 |1DC72F| LSR A
@@ -12159,6 +12172,7 @@ PoeInGrave:
 |1DC805| STA.w $0E20,X
 
 |1DC808| JSL LoadSpriteProperties
+
 |1DC80C| INC.w $0E90,X
 
 |1DC80F| LDA.w $0D10,X
@@ -12318,8 +12332,10 @@ ThiefAnimationStep:
 
 Sprite_C4_Thief:
 |1DC8D8| JSL SpriteDraw_Thief
+
 |1DC8DC| JSR CheckIfActive_bank1D
 |1DC8DF| JSR HandleSpriteRecoil_bank1D
+
 |1DC8E2| JSL CheckDamageFromLink_long
 
 |1DC8E6| LDA.w $0D80,X
@@ -12827,8 +12843,8 @@ Thief_SpillItems:
 |1DCB54| LDA.l $7EF343
 
 ;---------------------------------------------------------------------------------------------------
-
 ; Interestingly, this short circuits on any failure, even the first.
+;---------------------------------------------------------------------------------------------------
 .continue
 |1DCB58| BEQ .exit
 
@@ -13089,8 +13105,9 @@ Gibo_Body:
 
 |1DCD1B| LDY.w $0EB0,X
 
+; [BUG] never checks if it actually owns this nucleus
 |1DCD1E| LDA.w $0DD0,Y
-|1DCD21| CMP.b #$06
+|1DCD21| CMP.b #$06 ; SPRITE STATE 06
 |1DCD23| BNE .nucleus_alive
 
 |1DCD25| STA.w $0DD0,X
@@ -13316,8 +13333,8 @@ Gibo_ConsumeDaughter:
 |1DCE47| RTS
 
 ;---------------------------------------------------------------------------------------------------
-
 ; It's time to feed!
+;---------------------------------------------------------------------------------------------------
 .come_to_momma
 |1DCE48| SEP #$20
 
@@ -13946,7 +13963,7 @@ CutsceneAgahnim_LightAsAFeatherStiffAsABoard:
 |1DD2B3| TAY
 |1DD2B4| LDA.w .pose,Y
 
-; WARNING: HARDCODED index ahead
+; WARNING: [HARDCODED] index ahead
 |1DD2B7| LDY.w $0F7F ; once Zelda reaches 16 pixels, keep arms up
 |1DD2BA| CPY.b #$10
 |1DD2BC| BCC .use_indexed_pose
@@ -14047,7 +14064,6 @@ CutsceneAgahnim_MadeHerGoPoof:
 |1DD329| BNE .exit
 
 |1DD32B| LDA.w $0E30,X
-
 |1DD32E| CMP.b #$09
 |1DD330| BEQ .exit
 
@@ -14257,7 +14273,7 @@ CutsceneAgahnim_DrawAgahnim:
 |1DD483| JSR TabulatedSpriteDraw_bank1D
 
 |1DD486| LDA.b #$12
-|1DD488| JSL DrawSpriteShadow_custom_long
+|1DD488| JSL DrawSpriteShadow_custom_height_long
 
 .exit
 |1DD48C| RTS
@@ -15066,7 +15082,7 @@ SpriteDraw_Moldorm:
 
 GiantMoldorm_IncrementalSegmentExplosion:
 |1DD8F2| LDA.w $0DD0,X
-|1DD8F5| CMP.b #$09
+|1DD8F5| CMP.b #$09 ; SPRITE STATE 09
 |1DD8F7| BNE .exit
 
 |1DD8F9| LDA.w $0F10,X
@@ -15555,7 +15571,7 @@ Moldorm_Explode:
 ;===================================================================================================
 
 #PrepareToDieLikeABoss:
-|1DDC16| LDA.b #$04
+|1DDC16| LDA.b #$04 ; SPRITE STATE 04
 |1DDC18| STA.w $0DD0,X
 
 |1DDC1B| STZ.w $0D90,X
@@ -15589,7 +15605,7 @@ Trinexx_AddExplosion:
 |1DDC38| LDA.b #$0B
 |1DDC3A| STA.w $0AAA
 
-|1DDC3D| LDA.b #$04
+|1DDC3D| LDA.b #$04 ; SPRITE STATE 04
 |1DDC3F| STA.w $0DD0,Y
 
 |1DDC42| LDA.b #$03
@@ -16086,7 +16102,7 @@ Vitreous_SpawnMinions:
 |1DDEDB| LDY.b #$0C
 
 .next_eyeball
-|1DDEDD| LDA.b #$09
+|1DDEDD| LDA.b #$09 ; SPRITE STATE 09
 |1DDEDF| STA.w $0DD1,Y
 
 |1DDEE2| LDA.b #$BE ; SPRITE BE
@@ -16174,7 +16190,7 @@ Sprite_C0_Catfish:
 
 ;===================================================================================================
 
-QuakeMedallion:
+TossedFishItem:
 |1DDF54| LDA.w $0F70,X
 |1DDF57| BNE .airborne
 
@@ -16201,12 +16217,12 @@ QuakeMedallion:
 
 .airborne
 |1DDF76| LDA.w $0EE0,X
-|1DDF79| BEQ .keep_oam_allotment
+|1DDF79| BEQ .keep_oam_allocation
 
 |1DDF7B| LDA.b #$08
 |1DDF7D| JSL AllocateOAMInRegionC
 
-.keep_oam_allotment
+.keep_oam_allocation
 |1DDF81| JSL SpriteDraw_SingleLarge_long
 |1DDF85| JSR CheckIfActive_bank1D
 |1DDF88| JSR MoveSpriteXYZ_bank1D
@@ -16286,7 +16302,7 @@ Catfish_Sleep:
 |1DDFEB| BEQ .skip_sprite
 
 |1DDFED| LDA.w $0DD0,Y
-|1DDFF0| CMP.b #$03
+|1DDFF0| CMP.b #$03 ; SPRITE STATE 03
 |1DDFF2| BNE .skip_sprite
 
 |1DDFF4| LDA.w $0D10,Y
@@ -16381,10 +16397,10 @@ Catfish_TheRumbling:
 |1DE067| AND.b #$01
 |1DE069| TAY
 
-|1DE06A| LDA.w Shakeyshake.low,Y
+|1DE06A| LDA.w ShakeShakeShake.low,Y
 |1DE06D| STA.w $011A
 
-|1DE070| LDA.w Shakeyshake.high,Y
+|1DE070| LDA.w ShakeShakeShake.high,Y
 |1DE073| STA.w $011B
 
 |1DE076| LDA.b #$01
@@ -16462,6 +16478,8 @@ Catfish_LeaveMeAlone:
 |1DE0D8| STZ.w $0DD0,X
 
 |1DE0DB| RTS
+
+;---------------------------------------------------------------------------------------------------
 
 .stay
 |1DE0DC| CMP.b #$A0
@@ -16649,8 +16667,7 @@ RegurgitateQuakeMedallion:
 |1DE1A9| RTS
 
 ;===================================================================================================
-; Why is this here of all places?
-;===================================================================================================
+
 RegurgitateFlippers:
 |1DE1AA| LDA.b #$C0 ; SPRITE C0
 |1DE1AC| JSL SpawnSpriteDynamically
@@ -16708,7 +16725,7 @@ SpawnPlop:
 
 |1DE1F5| JSL SetSpawnedSpriteCoordinates
 
-|1DE1F9| LDA.b #$03
+|1DE1F9| LDA.b #$03 ; SPRITE STATE 03
 |1DE1FB| STA.w $0DD0,Y
 
 |1DE1FE| LDA.b #$0F
@@ -16950,6 +16967,7 @@ Sprite_BF_Lightning:
 |1DE414| JSL SpriteDraw_SingleLarge_long
 
 |1DE418| JSR CheckIfActive_bank1D
+
 |1DE41B| LDA.w $0DF0,X
 |1DE41E| BNE .exit
 
@@ -17291,10 +17309,9 @@ Vitreous_Bouncing:
 |1DE5C9| RTS
 
 ;===================================================================================================
-; Eyeball $0D is only in here once.
-; Lucky guy has half the chance of being drafted as everyone else.
-; His parents are probably wealthy aristocrats.
-; Eyeball $0C too.
+; Eyeballs $0C and $0D are only in here once each.
+; Lucky sonsa have half the chance of being drafted as everyone else.
+; Their parents are probably wealthy aristocrats.
 ;===================================================================================================
 Vitreous_EyeballRoster:
 |1DE5CA| db $05, $06, $07, $08, $09, $0A, $0B, $0C
@@ -17462,7 +17479,7 @@ SpriteDraw_Vitreous:
 
 |1DE733| LDA.w $0DD0,X
 |1DE736| AND.w #$00FF
-|1DE739| CMP.w #$0009
+|1DE739| CMP.w #$0009 ; SPRITE STATE 09
 |1DE73C| BNE .use_allotted_oam
 
 ; [HARDCODED] oam slots
@@ -17740,7 +17757,7 @@ GetYDisplacementFromLink_bank1D:
 
 CheckIfActive_bank1D:
 |1DE8A2| LDA.w $0DD0,X
-|1DE8A5| CMP.b #$09
+|1DE8A5| CMP.b #$09 ; SPRITE STATE 09
 |1DE8A7| BNE .inactive
 
 |1DE8A9| LDA.w $0FC1
@@ -17991,10 +18008,10 @@ GetScreenCoordinates_bank1D:
 ;===================================================================================================
 HandleScreenFlash:
 |1DE9B6| LDA.w $0FF9
-|1DE9B9| BEQ .noflash
+|1DE9B9| BEQ .no_flash
 
 |1DE9BB| LDY.b $11
-|1DE9BD| BNE .noflash
+|1DE9BD| BNE .no_flash
 
 |1DE9BF| DEC.w $0FF9
 |1DE9C2| BNE .do_filter
@@ -18020,7 +18037,7 @@ HandleScreenFlash:
 .done
 |1DE9D7| INC.b $15
 
-.noflash
+.no_flash
 |1DE9D9| RTL
 
 ;===================================================================================================
@@ -18812,7 +18829,7 @@ ArmosCoordinator_DisableCoercion:
 
 ;===================================================================================================
 
-Sprite_70_KingHelmasaurFireball:
+Sprite_70_HelmasaurKingFireball:
 |1DEDD6| PHB
 |1DEDD7| PHK
 |1DEDD8| PLB
@@ -19205,10 +19222,10 @@ RedArmosCrusher:
 |1DEF8E| AND.b #$01
 |1DEF90| TAY
 
-|1DEF91| LDA.w Shakeyshake.low,Y
+|1DEF91| LDA.w ShakeShakeShake.low,Y
 |1DEF94| STA.w $011C
 
-|1DEF97| LDA.w Shakeyshake.high,Y
+|1DEF97| LDA.w ShakeShakeShake.high,Y
 |1DEF9A| STA.w $011D
 
 .no_shake
@@ -19733,7 +19750,7 @@ Toppo_Flustered:
 
 |1DF408| STZ.w $0BE0,X
 
-|1DF40B| LDA.b #$06
+|1DF40B| LDA.b #$06 ; SPRITE STATE 06
 |1DF40D| STA.w $0DD0,X
 
 |1DF410| LDA.b #$0F
@@ -20082,7 +20099,7 @@ SpawnSpriteDynamically:
 |1DF66B| PLA
 |1DF66C| STA.w $0E20,Y
 
-|1DF66F| LDA.b #$09
+|1DF66F| LDA.b #$09 ; SPRITE STATE 09
 |1DF671| STA.w $0DD0,Y
 
 ; copy properties from the spawning sprite
@@ -20147,6 +20164,7 @@ SpawnSpriteDynamically:
 |1DF6B9| LDA.w $0F20,X
 |1DF6BC| STA.w $0F20,Y
 
+; Copy what is usually direction
 |1DF6BF| LDA.w $0DE0,X
 |1DF6C2| STA.w $0DE0,Y
 
@@ -20897,7 +20915,7 @@ TalkingTree_ChooseTalkingPoint:
 
 .screen_id
 |1DFA2F| db $58 ; OW 58 - Village of Outcasts
-|1DFA30| db $5D ; OW 5D - Dark Hylia River Peninsula
+|1DFA30| db $5D ; OW 5D - Dark Hylia River Broken Bridge
 |1DFA31| db $72 ; OW 72 - Stumpy Grove Entrance
 |1DFA32| db $6B ; OW 6B - West of Bomb Shop
 
@@ -21089,7 +21107,7 @@ TalkingTree_Eye:
 
 |1DFB52| LDA.w $0DE0,X
 |1DFB55| CLC
-|1DFB56| ADC.w Shakeyshake.low,Y
+|1DFB56| ADC.w ShakeShakeShake.low,Y
 |1DFB59| STA.w $0DE0,X
 
 ;---------------------------------------------------------------------------------------------------
@@ -21138,7 +21156,7 @@ SpritePrep_TalkingTree_SpawnEyeball:
 |1DFB8C| LDA.b #$25 ; SPRITE 25
 |1DFB8E| JSL SpawnSpriteDynamically
 
-; No BMI = tree warp
+; [BUG] No BMI = tree warp
 |1DFB92| PLA
 |1DFB93| STA.w $0EB0,Y
 
@@ -21452,7 +21470,7 @@ DiggingGameGuy_Proctor:
 |1DFD1F| RTS
 
 .times_up
-; let Link finish shovelling
+; let Link finish shoveling
 |1DFD20| LDA.w $037A
 |1DFD23| AND.b #$01
 |1DFD25| BNE .exit

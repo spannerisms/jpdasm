@@ -3032,14 +3032,14 @@ RoomDataTiles_0066:
 |1F9FD8| db $A2, $90, $F8 ; OBJ 202 - Waterfall face (long) | { 28, 24 }
 |1F9FDB| db $BA, $90, $F8 ; OBJ 202 - Waterfall face (long) | { 2E, 24 }
 |1F9FDE| db $D2, $90, $F8 ; OBJ 202 - Waterfall face (long) | { 34, 24 }
-|1F9FE1| db $B8, $61, $F9 ; OBJ 214 - Special waterfall door | { 2E, 18 }
+|1F9FE1| db $B8, $61, $F9 ; OBJ 214 - Normal south door graphics | { 2E, 18 }
 |1F9FE4| db $FF, $FF ; Layer 2
 |1F9FE6| db $2D, $1F, $C6 ; OBJ 0C6 - Layer 2 mask (large) ⇲ | { 0B, 07 } | Size: 07
 |1F9FE9| db $2D, $5C, $C6 ; OBJ 0C6 - Layer 2 mask (large) ⇲ | { 0B, 17 } | Size: 04
 |1F9FEC| db $47, $1D, $C6 ; OBJ 0C6 - Layer 2 mask (large) ⇲ | { 11, 07 } | Size: 0D
 |1F9FEF| db $47, $34, $C6 ; OBJ 0C6 - Layer 2 mask (large) ⇲ | { 11, 0D } | Size: 0C
 |1F9FF2| db $44, $3E, $C6 ; OBJ 0C6 - Layer 2 mask (large) ⇲ | { 11, 0F } | Size: 02
-|1F9FF5| db $B8, $61, $F9 ; OBJ 214 - Special waterfall door | { 2E, 18 }
+|1F9FF5| db $B8, $61, $F9 ; OBJ 214 - Normal south door graphics | { 2E, 18 }
 |1F9FF8| db $FE, $E4, $71 ; OBJ 131 - Intraroom stairs north (separate layers) | { 2E, 11 }
 |1F9FFB| db $AA, $49, $C6 ; OBJ 0C6 - Layer 2 mask (large) ⇲ | { 2A, 12 } | Size: 09
 |1F9FFE| db $17, $9D, $C6 ; OBJ 0C6 - Layer 2 mask (large) ⇲ | { 05, 27 } | Size: 0D

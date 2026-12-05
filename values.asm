@@ -56,7 +56,7 @@
 ; 0E - East Death Mountain
 ; 0F - Waterfall of Wishing
 ; 10 - Lost Woods Alcove
-; 11 - North of Kakariko
+; 11 - Kakariko Fortune Teller
 ; 12 - Northwest Pond
 ; 13 - Sanctuary
 ; 14 - Graveyard
@@ -68,7 +68,7 @@
 ; 1A - Kakariko Orchard
 ; 1B - Hyrule Castle
 ; 1C - Hyrule Castle
-; 1D - Hylia River Peninsula
+; 1D - Hylia River Wooden Bridge
 ; 1E - Eastern Ruins
 ; 1F - Eastern Ruins
 ; 20 - Kakariko Village
@@ -132,17 +132,17 @@
 ; 5A - Outcasts Orchard
 ; 5B - Pyramid of Power
 ; 5C - Pyramid of Power
-; 5D - Dark Hylia River Peninsula
-; 5E - Palace of Darkness Maze
-; 5F - Palace of Darkness Maze
+; 5D - Dark Hylia River Broken Bridge
+; 5E - Garden Maze
+; 5F - Garden Maze
 ; 60 - Village of Outcasts
 ; 61 - Village of Outcasts
-; 62 - Stake Puzzle
+; 62 - Stake Garden
 ; 63 - Pyramid of Power
 ; 64 - Pyramid of Power
-; 65 - Boulder Field
-; 66 - Palace of Darkness Maze
-; 67 - Palace of Darkness Maze
+; 65 - Dark Boulder Field
+; 66 - Garden Maze
+; 67 - Garden Maze
 ; 68 - Digging Game
 ; 69 - South of Outcasts
 ; 6A - Stumpy Grove
@@ -226,7 +226,7 @@
 ; 25 - TALKING TREE
 ; 26 - HARDHAT BEETLE
 ; 27 - DEADROCK
-; 28 - DARK WORLD HINT NPC
+; 28 - STORYTELLER
 ; 29 - ADULT
 ; 2A - SWEEPING LADY
 ; 2B - HOBO
@@ -236,7 +236,7 @@
 ; 2F - RACE GAME LADY
 ; 30 - RACE GAME GUY
 ; 31 - FORTUNE TELLER
-; 32 - ARGUE BROS
+; 32 - ARGUING BROTHERS
 ; 33 - RUPEE PULL
 ; 34 - YOUNG SNITCH
 ; 35 - INNKEEPER
@@ -298,11 +298,11 @@
 ; 6D - RAT / CRICKET
 ; 6E - ROPE
 ; 6F - KEESE
-; 70 - KING HELMASAUR FIREBALL
+; 70 - HELMASAUR KING FIREBALL
 ; 71 - LEEVER
 ; 72 - FAIRY POND TRIGGER
 ; 73 - UNCLE / PRIEST / MANTLE
-; 74 - RUNNING BOY
+; 74 - RUNNING MAN
 ; 75 - BOTTLE MERCHANT
 ; 76 - ZELDA
 ; 77 - ANTIFAIRY
@@ -332,7 +332,7 @@
 ; 8F - BLOB
 ; 90 - WALLMASTER
 ; 91 - STALFOS KNIGHT
-; 92 - KING HELMASAUR
+; 92 - HELMASAUR KING
 ; 93 - BUMPER
 ; 94 - PIROGUSU / FLYING TILE
 ; 95 - LASER EYE LEFT
@@ -364,7 +364,7 @@
 ; AF - PIPE UP
 ; B0 - PIPE RIGHT
 ; B1 - PIPE LEFT
-; B2 - GOOD BEE
+; B2 - GOOD BEE / PLAYER BEE
 ; B3 - PEDESTAL PLAQUE
 ; B4 - PURPLE CHEST
 ; B5 - BOMB SHOP GUY
@@ -993,10 +993,10 @@
 ; 044 - Water edge ┗━┓ (concave) ↔
 ; 045 - Water edge ┗━┓ (convex) ↔
 ; 046 - Water edge ┏━┛ (convex) ↔
-; 047 - 	TODO: NEEDS IN GAME CHECKING
-; 048 - 	TODO: NEEDS IN GAME CHECKING
-; 049 - 	TODO: NEEDS IN GAME CHECKING
-; 04A - 	TODO: NEEDS IN GAME CHECKING
+; 047 - Busted waterfall
+; 048 - Busted waterfall (tall)
+; 049 - Busted floor tiles
+; 04A - Busted floor tiles
 ; 04B - Supports (south) ↔
 ; 04C - Bar ↔
 ; 04D - Shelf A ↔
@@ -1204,17 +1204,17 @@
 ; 11F - Star tile (enabled)
 ; 120 - Small torch (lit)
 ; 121 - Barrel
-; 122 - 	TODO: NEEDS IN GAME CHECKING
-; 123 - Table
+; 122 - Table/rock (4x5)
+; 123 - Table/rock (4x3)
 ; 124 - Fairy statue
-; 125 - 	TODO: NEEDS IN GAME CHECKING
-; 126 - 	TODO: NEEDS IN GAME CHECKING
+; 125 - Garbage 4x4
+; 126 - Garbage 2x3
 ; 127 - Chair
 ; 128 - Bed
 ; 129 - Fireplace
 ; 12A - Mario portrait
-; 12B - 	TODO: NEEDS IN GAME CHECKING
-; 12C - 	TODO: NEEDS IN GAME CHECKING
+; 12B - Garbage 2x2
+; 12C - Garbage 3x6
 ; 12D - Interroom stairs (up)
 ; 12E - Interroom stairs (down)
 ; 12F - Interroom stairs B (down)
@@ -1223,15 +1223,15 @@
 ; 132 - Intraroom stairs north (merged layers)
 ; 133 - Intraroom stairs north (swim layer)
 ; 134 - Block
-; 135 - Water ladder (north)
-; 136 - Water ladder (south)	TODO: NEEDS IN GAME VERIFICATION
+; 135 - Water ladder (north, with tag check)
+; 136 - Water ladder (north)
 ; 137 - Dam floodgate
 ; 138 - Interroom spiral stairs up (upper)
 ; 139 - Interroom spiral stairs down (upper)
 ; 13A - Interroom spiral stairs up (lower)
 ; 13B - Interroom spiral stairs down (lower)
 ; 13C - Sanctuary wall (north)
-; 13D - 	TODO: NEEDS IN GAME CHECKING
+; 13D - Garbage 4x3
 ; 13E - Pew
 ; 13F - Magic bat altar
 ; 200 - Waterfall face (empty)
@@ -1247,14 +1247,14 @@
 ; 20A - Somaria path intersection ┻
 ; 20B - Somaria path intersection ┣
 ; 20C - Somaria path intersection ┫
-; 20D - 	TODO: NEEDS IN GAME CHECKING
+; 20D - Prison cell (unused)
 ; 20E - Somaria path 2-way endpoint
 ; 20F - Somaria path crossover
 ; 210 - Babasu hole (north)
 ; 211 - Babasu hole (south)
 ; 212 - 9 blue rupees
 ; 213 - Telepathy tile
-; 214 - Warp door	TODO: NEEDS IN GAME VERIFICATION THAT THIS IS USELESS
+; 214 - Normal south door graphics
 ; 215 - Kholdstare's shell
 ; 216 - Hammer peg
 ; 217 - Prison cell
@@ -1265,7 +1265,7 @@
 ; 21C - Intraroom stairs south (separate layers)
 ; 21D - Intraroom stairs south (merged layers)
 ; 21E - Interroom straight stairs up (north, upper)
-; 29F - Interroom straight stairs down (north, upper)
+; 21F - Interroom straight stairs down (north, upper)
 ; 220 - Interroom straight stairs up (south, upper)
 ; 221 - Interroom straight stairs down (south, upper)
 ; 222 - Deep corner (convex) ▟
@@ -1277,21 +1277,21 @@
 ; 228 - Interroom straight stairs up (south, lower)
 ; 229 - Interroom straight stairs down (south, lower)
 ; 22A - Lamp cones
-; 22B - 	TODO: NEEDS IN GAME CHECKING
+; 22B - Weird pot
 ; 22C - Liftable large block
 ; 22D - Agahnim's altar
 ; 22E - Agahnim's boss room
 ; 22F - Pot
-; 230 - 	TODO: NEEDS IN GAME CHECKING
+; 230 - Ugly pot
 ; 231 - Big chest
 ; 232 - Big chest (open)
 ; 233 - Intraroom stairs south (swim layer)
-; 234 - 	TODO: NEEDS IN GAME CHECKING
-; 235 - 	TODO: NEEDS IN GAME CHECKING
-; 236 - 	TODO: NEEDS IN GAME CHECKING
-; 237 - 	TODO: NEEDS IN GAME CHECKING
-; 238 - 	TODO: NEEDS IN GAME CHECKING
-; 239 - 	TODO: NEEDS IN GAME CHECKING
+; 234 - Waterfall water (vertical)
+; 235 - Waterfall water (vertical)
+; 236 - Waterfall water (3x6)
+; 237 - Waterfall water (3x6)
+; 238 - Waterfall water (vertical)
+; 239 - Waterfall water (vertical)
 ; 23A - Pipe end (south)
 ; 23B - Pipe end (north)
 ; 23C - Pipe end (east)
@@ -1307,7 +1307,7 @@
 ; 246 - Pipe crossover
 ; 247 - Bombable floor
 ; 248 - Fake bombable floor
-; 249 - 	TODO: NEEDS IN GAME CHECKING
+; 249 - Fake bombable floor (2x2)
 ; 24A - Warp tile
 ; 24B - Tool rack
 ; 24C - Furnace
@@ -1315,11 +1315,11 @@
 ; 24E - Anvil
 ; 24F - Warp tile (disabled)
 ; 250 - Pressure plate
-; 251 - 	TODO: NEEDS IN GAME CHECKING
+; 251 - Mushed skull pot
 ; 252 - Blue peg
 ; 253 - Orange peg
 ; 254 - Fortune teller room
-; 255 - 	TODO: NEEDS IN GAME CHECKING
+; 255 - Pew (3x5)
 ; 256 - Bar corner ▛
 ; 257 - Bar corner ▙
 ; 258 - Bar corner ▜

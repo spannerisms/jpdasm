@@ -26,6 +26,3 @@ disassembly:
 	crc                = 3322EFFC
 	md5                = 03A63945398191337E896E5771F77173
 	diff               = alttp.sfc
-
-
-

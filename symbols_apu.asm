@@ -205,11 +205,11 @@ EPANLTG         = $0069
 EPANRTG         = $006A
 
 ; FREE RAM: 0x05
-UNSUED_6B       = $006B
-UNSUED_6C       = $006C
-UNSUED_6D       = $006D
-UNSUED_6E       = $006E
-UNSUED_6F       = $006F
+UNUSED_6B       = $006B
+UNUSED_6C       = $006C
+UNUSED_6D       = $006D
+UNUSED_6E       = $006E
+UNUSED_6F       = $006F
 
 ; Countdown for next note playing and for continuing sustained commands
 T0DUR           = $0070
@@ -232,21 +232,21 @@ T7CMDTM         = $007F
 ; Channel part loop counters
 ; High byte unused
 T0PARTX         = $0080
-T0U80           = $0081
+T0U81           = $0081
 T1PARTX         = $0082
-T1U80           = $0083
+T1U81           = $0083
 T2PARTX         = $0084
-T2U80           = $0085
+T2U81           = $0085
 T3PARTX         = $0086
-T3U80           = $0087
+T3U81           = $0087
 T4PARTX         = $0088
-T4U80           = $0089
+T4U81           = $0089
 T5PARTX         = $008A
-T5U80           = $008B
+T5U81           = $008B
 T6PARTX         = $008C
-T6U80           = $008D
+T6U81           = $008D
 T7PARTX         = $008E
-T7U80           = $008F
+T7U81           = $008F
 
 ; Channel volume slide and pan slide timers
 T0VOLTM         = $0090
@@ -321,11 +321,10 @@ T7TRMTM         = $00CE
 T7TREMI         = $00CF
 
 ; FREE RAM: 0x20
-UNSUED_D0       = $00D0
+UNUSED_D0       = $00D0
 
 ;===================================================================================================
-; SPC hardware registers at $F0..$FF
-; See «registers_spc.asm»
+; SPC hardware registers occupy $F0..$FF
 ;===================================================================================================
 
 ; Vibrato counter and unused variable
@@ -877,7 +876,7 @@ T7U3D1          = $03DF
 ; Used to find SFX1 channel
 SFX1FIND        = $03E0
 
-; Caches song volume between half and max volume commsnds
+; Caches song volume between half and max volume commands
 SONGOVOL        = $03E1
 
 ; Holds value from echo table for SFX

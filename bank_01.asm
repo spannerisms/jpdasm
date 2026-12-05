@@ -672,8 +672,8 @@ DrawObjects:
 |0184D4| dw RoomDraw_AutoStairsNorthMergedLayer                         ; 132
 |0184D6| dw RoomDraw_AutoStairsNorthWater                               ; 133
 |0184D8| dw RoomDraw_Rightwards2x2                                      ; 134
-|0184DA| dw RoomDraw_WaterLadderNorth                                   ; 135
-|0184DC| dw RoomDraw_WaterLadderSouth                                   ; 136
+|0184DA| dw RoomDraw_WaterLadderNorth_TagCheck                          ; 135
+|0184DC| dw RoomDraw_WaterLadderNorth                                   ; 136
 |0184DE| dw RoomDraw_DamFloodGate                                       ; 137
 |0184E0| dw RoomDraw_SpiralStairsGoingUpUpper                           ; 138
 |0184E2| dw RoomDraw_SpiralStairsGoingDownUpper                         ; 139
@@ -3065,7 +3065,9 @@ RoomDraw_Rightwards1x1Solid_1to16_plus3:
 |01913C| JMP.w RoomDraw_Repeated1x1_CachedCount
 
 ;===================================================================================================
-; TODO unused object to examine
+; Weird unused object. Uses east and west door draw routines.
+; Checks tag 1 to turn into a switch on load.
+;===================================================================================================
 RoomDraw_DoorSwitcherer:
 |01913F| STY.w $04B0
 
@@ -4065,7 +4067,7 @@ RoomDraw_WaterOverlayA8x8_1to16:
 
 ;===================================================================================================
 
-#RoomTag_WaterOff_AdjustWater:
+#DrawFloorDrain:
 |0195A0| LDY.w #RoomDrawObjectData.obj1438
 
 |0195A3| LDA.w #$0004
@@ -5168,7 +5170,7 @@ UNREACHABLE_019B18:
 
 ;===================================================================================================
 
-RoomDraw_WaterLadderNorth:
+RoomDraw_WaterLadderNorth_TagCheck:
 |019B1E| LDA.b $AF
 |019B20| AND.w #$00FF
 |019B23| CMP.w #$001B ; ROOMTAG 1B
@@ -5182,7 +5184,7 @@ RoomDraw_WaterLadderNorth:
 |019B30| AND.w #$0100
 |019B33| BNE .continue
 
-|019B35| JMP.w RoomDraw_WaterLadderSouth
+|019B35| JMP.w RoomDraw_WaterLadderNorth
 
 ;---------------------------------------------------------------------------------------------------
 
@@ -6634,7 +6636,7 @@ RoomDraw_AutoStairsSouthWater:
 
 ;===================================================================================================
 
-RoomDraw_WaterLadderSouth:
+RoomDraw_WaterLadderNorth:
 |01A3AE| LDX.w $0446
 
 |01A3B1| TYA
@@ -12152,11 +12154,11 @@ ChangeDoorToSwitch:
 
 |01C1CC| LDA.w $04B0
 |01C1CF| ASL A
-|01C1D0| BCC .draw_5
+|01C1D0| BCC .draw_4
 
 |01C1D2| INY
 
-.draw_5
+.draw_4
 |01C1D3| LDA.w $0402
 |01C1D6| AND.w #$1000
 |01C1D9| BEQ .next_b
@@ -12547,7 +12549,6 @@ DetectStaircase:
 |01C3B7| LDX.b #$20
 |01C3B9| STX.w $0464
 
-; TODO see if this is north or south, something like that
 |01C3BC| CMP.b #$38 ; TILETYPE 38
 |01C3BE| BNE .not_north
 
@@ -13360,7 +13361,7 @@ RoomTag_GanonDoor:
 
 .next_sprite
 |01C769| LDA.w $0DD0,X
-|01C76C| CMP.b #$04
+|01C76C| CMP.b #$04 ; SPRITE STATE 04
 |01C76E| BEQ .exit
 
 |01C770| LDA.w $0F60,X
@@ -14044,8 +14045,8 @@ RoomTag_WaterOff:
 
 |01CAF9| LDX.b $08
 
-|01CAFB| JSR RoomTag_WaterOff_AdjustWater
-|01CAFE| JSR RoomTag_WaterOff_AdjustOverlay
+|01CAFB| JSR DrawFloorDrain
+|01CAFE| JSR ForceFreshTilemapDMA
 
 |01CB01| LDY.b $0C
 
@@ -17077,7 +17078,7 @@ HandleItemTileAction_Underworld:
 |01DB3B| JML AncillaAdd_BushPoof
 
 ;===================================================================================================
-; since tile map offsets only have 9 bits of resolution
+; since tilemap offsets only have 9 bits of resolution
 ;===================================================================================================
 GetFullCoordinatesForObject:
 |01DB3F| LDY.w $042C
@@ -20274,7 +20275,7 @@ OpenBigChest:
 |01ED37| LDA.b $0C
 |01ED39| PHA
 
-|01ED3A| JSR RoomTag_WaterOff_AdjustOverlay
+|01ED3A| JSR ForceFreshTilemapDMA
 
 |01ED3D| LDY.b $0C
 
@@ -21854,7 +21855,7 @@ MakeNearbyWallsHighPriority_Entering:
 
 ;---------------------------------------------------------------------------------------------------
 
-|01F573| JSR RoomTag_WaterOff_AdjustOverlay
+|01F573| JSR ForceFreshTilemapDMA
 
 |01F576| PLA
 |01F577| CLC
@@ -21904,7 +21905,7 @@ MakeNearbyWallsLowPriority:
 
 ;---------------------------------------------------------------------------------------------------
 
-|01F5BF| JSR RoomTag_WaterOff_AdjustOverlay
+|01F5BF| JSR ForceFreshTilemapDMA
 
 |01F5C2| PLA
 |01F5C3| CLC
@@ -22202,8 +22203,8 @@ AdjustTorchLightingChange:
 |01F75C| STA.l $7E2082,X
 
 ;===================================================================================================
-; TODO better name
-RoomTag_WaterOff_AdjustOverlay:
+
+ForceFreshTilemapDMA:
 |01F760| STZ.b $0C
 
 ;===================================================================================================
@@ -23578,7 +23579,7 @@ HandleLayerChange:
 |01FF0A| LDA.w $044A ; EG0
 |01FF0D| BNE .dont_change_rooms
 
-; !WEIRD layer change code!
+; [WEIRD] layer change code!
 |01FF0F| LDA.b $A0
 |01FF11| CLC
 |01FF12| ADC.b #$10

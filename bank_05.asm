@@ -93,9 +93,10 @@ SpawnBeeSparkle:
 |05807E| RTL
 
 ;===================================================================================================
-
-Sprite_70_KingHelmasaurFireball_bounce:
-|05807F| JSL Sprite_70_KingHelmasaurFireball
+; Why even put this in bank 05 then...?
+;===================================================================================================
+Sprite_70_HelmasaurKingFireball_bounce:
+|05807F| JSL Sprite_70_HelmasaurKingFireball
 
 |058083| RTS
 
@@ -324,7 +325,7 @@ SpritePrep_ArcheryGame:
 |0581A3| LDA.b #$65 ; SPRITE 65
 |0581A5| STA.w $0E20,X
 
-|0581A8| LDA.b #$09
+|0581A8| LDA.b #$09 ; SPRITE STATE 09
 |0581AA| STA.w $0DD0,X
 
 |0581AD| JSL LoadSpriteProperties
@@ -1096,7 +1097,7 @@ Sprite_63_DebirandoPit:
 |058552| LDY.w $0EB0,X
 
 |058555| LDA.w $0DD0,Y
-|058558| CMP.b #$06
+|058558| CMP.b #$06 ; SPRITE STATE 06
 |05855A| BNE .parent_not_dying
 
 |05855C| STA.w $0DD0,X
@@ -1536,7 +1537,7 @@ Debirando_Shoot:
 |0587A3| AND.b #$1F
 |0587A5| ORA.w $0ED0,X
 
-; pretty useless since CheckIfActive already covers this
+; [USELESS] pretty useless since CheckIfActive already covers this
 |0587A8| ORA.b $11
 |0587AA| ORA.w $0F00,X
 |0587AD| ORA.w $0FC1
@@ -2833,7 +2834,7 @@ pool SpriteDraw_Roller
 
 ;---------------------------------------------------------------------------------------------------
 
-.obj_count
+.object_count
 |058EE1| db $03
 |058EE2| db $07
 
@@ -2860,7 +2861,7 @@ SpriteDraw_Roller:
 |058EF4| PHX
 
 |058EF5| LDY.w $0D80,X
-|058EF8| LDX.w .obj_count,Y
+|058EF8| LDX.w .object_count,Y
 
 |058EFB| LDY.b #$00
 
@@ -3499,7 +3500,7 @@ BeamosLaser:
 |059242| LDA.b #$03
 |059244| STA.w $0E40,Y
 
-|059247| LDA.b #$02
+|059247| LDA.b #$02 ; set to laser splat
 |059249| STA.w $0DB0,Y
 
 |05924C| LDA.b #$40
@@ -4946,7 +4947,7 @@ KingZora_Idle:
 |0599BB| PHY
 
 |0599BC| LDA.w $0DD0,X
-|0599BF| CMP.b #$0A
+|0599BF| CMP.b #$0A ; SPRITE STATE 0A
 |0599C1| BNE .not_carried
 
 |0599C3| STZ.w $0308
@@ -5296,7 +5297,7 @@ SpawnBigSplash:
 |059B4D| JSL SpawnSpriteDynamically
 |059B51| BMI .no_space
 
-|059B53| LDA.b #$03
+|059B53| LDA.b #$03 ; SPRITE STATE 03
 |059B55| STA.w $0DD0,Y
 
 |059B58| PHX
@@ -5334,7 +5335,7 @@ SpawnBigSplash:
 |059B8F| TXA
 |059B90| STA.w $0D90,Y
 
-|059B93| PHY ; !WEIRD not necessary; indicative of an old RNG, possibly SMW's
+|059B93| PHY ; [WEIRD] not necessary; indicative of an old RNG, possibly SMW's
 
 |059B94| JSL GetRandomNumber
 
@@ -5767,7 +5768,7 @@ WalkingZora_Walking:
 |059E4A| LDA.b #$28 ; SFX2.28
 |059E4C| JSL QueueSpriteSFX2WithPan
 
-|059E50| LDA.b #$03
+|059E50| LDA.b #$03 ; SPRITE STATE 03
 |059E52| STA.w $0DD0,X
 
 |059E55| LDA.b #$0F
@@ -5800,10 +5801,10 @@ WalkingZora_Stunned:
 
 |059E7A| LDY.w $0DD0,X
 
-|059E7D| LDA.b #$09
+|059E7D| LDA.b #$09 ; SPRITE STATE 09
 |059E7F| STA.w $0DD0,X
 
-|059E82| CPY.b #$0A
+|059E82| CPY.b #$0A ; SPRITE STATE 0A
 |059E84| BNE .not_waking
 
 |059E86| STZ.w $0308
@@ -6159,11 +6160,11 @@ Sprite_53_ArmosKnight:
 |05A041| JSR CheckIfActivePermissive_bank05
 
 |05A044| LDA.w $0DD0,X
-|05A047| CMP.b #$09
+|05A047| CMP.b #$09 ; SPRITE STATE 09
 |05A049| BEQ ArmosKnight_Alive
 
 |05A04B| LDA.w $0DF0,X
-|05A04E| BNE ArmostKnight_Dying
+|05A04E| BNE ArmosKnight_Dying
 
 ;===================================================================================================
 
@@ -6212,7 +6213,7 @@ ArmosKnight_Dead:
 
 ;===================================================================================================
 
-ArmostKnight_Dying:
+ArmosKnight_Dying:
 |05A08D| LSR A
 |05A08E| LSR A
 |05A08F| LSR A
@@ -6229,6 +6230,7 @@ ArmosKnight_Alive:
 |05A098| JSR MoveSpriteXY_bank05
 |05A09B| JSR MoveSpriteZ_bank05
 
+; Handle gravity
 |05A09E| LDA.w $0F80,X
 |05A0A1| SEC
 |05A0A2| SBC.b #$04
@@ -6237,13 +6239,16 @@ ArmosKnight_Alive:
 |05A0A7| LDA.w $0F70,X
 |05A0AA| BPL .continue
 
+; Handle stomp noise
 |05A0AC| STZ.w $0F80,X
 |05A0AF| STZ.w $0F70,X
 
+; Skip when 1 knight remains
 |05A0B2| LDA.w $0FF8
 |05A0B5| CMP.b #$01
 |05A0B7| BEQ .continue
 
+; Skip when dormant
 |05A0B9| LDA.w $0D90,X
 |05A0BC| BEQ .continue
 
@@ -7108,7 +7113,7 @@ Lanmolas_Exploding:
 |05A58E| LDA.b #$0B
 |05A590| STA.w $0AAA
 
-|05A593| LDA.b #$04
+|05A593| LDA.b #$04 ; SPRITE STATE 04
 |05A595| STA.w $0DD0,Y
 
 |05A598| LDA.b #$1F
@@ -7282,7 +7287,7 @@ SpriteDraw_Lanmola:
 ;---------------------------------------------------------------------------------------------------
 
 |05A6A6| LDA.w $0DD0,X
-|05A6A9| CMP.b #$09
+|05A6A9| CMP.b #$09 ; SPRITE STATE 09
 |05A6AB| BNE .active
 
 |05A6AD| LDA.b $11
@@ -7687,7 +7692,7 @@ endpool
 
 ;===================================================================================================
 
-RatMovingState:
+RatAnimControl:
 |05A8A8| db $08, $09, $04, $05, $00, $01, $0C, $0D
 
 ;===================================================================================================
@@ -7810,7 +7815,7 @@ Rat_Moving:
 |05A952| ROL A
 |05A953| TAY
 
-|05A954| LDA.w RatMovingState,Y
+|05A954| LDA.w RatAnimControl,Y
 |05A957| STA.w $0D90,X
 
 |05A95A| RTS
@@ -7893,7 +7898,7 @@ RopeFalling:
 |05A9CB| RTS
 
 ;===================================================================================================
-; Yeah. Here comes the water.
+; Yeah. Here comes the water. It comes to wash away the sins of you and I.
 ;===================================================================================================
 Rope_Slither:
 |05A9CC| STZ.w $0E40,X
@@ -8106,14 +8111,16 @@ Keese_MovementIndexStep:
 |05AAE2| db   1,  -1
 
 ;===================================================================================================
-
-SomeRandomXSpeeds_bank05:
+; Only keese use these for circles...
+; Cuccos and popos index it randomly.
+;===================================================================================================
+TinySineTable:
 |05AAE4| db   0,   8,  11,  14
 |05AAE8| db  16,  14,  11,   8
 |05AAEC| db   0,  -8, -11, -14
 |05AAF0| db -16, -14, -11,  -8
 
-SomeRandomYSpeeds_bank05:
+TinyCosineTable:
 |05AAF4| db -16, -14, -11,  -8
 |05AAF8| db   0,   8,  11,  14
 |05AAFC| db  16,  14,  11,   8
@@ -8164,10 +8171,10 @@ Keese_Agitated:
 |05AB3A| AND.b #$0F
 |05AB3C| TAY
 
-|05AB3D| LDA.w SomeRandomXSpeeds_bank05,Y
+|05AB3D| LDA.w TinySineTable,Y
 |05AB40| STA.w $0D50,X
 
-|05AB43| LDA.w SomeRandomYSpeeds_bank05,Y
+|05AB43| LDA.w TinyCosineTable,Y
 |05AB46| STA.w $0D40,X
 
 |05AB49| LDA.b $1A
@@ -8291,7 +8298,7 @@ CannonGuard:
 |05ABF0| LDA.w $0E00,X
 |05ABF3| BEQ .dont_turn
 
-|05ABF5| LDA.w SpriteDirections_bank05,Y
+|05ABF5| LDA.w GuardDirection,Y
 |05ABF8| STA.w $0DE0,X
 
 .dont_turn
@@ -8867,7 +8874,7 @@ Sprite_6C_MirrorPortal:
 |05AFE4| LDA.b #$01
 |05AFE6| STA.w $0D90,X
 
-|05AFE9| LDA.w $0F50,X ; !WEIRD why?
+|05AFE9| LDA.w $0F50,X ; [WEIRD] why?
 |05AFEC| AND.b #$FF
 |05AFEE| STA.w $0F50,X
 
@@ -9767,10 +9774,10 @@ SpriteModule_Active_bank05:
 ;===================================================================================================
 ; Why are these here?
 ;===================================================================================================
-#SpriteDirections_bank05:
+#GuardDirection:
 |05B5CB| db $03, $02, $00, $01
 
-#SpriteDrawSteps_bank05:
+#GuardAnimationStep:
 |05B5CF| db $08, $00, $0C, $05
 
 ;===================================================================================================
@@ -9855,7 +9862,7 @@ SpriteModule_Active_bank05:
 |05B640| dw Sprite_6D_Rat
 |05B642| dw Sprite_6E_Rope
 |05B644| dw Sprite_6F_Keese
-|05B646| dw Sprite_70_KingHelmasaurFireball_bounce
+|05B646| dw Sprite_70_HelmasaurKingFireball_bounce
 
 ;===================================================================================================
 
@@ -10259,12 +10266,12 @@ Popo_Wiggling:
 |05B858| AND.b #$0F
 |05B85A| TAY
 
-|05B85B| LDA.w SomeRandomXSpeeds_bank05,Y
+|05B85B| LDA.w TinySineTable,Y
 |05B85E| ASL A
 |05B85F| ASL A
 |05B860| STA.w $0D50,X
 
-|05B863| LDA.w SomeRandomYSpeeds_bank05,Y
+|05B863| LDA.w TinyCosineTable,Y
 |05B866| ASL A
 |05B867| ASL A
 |05B868| STA.w $0D40,X
@@ -11218,7 +11225,8 @@ ZoraAndGuardAdvanceAnimation:
 |05BD55| RTS
 
 ;===================================================================================================
-
+; Old draw data? character and properties?
+;===================================================================================================
 UNREACHABLE_05BD56:
 |05BD56| db $82, $82, $80, $84
 |05BD5A| db $40, $00, $00, $00
@@ -11377,7 +11385,7 @@ SpriteBomb:
 |05BE20| BEQ .no_damage
 
 |05BE22| LDA.w $0DD0,Y
-|05BE25| CMP.b #$09
+|05BE25| CMP.b #$09 ; SPRITE STATE 09, SPRITE STATE 0A, SPRITE STATE 0B
 |05BE27| BCC .no_damage
 
 |05BE29| TYA
@@ -11505,14 +11513,14 @@ SpriteBomb_CheckDamageToSprite:
 ;===================================================================================================
 
 SpriteBomb_ExplosionIncoming:
-|05BED3| LDA.w $0E90,X ; TODO come back to this
-|05BED6| BEQ .skip_priority_stuff
+|05BED3| LDA.w $0E90,X
+|05BED6| BEQ .retain_priority
 
 |05BED8| LDA.w $0B89,X
 |05BEDB| ORA.b #$30
 |05BEDD| STA.w $0B89,X
 
-.skip_priority_stuff
+.retain_priority
 |05BEE0| JSL SpriteDraw_SingleLarge_long
 
 |05BEE4| LDA.w $0EF0,X
@@ -11529,7 +11537,7 @@ SpriteBomb_ExplosionIncoming:
 |05BEF4| STZ.w $0EF0,X
 
 |05BEF7| LDA.w $0DD0,X
-|05BEFA| CMP.b #$0A
+|05BEFA| CMP.b #$0A ; SPRITE STATE 0A
 |05BEFC| BNE .not_carried
 
 |05BEFE| STZ.w $0309
@@ -11550,7 +11558,7 @@ SpriteBomb_ExplosionIncoming:
 |05BF17| LDA.b #$1F
 |05BF19| STA.w $0E00,X
 
-|05BF1C| LDA.b #$06
+|05BF1C| LDA.b #$06 ; SPRITE STATE 06
 |05BF1E| STA.w $0DD0,X
 
 |05BF21| LDA.b #$03
@@ -11808,7 +11816,7 @@ SpriteDraw_BombGuard:
 
 .no_arm
 |05C062| LDA.b #$0A
-|05C064| JSL DrawSpriteShadow_custom_long
+|05C064| JSL DrawSpriteShadow_custom_height_long
 
 |05C068| RTS
 
@@ -12158,10 +12166,10 @@ Guard_Main:
 |05C22F| LDA.w $0E00,X
 |05C232| BEQ .looking_around
 
-|05C234| LDA.w SpriteDirections_bank05,Y
+|05C234| LDA.w GuardDirection,Y
 |05C237| STA.w $0DE0,X
 
-|05C23A| LDA.w SpriteDrawSteps_bank05,Y
+|05C23A| LDA.w GuardAnimationStep,Y
 |05C23D| STA.w $0DC0,X
 
 .looking_around
@@ -12174,7 +12182,7 @@ Guard_Main:
 |05C248| STA.w $0DC0,X
 
 |05C24B| LDA.w $0DD0,X
-|05C24E| CMP.b #$05
+|05C24E| CMP.b #$05 ; SPRITE STATE 05
 |05C250| BNE Guard_NotFalling
 
 |05C252| LDA.b $11
@@ -12380,7 +12388,7 @@ ProbeAndSparkYSpeed:
 
 ;===================================================================================================
 
-ProbeType:
+ProbeDirection:
 |05C379| db $00, $02, $01, $03, $01, $02, $00, $03
 
 ;===================================================================================================
@@ -12454,8 +12462,7 @@ Guard_ShootProbeAndStuff:
 |05C3F1| LDA.w ProbeAndSparkYSpeed,Y
 |05C3F4| STA.w $0D40,X
 
-; TODO VERIFY AND ANALYZE
-|05C3F7| LDA.w ProbeType,Y
+|05C3F7| LDA.w ProbeDirection,Y
 |05C3FA| STA.w $0DE0,X
 |05C3FD| STA.w $0EB0,X
 
@@ -12673,7 +12680,7 @@ Guard_InPursuit:
 
 |05C519| LDA.w $0E20,X
 |05C51C| CMP.b #$42 ; SPRITE 42
-|05C51E| BEQ .blue_da_ba_dee ; useless branch
+|05C51E| BEQ .blue_da_ba_dee ; useless branch da ba die
 
 .blue_da_ba_dee
 |05C520| LDA.w AppliedSpeed16,Y
@@ -12919,7 +12926,7 @@ DrawGuardShadow:
 |05C693| LDY.w $0DE0,X
 
 |05C696| LDA.w .shadow_type,Y
-|05C699| JSL DrawSpriteShadow_custom_long
+|05C699| JSL DrawSpriteShadow_custom_height_long
 
 .exit
 |05C69D| RTS
@@ -13917,7 +13924,7 @@ Sprite_48_RedJavelinGuard:
 |05CDE9| LDA.w $0E00,X
 |05CDEC| BEQ .delay
 
-|05CDEE| LDA.w SpriteDirections_bank05,Y
+|05CDEE| LDA.w GuardDirection,Y
 |05CDF1| STA.w $0DE0,X
 
 |05CDF4| LDA.w .anim_step,Y
@@ -13940,10 +13947,10 @@ Sprite_46_BlueArcher:
 |05CE07| LDA.w $0E00,X
 |05CE0A| BEQ .delay
 
-|05CE0C| LDA.w SpriteDirections_bank05,Y
+|05CE0C| LDA.w GuardDirection,Y
 |05CE0F| STA.w $0DE0,X
 
-|05CE12| LDA.w SpriteDrawSteps_bank05,Y
+|05CE12| LDA.w GuardAnimationStep,Y
 |05CE15| STA.w $0DC0,X
 
 .delay
@@ -14065,6 +14072,8 @@ Archer_Walking:
 |05CEB6| STA.w $0DF0,X
 
 |05CEB9| RTS
+
+;---------------------------------------------------------------------------------------------------
 
 .delay
 |05CEBA| JSR Guard_SendOutProbe
@@ -14730,7 +14739,7 @@ BushGuard_SpawnFoliage:
 
 |05D25A| JSL SetSpawnedSpriteCoordinates
 
-|05D25E| LDA.b #$06
+|05D25E| LDA.b #$06 ; SPRITE STATE 06
 |05D260| STA.w $0DD0,Y
 
 |05D263| LDA.b #$20
@@ -14770,7 +14779,7 @@ BushGuard_Shoot:
 |05D28F| CMP.b #$28
 |05D291| BCS .dont_double_tick
 
-|05D293| DEC.w $0D90,X
+|05D293| DEC.w $0D90,X ; doesn't seem used?
 
 .dont_double_tick
 |05D296| CMP.b #$10
@@ -14973,7 +14982,7 @@ pool SpriteDraw_ArcherGuard
 |05D381| db $00 ; right
 |05D382| db $00 ; left
 |05D383| db $00 ; down
-                 ; up bleeds into below
+                ; up bleeds into below
 
 .head
 |05D384| db $10 ; right
@@ -15221,7 +15230,7 @@ Sprite_3F_TutorialGuard:
 |05D557| LDA.w $0E00,X
 |05D55A| BEQ .dont_turn
 
-|05D55C| LDA.w SpriteDirections_bank05,Y
+|05D55C| LDA.w GuardDirection,Y
 |05D55F| STA.w $0DE0,X
 
 .dont_turn
@@ -15432,7 +15441,7 @@ SpriteDraw_TutorialGuard:
 |05D6B4| PLX
 
 |05D6B5| LDA.b #$0C
-|05D6B7| JSL DrawSpriteShadow_custom_long
+|05D6B7| JSL DrawSpriteShadow_custom_height_long
 
 |05D6BB| RTS
 
@@ -15848,6 +15857,7 @@ SpriteDraw_PullSwitch_Bad_Up:
 
 PullSwitch_FacingDown:
 |05D8B5| JSR PullSwitch_HandleDownPulling
+
 |05D8B8| LDY.w $0DC0,X
 |05D8BB| BEQ .continue
 
@@ -16799,6 +16809,8 @@ Priest_MoreTalking:
 
 |05DDBE| RTS
 
+;---------------------------------------------------------------------------------------------------
+
 .player_misunderstood
 |05DDBF| LDA.b #$01
 |05DDC1| STA.w $0D80,X
@@ -17291,13 +17303,13 @@ TabulatedSpriteDraw:
 |05DFF0| STZ.w $0CFF
 
 |05DFF3| LDA.w $0DD0,X
-|05DFF6| CMP.b #$0A
+|05DFF6| CMP.b #$0A ; SPRITE STATE 0A
 |05DFF8| BNE .not_carried
 
 |05DFFA| LDA.l $7FFA2C,X
 
 .not_carried
-|05DFFE| CMP.b #$0B
+|05DFFE| CMP.b #$0B ; SPRITE STATE 0B
 |05E000| BNE .not_stunned
 
 |05E002| LDA.l $7FFA3C,X
@@ -17310,7 +17322,7 @@ TabulatedSpriteDraw:
 
 ;===================================================================================================
 
-Sprite_32_ArguingBros:
+Sprite_32_ArguingBrothers:
 |05E00B| PHB
 |05E00C| PHK
 |05E00D| PLB
@@ -17324,7 +17336,7 @@ Sprite_32_ArguingBros:
 ;---------------------------------------------------------------------------------------------------
 
 .main
-|05E013| JSR SpriteDraw_ArguingBros
+|05E013| JSR SpriteDraw_ArguingBrothers
 |05E016| JSR CheckIfActive_bank05
 |05E019| JSL TrackBodyToHead
 
@@ -17373,7 +17385,8 @@ Sprite_32_ArguingBros:
 |05E051| RTS
 
 ;===================================================================================================
-
+; Presumably related to the arguing brothers
+;===================================================================================================
 UNREACHABLE_05E052:
 |05E052| JSR MoveSpriteXY_bank05
 |05E055| JSR CheckSpriteTileCollision_bank05
@@ -17501,7 +17514,7 @@ UNREACHABLE_05E0B6:
 
 ;===================================================================================================
 
-pool SpriteDraw_ArguingBros
+pool SpriteDraw_ArguingBrothers
 
 .oam_groups
 ; group00
@@ -17540,7 +17553,7 @@ endpool
 
 ;---------------------------------------------------------------------------------------------------
 
-SpriteDraw_ArguingBros:
+SpriteDraw_ArguingBrothers:
 |05E17F| LDA.b #$02
 |05E181| STA.b $06
 |05E183| STZ.b $07
@@ -18553,6 +18566,7 @@ Sprite_3D_OldSnitch:
 
 Snitch_Main:
 |05E6BF| JSR CheckIfActive_bank05
+
 |05E6C2| LDA.w $0D80,X
 |05E6C5| CMP.b #$03
 |05E6C7| BCS .continue
@@ -18701,6 +18715,7 @@ Snitch_Meander:
 |05E782| STA.w $0DE0,X
 
 |05E785| JSL CallThePolice
+
 |05E789| INC.w $0D80,X
 
 .exit
@@ -18902,7 +18917,7 @@ Snitch_SlamDoor:
 
 ;===================================================================================================
 
-SpritePrep_RunningBoy:
+SpritePrep_RunningMan:
 |05E88E| PHB
 |05E88F| PHK
 |05E890| PLB
@@ -18926,7 +18941,7 @@ SpritePrep_RunningBoy:
 
 ;===================================================================================================
 
-Sprite_74_RunningBoy:
+Sprite_74_RunningMan:
 |05E8A2| PHB
 |05E8A3| PHK
 |05E8A4| PLB
@@ -18939,16 +18954,16 @@ Sprite_74_RunningBoy:
 
 ;---------------------------------------------------------------------------------------------------
 
-#RunningBoySpeedX:
+#RunningManSpeedX:
 |05E8AA| db   0,   0, -54,  54
 
-#RunningBoySpeedY:
+#RunningManSpeedY:
 |05E8AE| db -54,  54,   0,   0
 
 ;---------------------------------------------------------------------------------------------------
 
 .main
-|05E8B2| JSR SpriteDraw_RunningBoy
+|05E8B2| JSR SpriteDraw_RunningMan
 |05E8B5| JSR CheckIfActive_bank05
 
 |05E8B8| JSL TrackBodyToHead
@@ -18980,14 +18995,14 @@ Sprite_74_RunningBoy:
 
 |05E8E6| LDA.w $0D80,X
 |05E8E9| JSL JumpTableLocal
-|05E8ED| dw RunningBoy_Idle
-|05E8EF| dw RunningBoy_RunLeft
-|05E8F1| dw RunningBoy_RunRight
-|05E8F3| dw RunningBoy_Caught
+|05E8ED| dw RunningMan_Idle
+|05E8EF| dw RunningMan_RunLeft
+|05E8F1| dw RunningMan_RunRight
+|05E8F3| dw RunningMan_Caught
 
 ;===================================================================================================
 
-pool RunningBoy_Idle
+pool RunningMan_Idle
 
 .speed_x
 |05E8F5| db -24,  24
@@ -18996,7 +19011,7 @@ endpool
 
 ;---------------------------------------------------------------------------------------------------
 
-RunningBoy_Idle:
+RunningMan_Idle:
 |05E8F7| JSL TrackBodyToHead
 |05E8FB| JSR GetDirectionTowardsLink_bank05
 
@@ -19040,7 +19055,7 @@ RunningBoy_Idle:
 
 ;===================================================================================================
 
-RunningBoy_Running:
+RunningMan_Running:
 |05E938| LDA.b $1A
 |05E93A| LSR A
 |05E93B| LSR A
@@ -19054,15 +19069,15 @@ RunningBoy_Running:
 
 ;===================================================================================================
 
-RunningBoy_RunLeft:
+RunningMan_RunLeft:
 |05E946| LDA.w $0DF0,X
-|05E949| BNE RunningBoy_Running
+|05E949| BNE RunningMan_Running
 
-|05E94B| JSR RunningBoy_AnimateAndDust
-|05E94E| JSR RunningBoy_RunAway
+|05E94B| JSR RunningMan_AnimateAndDust
+|05E94E| JSR RunningMan_RunAway
 
 |05E951| LDA.w $0D90,X
-|05E954| BNE RunningBoy_TickTimer
+|05E954| BNE RunningMan_TickTimer
 
 |05E956| LDA.b #$FF
 |05E958| STA.w $0D90,X
@@ -19074,14 +19089,14 @@ RunningBoy_RunLeft:
 
 ;===================================================================================================
 
-RunningBoy_TickTimer:
+RunningMan_TickTimer:
 |05E961| DEC.w $0D90,X
 
 |05E964| RTS
 
 ;===================================================================================================
 
-RunningBoy_Relax:
+RunningMan_Relax:
 |05E965| STZ.w $0D80,X
 |05E968| STZ.w $0E80,X
 
@@ -19089,7 +19104,7 @@ RunningBoy_Relax:
 
 ;===================================================================================================
 
-pool RunningBoy_RunRight
+pool RunningMan_RunRight
 
 .timer
 |05E96C| db 120,  24, 128
@@ -19101,15 +19116,15 @@ endpool
 
 ;---------------------------------------------------------------------------------------------------
 
-RunningBoy_RunRight:
+RunningMan_RunRight:
 |05E973| LDA.w $0DF0,X
-|05E976| BNE RunningBoy_Running
+|05E976| BNE RunningMan_Running
 
-|05E978| JSR RunningBoy_AnimateAndDust
-|05E97B| JSR RunningBoy_RunAway
+|05E978| JSR RunningMan_AnimateAndDust
+|05E97B| JSR RunningMan_RunAway
 
 |05E97E| LDA.w $0D90,X
-|05E981| BNE RunningBoy_TickTimer
+|05E981| BNE RunningMan_TickTimer
 
 |05E983| LDY.w $0DA0,X
 
@@ -19119,7 +19134,7 @@ RunningBoy_RunRight:
 |05E98C| STA.w $0D90,X
 
 |05E98F| LDA.w .direction,Y
-|05E992| BMI RunningBoy_Relax
+|05E992| BMI RunningMan_Relax
 
 |05E994| STA.w $0EB0,X
 
@@ -19127,7 +19142,7 @@ RunningBoy_RunRight:
 
 ;===================================================================================================
 
-RunningBoy_Caught:
+RunningMan_Caught:
 |05E998| LDA.b #$A4 ; MESSAGE 00A4
 |05E99A| LDY.b #$00
 |05E99C| JSL ShowMessageUnconditional
@@ -19146,8 +19161,8 @@ RunningBoy_Caught:
 
 ;===================================================================================================
 
-RunningBoy_AnimateAndDust:
-|05E9AC| JSL RunningBoy_SpawnDustGarnish
+RunningMan_AnimateAndDust:
+|05E9AC| JSL RunningMan_SpawnDustGarnish
 
 |05E9B0| LDA.b $1A
 |05E9B2| LSR A
@@ -19159,13 +19174,13 @@ RunningBoy_AnimateAndDust:
 
 ;===================================================================================================
 
-RunningBoy_RunAway:
+RunningMan_RunAway:
 |05E9BA| LDY.w $0EB0,X
 
-|05E9BD| LDA.w RunningBoySpeedX,Y
+|05E9BD| LDA.w RunningManSpeedX,Y
 |05E9C0| STA.w $0D50,X
 
-|05E9C3| LDA.w RunningBoySpeedY,Y
+|05E9C3| LDA.w RunningManSpeedY,Y
 |05E9C6| STA.w $0D40,X
 
 |05E9C9| JSR MoveSpriteXY_bank05
@@ -19174,7 +19189,7 @@ RunningBoy_RunAway:
 
 ;===================================================================================================
 
-pool SpriteDraw_RunningBoy
+pool SpriteDraw_RunningMan
 
 .oam_groups
 ; group00
@@ -19213,7 +19228,7 @@ endpool
 
 ;---------------------------------------------------------------------------------------------------
 
-SpriteDraw_RunningBoy:
+SpriteDraw_RunningMan:
 |05EA4D| LDA.b #$02
 |05EA4F| STA.b $06
 |05EA51| STZ.b $07
@@ -19257,6 +19272,7 @@ Sprite_75_BottleMerchant:
 .main
 |05EA79| JSR SpriteDraw_BottleMerchant
 
+; [WEIRD] this basically checks if he's off screen
 |05EA7C| LDA.b $03
 |05EA7E| ORA.b $01
 |05EA80| STA.w $0D90,X
@@ -19861,6 +19877,8 @@ Zelda_EnterSanctuary:
 
 |05ED99| RTS
 
+;---------------------------------------------------------------------------------------------------
+
 .turn
 |05ED9A| LDA.w .timer,Y
 |05ED9D| STA.w $0DF0,X
@@ -20025,6 +20043,8 @@ SpritePrep_Mushroom:
 |05EE5B| STZ.w $0DD0,X
 
 |05EE5E| RTS
+
+;---------------------------------------------------------------------------------------------------
 
 .no_powder
 |05EE5F| LDA.b #$00
@@ -20347,7 +20367,7 @@ Sprite_EA_HeartContainer:
 
 ;---------------------------------------------------------------------------------------------------
 
-.from_sprite
+.drop_boss_heart
 |05EFC6| PHX
 
 |05EFC7| LDA.b #$02
@@ -20370,8 +20390,9 @@ Sprite_EA_HeartContainer:
 |05EFDC| STZ.w $0DD0,X
 
 |05EFDF| LDA.w $0D90,X
-|05EFE2| BNE .from_sprite
+|05EFE2| BNE .drop_boss_heart
 
+; [UNUSED] intesesting... a full heal.
 |05EFE4| PHX
 
 |05EFE5| JSL CancelDash_long
@@ -20453,7 +20474,7 @@ Sprite_EB_HeartPiece:
 |05F037| JSL CheckIfLinkIsBusy
 |05F03B| BCS .exit
 
-; Unused code for moving
+; Heart pieces can technically move and bounce, but never in practice
 |05F03D| JSR CheckSpriteTileCollision_bank05
 
 |05F040| LDA.w $0E70,X
@@ -20971,6 +20992,8 @@ DustCloud:
 |05F2CB| STZ.w $0DD0,X
 
 |05F2CE| RTS
+
+;---------------------------------------------------------------------------------------------------
 
 .still_animating
 |05F2CF| STA.w $0DC0,X
@@ -22209,7 +22232,7 @@ GetYDisplacementFromLink_bank05:
 
 CheckIfActive_bank05:
 |05F94E| LDA.w $0DD0,X
-|05F951| CMP.b #$09
+|05F951| CMP.b #$09 ; SPRITE STATE 09
 |05F953| BNE .inactive
 
 #CheckIfActivePermissive_bank05:

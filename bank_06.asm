@@ -68,7 +68,7 @@ SearchForFishToBuy:
 |068044| RTL
 
 ;===================================================================================================
-; He throw the fish
+; He throw the fish.
 ;===================================================================================================
 pool PurchaseFloppingFish
 
@@ -345,7 +345,7 @@ SpawnThrowableTerrain:
 .free_slot
 |068161| PHA
 
-|068162| LDA.b #$0A
+|068162| LDA.b #$0A ; SPRITE STATE 0A
 |068164| STA.w $0DD0,X
 
 |068167| LDA.b #$EC ; SPRITE EC
@@ -404,7 +404,7 @@ SpawnThrowableTerrain:
 |0681A9| LDA.w SpriteDraw_ThrownItem.palette,Y
 |0681AC| STA.w $0F50,X
 
-|0681AF| LDA.b #$09
+|0681AF| LDA.b #$09 ; SPRITE STATE 09
 |0681B1| STA.l $7FFA2C,X
 
 |0681B5| LDA.b #$02
@@ -937,7 +937,7 @@ DoSpriteOAMandTimers:
 |0683FD| LDY.w $0FB3
 |068400| BEQ .use_regionA
 
-|068402| LDY.w $0F20,X ; lower layer uses lower priority region
+|068402| LDY.w $0F20,X ; lower layer (1) uses lower priority (F) region
 |068405| BEQ .use_regionD
 
 |068407| JSL AllocateOAMInRegionF
@@ -1129,13 +1129,13 @@ HandleSingleSprite:
 |0684E8| JSR DoSpriteOAMandTimers
 
 |0684EB| PLA
-|0684EC| CMP.b #$09
+|0684EC| CMP.b #$09 ; SPRITE STATE 09
 |0684EE| BEQ .active
 
 |0684F0| JSL JumpTableLocal
 |0684F4| dw SpriteModule_Inactive       ; 0x00
 |0684F6| dw SpriteModule_Fall1          ; 0x01
-|0684F8| dw SpriteModule_Poof           ; 0x02
+|0684F8| dw SpriteModule_Shatter        ; 0x02
 |0684FA| dw SpriteModule_Drown          ; 0x03
 |0684FC| dw SpriteModule_Explode_bounce ; 0x04
 |0684FE| dw SpriteModule_Fall2          ; 0x05
@@ -1429,7 +1429,7 @@ SpriteModule_Initialize:
 |068681| dw SpritePrep_MiniHelmasaur                 ; 0x13 - MINI HELMASAUR
 |068683| dw SpritePrep_ThievesTownGrate              ; 0x14 - THIEVES TOWN GRATE
 |068685| dw SpritePrep_Antifairy                     ; 0x15 - ANTIFAIRY
-|068687| dw SpritePrep_Sage                          ; 0x16 - SAHASRAHLA / AGINAH
+|068687| dw SpritePrep_Elder                         ; 0x16 - SAHASRAHLA / AGINAH
 |068689| dw SpritePrep_DoNothingA                    ; 0x17 - BUSH HOARDER
 |06868B| dw SpritePrep_MiniMoldorm_bounce            ; 0x18 - MINI MOLDORM
 |06868D| dw SpritePrep_Poe                           ; 0x19 - POE
@@ -1440,14 +1440,14 @@ SpriteModule_Initialize:
 |068697| dw SpritePrep_CrystalSwitch                 ; 0x1E - CRYSTAL SWITCH
 |068699| dw SpritePrep_SickKid                       ; 0x1F - SICK KID
 |06869B| dw SpritePrep_DoNothingA                    ; 0x20 - SLUGGULA
-|06869D| dw SpritePrep_WaterLever                    ; 0x21 - WATER SWITCH
+|06869D| dw SpritePrep_WaterSwitch                   ; 0x21 - WATER SWITCH
 |06869F| dw SpritePrep_DoNothingA                    ; 0x22 - ROPA
 |0686A1| dw SpritePrep_Bari                          ; 0x23 - RED BARI
 |0686A3| dw SpritePrep_Bari                          ; 0x24 - BLUE BARI
 |0686A5| dw SpritePrep_TalkingTree                   ; 0x25 - TALKING TREE
 |0686A7| dw SpritePrep_HardhatBeetle                 ; 0x26 - HARDHAT BEETLE
 |0686A9| dw SpritePrep_DoNothingA                    ; 0x27 - DEADROCK
-|0686AB| dw SpritePrep_DarkWorldHintNPC              ; 0x28 - DARK WORLD HINT NPC
+|0686AB| dw SpritePrep_Storyteller                   ; 0x28 - STORYTELLER
 |0686AD| dw SpritePrep_Adult                         ; 0x29 - ADULT
 |0686AF| dw SpritePrep_IgnoreProjectiles             ; 0x2A - SWEEPING LADY
 |0686B1| dw SpritePrep_Hobo                          ; 0x2B - HOBO
@@ -1457,7 +1457,7 @@ SpriteModule_Initialize:
 |0686B9| dw SpritePrep_IgnoreProjectiles             ; 0x2F - RACE GAME LADY
 |0686BB| dw SpritePrep_IgnoreProjectiles             ; 0x30 - RACE GAME GUY
 |0686BD| dw SpritePrep_FortuneTeller                 ; 0x31 - FORTUNE TELLER
-|0686BF| dw SpritePrep_IgnoreProjectiles             ; 0x32 - ARGUE BROS
+|0686BF| dw SpritePrep_IgnoreProjectiles             ; 0x32 - ARGUING BROTHERS
 |0686C1| dw SpritePrep_RupeePull                     ; 0x33 - RUPEE PULL
 |0686C3| dw SpritePrep_Snitch_bounce_2               ; 0x34 - YOUNG SNITCH
 |0686C5| dw SpritePrep_Snitch_bounce_3               ; 0x35 - INNKEEPER
@@ -1486,7 +1486,7 @@ SpriteModule_Initialize:
 |0686F3| dw SpritePrep_Geldman                       ; 0x4C - GELDMAN
 |0686F5| dw SpritePrep_CacheOriginalCoordinates      ; 0x4D - TOPPO
 |0686F7| dw SpritePrep_Popo                          ; 0x4E - POPO
-|0686F9| dw SpritePrep_Popo2                         ; 0x4F - POPO
+|0686F9| dw SpritePrep_PopoFast                      ; 0x4F - POPO
 |0686FB| dw SpritePrep_DoNothingA                    ; 0x50 - CANNONBALL
 |0686FD| dw SpritePrep_DoNothingD                    ; 0x51 - ARMOS STATUE
 |0686FF| dw SpritePrep_KingZora                      ; 0x52 - KING ZORA
@@ -1498,8 +1498,8 @@ SpriteModule_Initialize:
 |06870B| dw SpritePrep_DoNothingA                    ; 0x58 - CRAB
 |06870D| dw SpritePrep_LostWoodsBird                 ; 0x59 - LOST WOODS BIRD
 |06870F| dw SpritePrep_LostWoodsSquirrel             ; 0x5A - LOST WOODS SQUIRREL
-|068711| dw SpritePrep_Spark                         ; 0x5B - SPARK
-|068713| dw SpritePrep_Spark                         ; 0x5C - SPARK
+|068711| dw SpritePrep_Spark                         ; 0x5B - SPARK CLOCKWISE
+|068713| dw SpritePrep_Spark                         ; 0x5C - SPARK COUNTERCLOCKWISE
 |068715| dw SpritePrep_Roller_VerticalDownFirst      ; 0x5D - ROLLER VERTICAL DOWN FIRST
 |068717| dw SpritePrep_Roller_VerticalUpFirst        ; 0x5E - ROLLER VERTICAL UP FIRST
 |068719| dw SpritePrep_Roller_HorizontalRightFirst   ; 0x5F - ROLLER HORIZONTAL RIGHT FIRST
@@ -1519,11 +1519,11 @@ SpriteModule_Initialize:
 |068735| dw SpritePrep_Rat                           ; 0x6D - RAT / CRICKET
 |068737| dw SpritePrep_Rope                          ; 0x6E - ROPE
 |068739| dw SpritePrep_Keese                         ; 0x6F - KEESE
-|06873B| dw SpritePrep_DoNothingG                    ; 0x70 - KING HELMASAUR FIREBALL
+|06873B| dw SpritePrep_DoNothingG                    ; 0x70 - HELMASAUR KING FIREBALL
 |06873D| dw SpritePrep_Leever                        ; 0x71 - LEEVER
 |06873F| dw SpritePrep_IgnoreProjectiles             ; 0x72 - FAIRY POND TRIGGER
 |068741| dw SpritePrep_UncleAndPriest_bounce         ; 0x73 - UNCLE / PRIEST / MANTLE
-|068743| dw SpritePrep_RunningBoy_bounce             ; 0x74 - RUNNING BOY
+|068743| dw SpritePrep_RunningMan_bounce             ; 0x74 - RUNNING MAN
 |068745| dw SpritePrep_IgnoreProjectiles             ; 0x75 - BOTTLE MERCHANT
 |068747| dw SpritePrep_Zelda_bounce                  ; 0x76 - ZELDA
 |068749| dw SpritePrep_Antifairy                     ; 0x77 - ANTIFAIRY
@@ -1553,7 +1553,7 @@ SpriteModule_Initialize:
 |068779| dw SpritePrep_Blob                          ; 0x8F - BLOB
 |06877B| dw SpritePrep_DoNothingG                    ; 0x90 - WALLMASTER
 |06877D| dw SpritePrep_DoNothingG                    ; 0x91 - STALFOS KNIGHT
-|06877F| dw SpritePrep_HelmasaurKing                 ; 0x92 - KING HELMASAUR
+|06877F| dw SpritePrep_HelmasaurKing                 ; 0x92 - HELMASAUR KING
 |068781| dw SpritePrep_Bumper                        ; 0x93 - BUMPER
 |068783| dw SpritePrep_DoNothingA                    ; 0x94 - PIROGUSU
 |068785| dw SpritePrep_LaserEye_bounce               ; 0x95 - LASER EYE LEFT
@@ -2014,6 +2014,8 @@ SpritePrep_Vulture:
 |06897E| LDA.b #$00
 |068980| STA.w $0F70,X
 
+; For Dark World ravens, this picks whether they ever flee
+; For vultures, this value is never read
 |068983| LDA.w $0D10,X
 |068986| AND.b #$10
 |068988| LSR A
@@ -2324,7 +2326,7 @@ SpritePrep_Popo:
 
 ;===================================================================================================
 
-#SpritePrep_Popo2:
+#SpritePrep_PopoFast:
 |068B06| LDA.b #$0F
 
 ;===================================================================================================
@@ -2361,7 +2363,7 @@ SpritePrep_Bari:
 |068B22| DEC.w $0DB0,X
 
 .not_uninformed
-|068B25| JMP.w Bari_RandomlySetTimer2
+|068B25| JMP.w Bari_SetElectrifyDelay
 
 ;===================================================================================================
 ; Make it float 9 pixels
@@ -2375,7 +2377,7 @@ SpritePrep_GreenStalfos:
 ;===================================================================================================
 ; Move down 5 pixels
 ;===================================================================================================
-SpritePrep_WaterLever:
+SpritePrep_WaterSwitch:
 |068B2E| LDA.w $0D00,X
 |068B31| CLC
 |068B32| ADC.b #$05
@@ -2393,7 +2395,7 @@ SpritePrep_Debirando:
 |068B3A| STA.w $0E20,X
 
 |068B3D| JSL LoadSpriteProperties
-|068B41| DEC.w $0ED0,X
+|068B41| DEC.w $0ED0,X ; set to FF so next instruction makes it 00
 
 ;===================================================================================================
 
@@ -2715,7 +2717,7 @@ SpritePrep_NiceThief_Ice:
 
 ;===================================================================================================
 
-pool SpritePrep_DarkWorldHintNPC
+pool SpritePrep_Storyteller
 
 .rooms
 |068CA0| db $0E ; ROOM 010E - bird
@@ -2728,7 +2730,7 @@ endpool
 
 ;---------------------------------------------------------------------------------------------------
 
-SpritePrep_DarkWorldHintNPC:
+SpritePrep_Storyteller:
 |068CA5| INC.w $0BA0,X
 
 |068CA8| LDA.b $A0
@@ -2803,7 +2805,7 @@ SpritePrep_Whirlpool:
 
 ;===================================================================================================
 
-SpritePrep_Sage:
+SpritePrep_Elder:
 |068CE5| INC.w $0BA0,X
 
 |068CE8| LDA.b $A0
@@ -3196,7 +3198,10 @@ SpritePrep_Roller_VerticalDownFirst:
 |068E5C| LDA.w $0D00,X
 
 ;===================================================================================================
-
+; NOTE: rollers initialize with the opposite direction from their name
+; On their first frame, they'll swap directions because $0DF0,X is 0
+; Example: Right first picks left, then immediately pivots when it goes active.
+;===================================================================================================
 SpritePrep_Roller:
 |068E5F| AND.b #$10
 
@@ -3845,7 +3850,7 @@ pool SpritePrep_HardhatBeetle
 .speed
 |069121| db $10, $0C
 
-.ai
+.turn_rate
 |069123| db $01, $03
 
 .prize
@@ -3877,7 +3882,7 @@ SpritePrep_HardhatBeetle:
 |06913F| LDA.w .speed,Y
 |069142| STA.w $0D90,X
 
-|069145| LDA.w .ai,Y
+|069145| LDA.w .turn_rate,Y
 |069148| STA.w $0D80,X
 
 |06914B| LDA.w .prize,Y
@@ -4237,7 +4242,7 @@ SpriteModule_Active:
 |0692D4| dw Sprite_25_TalkingTree_bounce             ; 0x25 - TALKING TREE
 |0692D6| dw Sprite_26_HardhatBeetle                  ; 0x26 - HARDHAT BEETLE
 |0692D8| dw Sprite_27_Deadrock                       ; 0x27 - DEADROCK
-|0692DA| dw Sprite_28_DarkWorldHintNPC               ; 0x28 - DARK WORLD HINT NPC
+|0692DA| dw Sprite_28_Storyteller                    ; 0x28 - STORYTELLER
 |0692DC| dw Sprite_29_Adult_bounce                   ; 0x29 - ADULT
 |0692DE| dw Sprite_2A_SweepingLady_bounce            ; 0x2A - SWEEPING LADY
 |0692E0| dw Sprite_2B_Hobo                           ; 0x2B - HOBO
@@ -4247,7 +4252,7 @@ SpriteModule_Active:
 |0692E8| dw Sprite_2F_RaceGameLady_bounce            ; 0x2F - RACE GAME LADY
 |0692EA| dw Sprite_30_RaceGameGuy_bounce             ; 0x30 - RACE GAME GUY
 |0692EC| dw Sprite_31_FortuneTeller_bounce           ; 0x31 - FORTUNE TELLER
-|0692EE| dw Sprite_32_ArguingBros_bounce             ; 0x32 - ARGUE BROS
+|0692EE| dw Sprite_32_ArguingBrothers_bounce         ; 0x32 - ARGUING BROTHERS
 |0692F0| dw Sprite_33_RupeePull_bounce               ; 0x33 - RUPEE PULL
 |0692F2| dw Sprite_34_YoungSnitch_bounce             ; 0x34 - YOUNG SNITCH
 |0692F4| dw Sprite_35_Innkeeper_bounce               ; 0x35 - INNKEEPER
@@ -4288,8 +4293,8 @@ SpriteModule_Active:
 |06933A| dw SpriteModule_Active_bank05_bounce        ; 0x58 - CRAB
 |06933C| dw SpriteModule_Active_bank05_bounce        ; 0x59 - LOST WOODS BIRD
 |06933E| dw SpriteModule_Active_bank05_bounce        ; 0x5A - LOST WOODS SQUIRREL
-|069340| dw SpriteModule_Active_bank05_bounce        ; 0x5B - SPARK
-|069342| dw SpriteModule_Active_bank05_bounce        ; 0x5C - SPARK
+|069340| dw SpriteModule_Active_bank05_bounce        ; 0x5B - SPARK CLOCKWISE
+|069342| dw SpriteModule_Active_bank05_bounce        ; 0x5C - SPARK COUNTERCLOCKWISE
 |069344| dw SpriteModule_Active_bank05_bounce        ; 0x5D - ROLLER VERTICAL DOWN FIRST
 |069346| dw SpriteModule_Active_bank05_bounce        ; 0x5E - ROLLER VERTICAL UP FIRST
 |069348| dw SpriteModule_Active_bank05_bounce        ; 0x5F - ROLLER HORIZONTAL RIGHT FIRST
@@ -4309,11 +4314,11 @@ SpriteModule_Active:
 |069364| dw SpriteModule_Active_bank05_bounce        ; 0x6D - RAT / CRICKET
 |069366| dw SpriteModule_Active_bank05_bounce        ; 0x6E - ROPE
 |069368| dw SpriteModule_Active_bank05_bounce        ; 0x6F - KEESE
-|06936A| dw SpriteModule_Active_bank05_bounce        ; 0x70 - KING HELMASAUR FIREBALL
+|06936A| dw SpriteModule_Active_bank05_bounce        ; 0x70 - HELMASAUR KING FIREBALL
 |06936C| dw Sprite_71_Leever                         ; 0x71 - LEEVER
 |06936E| dw Sprite_72_FairyPond                      ; 0x72 - FAIRY POND TRIGGER
 |069370| dw Sprite_73_UncleAndPriest_bounce          ; 0x73 - UNCLE / PRIEST / MANTLE
-|069372| dw Sprite_74_RunningBoy_bounce              ; 0x74 - RUNNING BOY
+|069372| dw Sprite_74_RunningMan_bounce              ; 0x74 - RUNNING MAN
 |069374| dw Sprite_75_BottleMerchant_bounce          ; 0x75 - BOTTLE MERCHANT
 |069376| dw Sprite_76_Zelda_bounce                   ; 0x76 - ZELDA
 |069378| dw Sprite_77_Antifairy                      ; 0x77 - ANTIFAIRY
@@ -4343,7 +4348,7 @@ SpriteModule_Active:
 |0693A8| dw SpriteModule_Active_bank1E_bounce        ; 0x8F - BLOB
 |0693AA| dw SpriteModule_Active_bank1E_bounce        ; 0x90 - WALLMASTER
 |0693AC| dw SpriteModule_Active_bank1E_bounce        ; 0x91 - STALFOS KNIGHT
-|0693AE| dw SpriteModule_Active_bank1E_bounce        ; 0x92 - KING HELMASAUR
+|0693AE| dw SpriteModule_Active_bank1E_bounce        ; 0x92 - HELMASAUR KING
 |0693B0| dw SpriteModule_Active_bank1E_bounce        ; 0x93 - BUMPER
 |0693B2| dw SpriteModule_Active_bank1E_bounce        ; 0x94 - PIROGUSU
 |0693B4| dw SpriteModule_Active_bank1E_bounce        ; 0x95 - LASER EYE LEFT
@@ -4434,11 +4439,11 @@ SpriteModule_Active:
 |06945E| dw Sprite_EA_HeartContainer_bounce          ; 0xEA - HEART CONTAINER
 |069460| dw Sprite_EB_HeartPiece_bounce              ; 0xEB - HEART PIECE
 |069462| dw Sprite_EC_ThrownItem                     ; 0xEC - THROWN ITEM
-|069464| dw SomariaPlatformAndPipe_bounce            ; 0xED - SOMARIA PLATFORM
+|069464| dw Sprite_ED_SomariaPlatform_bounce         ; 0xED - SOMARIA PLATFORM
 |069466| dw Sprite_EE_CastleMantle_bounce            ; 0xEE - CASTLE MANTLE
-|069468| dw SomariaPlatformAndPipe_bounce            ; 0xEF - UNUSED SOMARIA PLATFORM
-|06946A| dw SomariaPlatformAndPipe_bounce            ; 0xF0 - UNUSED SOMARIA PLATFORM
-|06946C| dw SomariaPlatformAndPipe_bounce            ; 0xF1 - UNUSED SOMARIA PLATFORM
+|069468| dw Sprite_ED_SomariaPlatform_bounce         ; 0xEF - UNUSED SOMARIA PLATFORM
+|06946A| dw Sprite_ED_SomariaPlatform_bounce         ; 0xF0 - UNUSED SOMARIA PLATFORM
+|06946C| dw Sprite_ED_SomariaPlatform_bounce         ; 0xF1 - UNUSED SOMARIA PLATFORM
 |06946E| dw Sprite_F2_MedallionTablet_bounce         ; 0xF2 - MEDALLION TABLET
 
 ;===================================================================================================
@@ -4900,9 +4905,9 @@ Sprite_19_Poe:
 
 |0696C1| SEP #$20
 
-|0696C3| DEC.w $0E40,X
+|0696C3| DEC.w $0E40,X ; [DUMB] hack to get correct shadow OAM slot
 
-|0696C6| JSR SpriteDraw_SingleLarge ; who did this
+|0696C6| JSR SpriteDraw_SingleLarge ; [WTF] who did this
 
 |0696C9| INC.w $0E40,X
 
@@ -4944,7 +4949,7 @@ Poe_Main:
 
 |0696F9| LDA.w $0F80,X
 |0696FC| CLC
-|0696FD| ADC.w Poe_SpeedZ,Y
+|0696FD| ADC.w Poe_SpeedXZ,Y
 |069700| STA.w $0F80,X
 
 |069703| CMP.w Poe_MaxZ,Y
@@ -4964,7 +4969,7 @@ Poe_Main:
 
 ;===================================================================================================
 
-Poe_SpeedZ:
+Poe_SpeedXZ:
 |06971C| db   1,  -1
 |06971E| db   2,  -2
 
@@ -5008,7 +5013,7 @@ Poe_Pondering:
 
 ;===================================================================================================
 
-Poe_MaxSpeedY:
+Poe_SpeedY:
 |069746| db   8,  -8
 
 ;===================================================================================================
@@ -5028,7 +5033,7 @@ Poe_SpookAround:
 
 |06975B| LDA.w $0D50,X
 |06975E| CLC
-|06975F| ADC.w Poe_SpeedZ,Y
+|06975F| ADC.w Poe_SpeedXZ,Y
 |069762| STA.w $0D50,X
 
 |069765| CMP.w Poe_MaxSpeedX,Y
@@ -5046,7 +5051,7 @@ Poe_SpookAround:
 .continue
 |06977B| LDY.w $0EB0,X
 
-|06977E| LDA.w Poe_MaxSpeedY,Y
+|06977E| LDA.w Poe_SpeedY,Y
 |069781| STA.w $0D40,X
 
 |069784| RTS
@@ -5397,6 +5402,7 @@ Moblin_Walk:
 |06994B| STA.w $0DC0,X
 
 |06994E| LDA.b #$0C
+
 |069950| LDY.w $0E70,X
 |069953| BNE .no_tile_collision
 
@@ -6614,16 +6620,16 @@ BariAnimStep:
 Sprite_23_RedBari:
 Sprite_24_BlueBari:
 |06A244| LDA.w $0DB0,X
-|06A247| BEQ Bari_JustDraw
+|06A247| BEQ Bari_Main
 
 |06A249| BPL RedBiri
 
 ;===================================================================================================
 
-Bari_Main:
+Bari_UnderRock:
 |06A24B| LDA.w $0EB0,X
 |06A24E| CMP.b #$10
-|06A250| BNE .delay_tile_collision
+|06A250| BNE .delay_check
 
 |06A252| LDA.b #$FF
 |06A254| STA.w $0D50,X
@@ -6639,14 +6645,14 @@ Bari_Main:
 |06A265| STZ.w $0DB0,X
 |06A268| STZ.w $0BA0,X
 
-|06A26B| JMP.w Bari_RandomlySetTimer2
+|06A26B| JMP.w Bari_SetElectrifyDelay
 
 .collision
 |06A26E| STA.w $0BA0,X
 
 |06A271| RTS
 
-.delay_tile_collision
+.delay_check
 |06A272| INC.w $0EB0,X
 
 |06A275| RTS
@@ -6660,7 +6666,7 @@ RedBiri:
 
 ;===================================================================================================
 
-Bari_JustDraw:
+Bari_Main:
 |06A27B| LDA.w $0DC0,X
 |06A27E| CMP.b #$02
 |06A280| BCC .not_electrified
@@ -6783,7 +6789,7 @@ Bari_Animate:
 
 |06A321| STZ.w $0D80,X
 
-|06A324| BRA Bari_RandomlySetTimer2
+|06A324| BRA Bari_SetElectrifyDelay
 
 .delay
 |06A326| LDA.b $1A
@@ -6804,7 +6810,7 @@ Bari_Animate:
 
 |06A338| JSL GetRandomNumber
 |06A33C| AND.b #$01
-|06A33E| BNE Bari_RandomlySetTimer2
+|06A33E| BNE Bari_SetElectrifyDelay
 
 |06A340| LDA.b #$80
 |06A342| STA.w $0DF0,X
@@ -6815,7 +6821,7 @@ Bari_Animate:
 
 ;===================================================================================================
 
-Bari_RandomlySetTimer2:
+Bari_SetElectrifyDelay:
 |06A349| JSL GetRandomNumber
 |06A34D| AND.b #$3F ; Between 128 and 192 frames
 |06A34F| ADC.b #$80
@@ -7133,7 +7139,7 @@ SpriteDraw_HardhatBeetle:
 |06A50A| LDA.b #$02
 |06A50C| JSL TabulatedSpriteDraw
 
-|06A510| JMP.w DrawSpriteShadow_Conditional
+|06A510| JMP.w DrawSpriteShadow_conditional
 
 ;===================================================================================================
 
@@ -7243,7 +7249,7 @@ Sprite_0B_Cucco:
 
 .not_easter_egg
 |06A600| LDA.w $0DD0,X
-|06A603| CMP.b #$0A
+|06A603| CMP.b #$0A ; SPRITE STATE 0A
 |06A605| BNE .not_panic_clucking
 
 |06A607| LDA.b #$03
@@ -7351,10 +7357,10 @@ Cucco_Calm:
 |06A692| TXY
 |06A693| TAX
 
-|06A694| LDA.l SomeRandomXSpeeds_bank05,X
+|06A694| LDA.l TinySineTable,X
 |06A698| STA.w $0D50,Y
 
-|06A69B| LDA.l SomeRandomYSpeeds_bank05,X
+|06A69B| LDA.l TinyCosineTable,X
 |06A69F| STA.w $0D40,Y
 
 |06A6A2| PLX
@@ -7839,7 +7845,7 @@ Hoarder_Covered:
 
 .weakling
 |06A8E1| LDA.w $0DD0,X
-|06A8E4| CMP.b #$09
+|06A8E4| CMP.b #$09 ; SPRITE STATE 09
 |06A8E6| BEQ .exit
 
 |06A8E8| LDA.b #$01
@@ -7851,7 +7857,7 @@ Hoarder_Covered:
 |06A8F1| INC A
 
 .rock_hoarder
-|06A8F2| STA.w $0DB0,X
+|06A8F2| STA.w $0DB0,X ; confusing, but keep in mind, this is for the bush
 
 |06A8F5| LDA.b #$EC ; SPRITE EC
 |06A8F7| STA.w $0E20,X
@@ -8233,7 +8239,7 @@ endpool
 Sprite_EC_ThrownItem:
 |06AAE8| LDA.w $0FC6
 |06AAEB| CMP.b #$03
-|06AAED| BCS .continue
+|06AAED| BCS .done_draw
 
 |06AAEF| LDA.w $0FB3
 |06AAF2| BEQ .dont_use_reserved_slots
@@ -8265,7 +8271,7 @@ Sprite_EC_ThrownItem:
 |06AB17| BCC .not_big
 
 |06AB19| JSR SpriteDraw_GiganticThrownItem
-|06AB1C| BRA .continue
+|06AB1C| BRA .done_draw
 
 .not_big
 |06AB1E| JSR SpriteDraw_SingleLarge
@@ -8313,9 +8319,9 @@ Sprite_EC_ThrownItem:
 
 ;---------------------------------------------------------------------------------------------------
 
-.continue
+.done_draw
 |06AB54| LDA.w $0DD0,X
-|06AB57| CMP.b #$09
+|06AB57| CMP.b #$09 ; SPRITE STATE 09
 |06AB59| BNE .exit
 
 |06AB5B| JSR CheckIfActive_bank06
@@ -8744,8 +8750,8 @@ TransmuteSpriteToBomb:
 
 ;===================================================================================================
 
-Sprite_28_DarkWorldHintNPC:
-|06AD77| JSR SpriteDraw_DarkWorldHintNPC
+Sprite_28_Storyteller:
+|06AD77| JSR SpriteDraw_Storyteller
 |06AD7A| JSR CheckIfActive_bank06
 |06AD7D| JSL BehaveAsBarrier
 
@@ -8765,7 +8771,7 @@ Sprite_28_DarkWorldHintNPC:
 .delay
 |06AD91| LDA.w $0E80,X
 |06AD94| JSL JumpTableLocal
-|06AD98| dw DarkWorldHintNPC_Bird
+|06AD98| dw Storyteller_Bird
 |06AD9A| dw HamburgerHelper
 |06AD9C| dw Octopus
 |06AD9E| dw Broccoli
@@ -8773,16 +8779,16 @@ Sprite_28_DarkWorldHintNPC:
 
 ;===================================================================================================
 
-DarkWorldHintNPC_Bird:
+Storyteller_Bird:
 |06ADA2| LDA.w $0D80,X
 |06ADA5| JSL JumpTableLocal
-|06ADA9| dw DarkWorldHintNPC_Idle
+|06ADA9| dw Storyteller_Idle
 |06ADAB| dw HintBird_TellStory
-|06ADAD| dw DarkWorldHintNPC_RestoreHealth
+|06ADAD| dw Storyteller_RestoreHealth
 
 ;===================================================================================================
 
-DarkWorldHintNPC_Idle:
+Storyteller_Idle:
 |06ADAF| LDA.b #$FC ; MESSAGE 00FC
 |06ADB1| LDY.b #$00
 |06ADB3| JSL ShowSolicitedMessage
@@ -8795,7 +8801,7 @@ DarkWorldHintNPC_Idle:
 
 ;===================================================================================================
 
-DarkWorldHintNPC_RestoreHealth:
+Storyteller_RestoreHealth:
 |06ADBD| LDA.b #$A0
 |06ADBF| STA.l $7EF372
 
@@ -8809,7 +8815,7 @@ HintBird_TellStory:
 |06ADC7| LDA.w $1CE8
 |06ADCA| BNE .rejected
 
-|06ADCC| JSR DarkWorldHintNPC_HandlePayment
+|06ADCC| JSR Storyteller_HandlePayment
 |06ADCF| BCC .rejected
 
 |06ADD1| LDA.b #$FD ; MESSAGE 00FD
@@ -8817,7 +8823,7 @@ HintBird_TellStory:
 
 ;---------------------------------------------------------------------------------------------------
 
-#DarkWorldHintNPC_TellStory:
+#Storyteller_TellStory:
 |06ADD5| JSL ShowMessageUnconditional
 
 |06ADD9| INC.w $0D80,X
@@ -8840,9 +8846,9 @@ HintBird_TellStory:
 HamburgerHelper:
 |06ADE9| LDA.w $0D80,X
 |06ADEC| JSL JumpTableLocal
-|06ADF0| dw DarkWorldHintNPC_Idle
+|06ADF0| dw Storyteller_Idle
 |06ADF2| dw HamburgerHelper_TellStory
-|06ADF4| dw DarkWorldHintNPC_RestoreHealth
+|06ADF4| dw Storyteller_RestoreHealth
 
 ;===================================================================================================
 
@@ -8850,12 +8856,12 @@ HamburgerHelper_TellStory:
 |06ADF6| LDA.w $1CE8
 |06ADF9| BNE .rejected
 
-|06ADFB| JSR DarkWorldHintNPC_HandlePayment
+|06ADFB| JSR Storyteller_HandlePayment
 |06ADFE| BCC .rejected
 
 |06AE00| LDA.b #$FF ; MESSAGE 00FF
 |06AE02| LDY.b #$00
-|06AE04| BRA DarkWorldHintNPC_TellStory
+|06AE04| BRA Storyteller_TellStory
 
 .rejected
 |06AE06| LDA.b #$FE ; MESSAGE 00FE
@@ -8871,9 +8877,9 @@ HamburgerHelper_TellStory:
 Octopus:
 |06AE12| LDA.w $0D80,X
 |06AE15| JSL JumpTableLocal
-|06AE19| dw DarkWorldHintNPC_Idle
+|06AE19| dw Storyteller_Idle
 |06AE1B| dw Octopus_TellStory
-|06AE1D| dw DarkWorldHintNPC_RestoreHealth
+|06AE1D| dw Storyteller_RestoreHealth
 
 ;===================================================================================================
 
@@ -8881,12 +8887,12 @@ Octopus_TellStory:
 |06AE1F| LDA.w $1CE8
 |06AE22| BNE .rejected
 
-|06AE24| JSR DarkWorldHintNPC_HandlePayment
+|06AE24| JSR Storyteller_HandlePayment
 |06AE27| BCC .rejected
 
 |06AE29| LDA.b #$00 ; MESSAGE 0100
 |06AE2B| LDY.b #$01
-|06AE2D| JMP.w DarkWorldHintNPC_TellStory
+|06AE2D| JMP.w Storyteller_TellStory
 
 ;---------------------------------------------------------------------------------------------------
 
@@ -8956,9 +8962,9 @@ Watto:
 
 |06AE89| LDA.w $0D80,X
 |06AE8C| JSL JumpTableLocal
-|06AE90| dw DarkWorldHintNPC_Idle
+|06AE90| dw Storyteller_Idle
 |06AE92| dw Watto_TellStory
-|06AE94| dw DarkWorldHintNPC_RestoreHealth
+|06AE94| dw Storyteller_RestoreHealth
 
 ;===================================================================================================
 
@@ -8966,12 +8972,12 @@ Watto_TellStory:
 |06AE96| LDA.w $1CE8
 |06AE99| BNE .rejected
 
-|06AE9B| JSR DarkWorldHintNPC_HandlePayment
+|06AE9B| JSR Storyteller_HandlePayment
 |06AE9E| BCC .rejected
 
 |06AEA0| LDA.b #$01 ; MESSAGE 0101
 |06AEA2| LDY.b #$01
-|06AEA4| JMP.w DarkWorldHintNPC_TellStory
+|06AEA4| JMP.w Storyteller_TellStory
 
 .rejected
 |06AEA7| LDA.b #$FE ; MESSAGE 00FE
@@ -8984,7 +8990,7 @@ Watto_TellStory:
 
 ;===================================================================================================
 
-DarkWorldHintNPC_HandlePayment:
+Storyteller_HandlePayment:
 |06AEB3| REP #$20
 
 |06AEB5| LDA.l $7EF360
@@ -9012,7 +9018,7 @@ DarkWorldHintNPC_HandlePayment:
 
 ;===================================================================================================
 
-pool SpriteDraw_DarkWorldHintNPC
+pool SpriteDraw_Storyteller
 
 .oam_groups
 ; group00
@@ -9039,7 +9045,7 @@ endpool
 
 ;---------------------------------------------------------------------------------------------------
 
-SpriteDraw_DarkWorldHintNPC:
+SpriteDraw_Storyteller:
 |06AF22| LDA.w $0E80,X
 |06AF25| ASL A
 
@@ -10020,6 +10026,7 @@ Smithy_ListenForHammer:
 |06B445| LDA.w $0E00,X
 |06B448| BNE .no_hammer
 
+; [WEIRD] he only gets upset if you have the hammer actually selected
 |06B44A| LDA.w $0202
 |06B44D| CMP.b #$0C
 |06B44F| BNE .no_hammer
@@ -10554,7 +10561,7 @@ Sprite_1B_Arrow:
 |06B75F| JSR CheckIfActivePermissive_bank06
 
 |06B762| LDA.w $0DD0,X
-|06B765| CMP.b #$09
+|06B765| CMP.b #$09 ; SPRITE STATE 09
 |06B767| BNE SpriteArrow_KnockedAway
 
 |06B769| LDA.w $0DF0,X
@@ -10597,21 +10604,23 @@ Sprite_1B_Arrow:
 
 SpriteArrow_InFlight:
 |06B796| JSR CheckDamageToLink_same_layer
+
 |06B799| LDA.w $0E90,X
 |06B79C| BNE .continue
 
 |06B79E| JSR CheckSpriteTileCollision
+
 |06B7A1| LDA.w $0E70,X
 |06B7A4| BEQ .continue
 
 |06B7A6| LDY.w $0D90,X
-|06B7A9| BEQ .dont_break
+|06B7A9| BEQ .dont_stick
 
-|06B7AB| JSL SpriteArrow_Break
+|06B7AB| JSL SpriteArrow_StickToWall
 
 |06B7AF| RTS
 
-.dont_break
+.dont_stick
 |06B7B0| LDA.b #$30
 |06B7B2| STA.w $0DF0,X
 
@@ -11841,7 +11850,8 @@ Hobo_Awoken:
 
 |06BE46| LDY.w $0D90,X
 
-|06BE49| LDA.w .anim_step,Y ; wake up when animation is done at $FF
+; wake up when animation is done at $FF
+|06BE49| LDA.w .anim_step,Y
 |06BE4C| BMI .fully_awake
 
 |06BE4E| STA.w $0DC0,X
@@ -12063,6 +12073,7 @@ SpawnCampfire:
 |06BF55| JSL SpawnSpriteDynamically
 |06BF59| BMI .no_space
 
+; [HARDCODED] coordinates
 |06BF5B| LDA.b #$94
 |06BF5D| STA.w $0D10,Y
 
@@ -12224,8 +12235,8 @@ PullSwitch_bounce:
 
 ;===================================================================================================
 
-SomariaPlatformAndPipe_bounce:
-|06C010| JSL SomariaPlatformAndPipe
+Sprite_ED_SomariaPlatform_bounce:
+|06C010| JSL Sprite_ED_SomariaPlatform
 
 |06C014| RTS
 
@@ -12238,8 +12249,8 @@ Sprite_F2_MedallionTablet_bounce:
 
 ;===================================================================================================
 
-Sprite_32_ArguingBros_bounce:
-|06C01A| JSL Sprite_32_ArguingBros
+Sprite_32_ArguingBrothers_bounce:
+|06C01A| JSL Sprite_32_ArguingBrothers
 
 |06C01E| RTS
 
@@ -12336,15 +12347,15 @@ Sprite_3D_OldSnitch_bounce:
 
 ;===================================================================================================
 
-Sprite_74_RunningBoy_bounce:
-|06C060| JSL Sprite_74_RunningBoy
+Sprite_74_RunningMan_bounce:
+|06C060| JSL Sprite_74_RunningMan
 
 |06C064| RTS
 
 ;===================================================================================================
 
-SpritePrep_RunningBoy_bounce:
-|06C065| JSL SpritePrep_RunningBoy
+SpritePrep_RunningMan_bounce:
+|06C065| JSL SpritePrep_RunningMan
 
 |06C069| RTS
 
@@ -12739,12 +12750,11 @@ pool Statue_CheckForSwitch
 .offset_y
 |06C203| db   3,   3,  12,  12
 
-; TILETYPE 23
-; TILETYPE 24
-; TILETYPE 25
-; TILETYPE 3B
 .tile_id
-|06C207| db $23, $24, $25, $3B
+|06C207| db $23 ; TILETYPE 23
+|06C208| db $24 ; TILETYPE 24
+|06C209| db $25 ; TILETYPE 25
+|06C20A| db $3B ; TILETYPE 3B
 
 endpool
 
@@ -12858,7 +12868,7 @@ Statue_BlockSprites:
 |06C292| BNE .skip
 
 |06C294| LDA.w $0DD0,Y
-|06C297| CMP.b #$09
+|06C297| CMP.b #$09 ; SPRITE STATE 09, SPRITE STATE 0A, SPRITE STATE 0B
 |06C299| BCC .skip
 
 |06C29B| LDA.w $0D10,Y
@@ -13243,7 +13253,7 @@ FairyPond_Waterfall:
 |06C446| dw UpgradeFairy_Retreat
 |06C448| dw UpgradeFairy_FixPalettes
 |06C44A| dw UpgradeFairy_HandleItemReceipt
-|06C44C| dw UpgradeFairy_FinalGoodBye
+|06C44C| dw UpgradeFairy_FinalGoodbye
 |06C44E| dw UpgradeFairy_YouLiar
 |06C450| dw UpgradeFairy_SecondChance
 |06C452| dw UpgradeFairy_DebaseLink
@@ -13937,6 +13947,8 @@ UpgradeFairy_OfferItemToss:
 
 |06C7E3| RTS
 
+;---------------------------------------------------------------------------------------------------
+
 .no_toss
 |06C7E4| LDA.b #$49 ; MESSAGE 0149
 |06C7E6| LDY.b #$01
@@ -14001,7 +14013,7 @@ UpgradeFairy_HandleItemToss:
 
 |06C82E| JSL RefreshItemIcon
 
-|06C832| PLA
+|06C832| PLA ; recover GFX ID
 |06C833| PLY
 |06C834| PLX
 
@@ -14355,7 +14367,7 @@ UpgradeFairy_HandleItemReceipt:
 
 ;===================================================================================================
 
-pool UpgradeFairy_FinalGoodBye
+pool UpgradeFairy_FinalGoodbye
 
 .message_low
 |06C9C6| db $8D ; MESSAGE 008D
@@ -14375,7 +14387,7 @@ endpool
 
 ;---------------------------------------------------------------------------------------------------
 
-UpgradeFairy_FinalGoodBye:
+UpgradeFairy_FinalGoodbye:
 |06C9D0| LDA.w $0EB0,X
 |06C9D3| BEQ .reset
 
@@ -14631,7 +14643,7 @@ Sprite_71_Leever:
 |06CBB7| LDA.w $0F00,X ; reprep if off screen
 |06CBBA| BEQ .dont_respawn
 
-|06CBBC| LDA.b #$08
+|06CBBC| LDA.b #$08 ; SPRITE STATE 08
 |06CBBE| STA.w $0DD0,X
 
 .dont_respawn
@@ -14654,12 +14666,13 @@ Sprite_71_Leever:
 |06CBD7| RTS
 
 ;---------------------------------------------------------------------------------------------------
-
+; This is silly, but kudos for being the only 6502 vector table to pre-decrement its items
+;---------------------------------------------------------------------------------------------------
 .vectors
-|06CBD8| dw Leever_Underground-1
-|06CBDA| dw Leever_Emerge-1
-|06CBDC| dw Leever_Attack-1
-|06CBDE| dw Leever_Dig-1
+|06CBD8| dw rtn(Leever_Underground)
+|06CBDA| dw rtn(Leever_Emerge)
+|06CBDC| dw rtn(Leever_Attack)
+|06CBDE| dw rtn(Leever_Dig)
 
 ;===================================================================================================
 
@@ -15303,6 +15316,8 @@ Fairy_Prancing:
 
 |06CFE3| RTS
 
+;---------------------------------------------------------------------------------------------------
+
 .not_nabbed_directly
 |06CFE4| JSR HandleDraggingByAncilla
 |06CFE7| JSL HandleFairyMovement
@@ -15931,13 +15946,26 @@ SpriteDraw_Absorbable:
 |06D291| RTS
 
 ;---------------------------------------------------------------------------------------------------
-; TODO arrange into groups
+
 .numbered_offset_x
-|06D292| dw   0,   0,   8,   0
-|06D29A| dw   0,   8,   0,   0
-|06D2A2| dw   8,   0,   0,   2
-|06D2AA| dw   0,   0,   2,   0
-|06D2B2| dw   0,   0
+|06D292| dw 0 ; HEART
+|06D294| dw 0 ; GREEN RUPEE
+|06D296| dw 8 ; BLUE RUPEE
+|06D298| dw 0 ; RED RUPEE
+|06D29A| dw 0 ; BOMB REFILL 1
+|06D29C| dw 8 ; BOMB REFILL 4
+|06D29E| dw 0 ; BOMB REFILL 8
+|06D2A0| dw 0 ; SMALL MAGIC DECANTER
+|06D2A2| dw 8 ; LARGE MAGIC DECANTER
+|06D2A4| dw 0 ; ARROW REFILL 5
+|06D2A6| dw 0 ; ARROW REFILL 10
+|06D2A8| dw 2 ; FAIRY
+|06D2AA| dw 0 ; SMALL KEY
+|06D2AC| dw 0 ; BIG KEY
+|06D2AE| dw 2 ; STOLEN SHIELD
+|06D2B0| dw 0
+|06D2B2| dw 0
+|06D2B4| dw 0
 
 ;===================================================================================================
 
@@ -15947,25 +15975,68 @@ SpriteDraw_Absorbable:
 ;===================================================================================================
 
 .numbered_offset_y
-|06D2BA| dw   0,   0,   8,   0
-|06D2C2| dw   0,   8,   0,   0
-|06D2CA| dw   8,   0,   8,   8
-|06D2D2| dw   0,   8,   8,   0
-|06D2DA| dw   8,   8
+|06D2BA| dw 0 ; HEART
+|06D2BC| dw 0 ; GREEN RUPEE
+|06D2BE| dw 8 ; BLUE RUPEE
+|06D2C0| dw 0 ; RED RUPEE
+|06D2C2| dw 0 ; BOMB REFILL 1
+|06D2C4| dw 8 ; BOMB REFILL 4
+|06D2C6| dw 0 ; BOMB REFILL 8
+|06D2C8| dw 0 ; SMALL MAGIC DECANTER
+|06D2CA| dw 8 ; LARGE MAGIC DECANTER
+|06D2CC| dw 0 ; ARROW REFILL 5
+|06D2CE| dw 8 ; ARROW REFILL 10
+|06D2D0| dw 8 ; FAIRY
+|06D2D2| dw 0 ; SMALL KEY
+|06D2D4| dw 8 ; BIG KEY
+|06D2D6| dw 8 ; STOLEN SHIELD
+|06D2D8| dw 0
+|06D2DA| dw 8
+|06D2DC| dw 8
 
 ;---------------------------------------------------------------------------------------------------
 
 .number_char
-|06D2DE| db $6E, $6E, $68, $6E, $6E, $78, $6E, $6E
-|06D2E6| db $79, $63, $73, $69, $63, $73, $6A, $63
-|06D2EE| db $73, $73
+|06D2DE| db $6E ; HEART
+|06D2DF| db $6E ; GREEN RUPEE
+|06D2E0| db $68 ; BLUE RUPEE
+|06D2E1| db $6E ; RED RUPEE
+|06D2E2| db $6E ; BOMB REFILL 1
+|06D2E3| db $78 ; BOMB REFILL 4
+|06D2E4| db $6E ; BOMB REFILL 8
+|06D2E5| db $6E ; SMALL MAGIC DECANTER
+|06D2E6| db $79 ; LARGE MAGIC DECANTER
+|06D2E7| db $63 ; ARROW REFILL 5
+|06D2E8| db $73 ; ARROW REFILL 10
+|06D2E9| db $69 ; FAIRY
+|06D2EA| db $63 ; SMALL KEY
+|06D2EB| db $73 ; BIG KEY
+|06D2EC| db $6A ; STOLEN SHIELD
+|06D2ED| db $63
+|06D2EE| db $73
+|06D2EF| db $73
 
 ;---------------------------------------------------------------------------------------------------
 
 .number_prop
-|06D2F0| db $02, $02, $00, $02, $02, $00, $02, $02
-|06D2F8| db $00, $00, $00, $00, $00, $00, $00, $00
-|06D300| db $00, $00
+|06D2F0| db $02 ; HEART
+|06D2F1| db $02 ; GREEN RUPEE
+|06D2F2| db $00 ; BLUE RUPEE
+|06D2F3| db $02 ; RED RUPEE
+|06D2F4| db $02 ; BOMB REFILL 1
+|06D2F5| db $00 ; BOMB REFILL 4
+|06D2F6| db $02 ; BOMB REFILL 8
+|06D2F7| db $02 ; SMALL MAGIC DECANTER
+|06D2F8| db $00 ; LARGE MAGIC DECANTER
+|06D2F9| db $00 ; ARROW REFILL 5
+|06D2FA| db $00 ; ARROW REFILL 10
+|06D2FB| db $00 ; FAIRY
+|06D2FC| db $00 ; SMALL KEY
+|06D2FD| db $00 ; BIG KEY
+|06D2FE| db $00 ; STOLEN SHIELD
+|06D2FF| db $00
+|06D300| db $00
+|06D301| db $00
 
 ;---------------------------------------------------------------------------------------------------
 
@@ -16092,7 +16163,7 @@ Sprite_08_Octorok:
 |06D37F| LDY.w $0DE0,X ; save direction
 |06D382| PHY
 
-|06D383| LDA.w $0E00,X ; this timer only appears used by the 4 way shooters
+|06D383| LDA.w $0E00,X ; only used by the 4 way shooters
 |06D386| BEQ .not_spinning
 
 |06D388| LDA.w .direction,Y
@@ -16169,6 +16240,7 @@ Sprite_08_Octorok:
 |06D3F8| STA.w $0D40,X
 
 |06D3FB| JSR CheckSpriteTileCollision
+
 |06D3FE| LDA.w $0E70,X ; turn around on collision
 |06D401| BEQ .no_collision
 
@@ -16521,7 +16593,7 @@ SpriteDraw_Octorok:
 
 Sprite_0C_OctorokStone:
 |06D5C1| LDA.w $0DD0,X
-|06D5C4| CMP.b #$06
+|06D5C4| CMP.b #$06 ; SPRITE STATE 06
 |06D5C6| BNE OctorokStone_Active
 
 ;===================================================================================================
@@ -16719,7 +16791,7 @@ Sprite_0F_Octoballoon:
 |06D6DF| DEY
 |06D6E0| BPL .next_sprite
 
-|06D6E2| LDA.b #$06
+|06D6E2| LDA.b #$06 ; SPRITE STATE 06
 |06D6E4| STA.w $0DD0,X
 
 |06D6E7| JMP.w OctoballoonEXPLOSIONTIME
@@ -16831,7 +16903,7 @@ Octoballoon_DrawAndBabies:
 |06D78C| STZ.b $0A
 
 |06D78E| LDA.w $0DD0,X
-|06D791| CMP.b #$06
+|06D791| CMP.b #$06 ; SPRITE STATE 06
 |06D793| BNE .not_dying
 
 |06D795| LDA.w $0DF0,X
@@ -17329,7 +17401,7 @@ InvertSpeedY:
 
 CheckIfActive_bank06:
 |06D9F4| LDA.w $0DD0,X
-|06D9F7| CMP.b #$09
+|06D9F7| CMP.b #$09 ; SPRITE STATE 09
 |06D9F9| BNE .inactive
 
 ;---------------------------------------------------------------------------------------------------
@@ -17357,10 +17429,10 @@ CheckIfActive_bank06:
 ;===================================================================================================
 ; This table converts a sprite's ID to a class
 ; Add the values in $0E20,X and $0DC0,X to get a class
-; use that class to index SpriteDraw_ClassToChar ($06:DB0C)
+; use that class to index SpriteDraw_IDtoClass ($06:DB0C)
 ; TODO verify all
 ;===================================================================================================
-SpriteDraw_IDtoClass:
+SpriteDraw_ClassToChar:
 
 ; 0x00 - TODO octorok?
 |06DA11| db $A0, $A2, $A0, $A2
@@ -17381,10 +17453,10 @@ SpriteDraw_IDtoClass:
 ; 0x0E - Kodongo fire
 |06DA1F| db $8C
 
-; 0x0F - Red guard/Elder
+; 0x0F - Red guard / Elder
 |06DA20| db $20, $22
 
-; 0x11 - Hoarder
+; 0x11 - Bush hoarder
 |06DA22| db $C0, $C2
 
 ; 0x13 - Poe
@@ -17462,7 +17534,7 @@ SpriteDraw_IDtoClass:
 ; 0x40 - Popo
 |06DA51| db $40, $42
 
-; 0x42 - Hoarder/Spike block
+; 0x42 - Rock hoarder / Spike block
 |06DA53| db $E6, $E8
 
 ; 0x44 - Cannonball
@@ -17471,7 +17543,7 @@ SpriteDraw_IDtoClass:
 ; 0x46 - Walking Zora
 |06DA57| db $C8
 
-; 0x47 - Zora/fireball
+; 0x47 - Zora / fireball
 |06DA58| db $8D
 
 ; 0x48 - Lost woods bird
@@ -17521,7 +17593,7 @@ SpriteDraw_IDtoClass:
 |06DA7F| db $A0, $AA, $A4, $A6
 |06DA83| db $AC, $A2, $A8
 
-; 0x75 - Arrghi/Wizzrobe
+; 0x75 - Arrghi / Wizzrobe
 |06DA86| db $A6, $88, $86
 
 ; 0x78 - Terror pin
@@ -17615,7 +17687,7 @@ SpriteDraw_IDtoClass:
 ; 0xDA - Whirlpool
 |06DAEB| db $EE
 
-; 0xDB - Bully/Victim
+; 0xDB - Bully / Victim
 |06DAEC| db $C0, $C2, $BF
 
 ; 0xDE - Chain chomp
@@ -17652,251 +17724,251 @@ SpriteDraw_IDtoClass:
 
 ;===================================================================================================
 
-SpriteDraw_ClassToChar:
-|06DB0C| db $C8 ; RAVEN
-|06DB0D| db $00 ; VULTURE
-|06DB0E| db $6B ; STALFOS HEAD
-|06DB0F| db $00 ; NULL
-|06DB10| db $00 ; CORRECT PULL SWITCH
-|06DB11| db $00 ; UNUSED CORRECT PULL SWITCH
-|06DB12| db $00 ; WRONG PULL SWITCH
-|06DB13| db $00 ; UNUSED WRONG PULL SWITCH
-|06DB14| db $00 ; OCTOROK
-|06DB15| db $CB ; MOLDORM
-|06DB16| db $00 ; OCTOROK 4WAY
-|06DB17| db $08 ; CUCCO
-|06DB18| db $0A ; OCTOROK STONE
-|06DB19| db $0B ; BUZZBLOB
-|06DB1A| db $00 ; SNAPDRAGON
-|06DB1B| db $00 ; OCTOBALLOON
-|06DB1C| db $0D ; OCTOBALLOON BABY
-|06DB1D| db $00 ; HINOX
-|06DB1E| db $00 ; MOBLIN
-|06DB1F| db $56 ; MINI HELMASAUR
-|06DB20| db $00 ; THIEVES TOWN GRATE
-|06DB21| db $00 ; ANTIFAIRY
-|06DB22| db $0F ; SAHASRAHLA / AGINAH
-|06DB23| db $11 ; HOARDER
-|06DB24| db $00 ; MINI MOLDORM
-|06DB25| db $13 ; POE
-|06DB26| db $00 ; SMITHY
-|06DB27| db $00 ; ARROW
-|06DB28| db $00 ; STATUE
-|06DB29| db $00 ; FLUTE QUEST
-|06DB2A| db $14 ; CRYSTAL SWITCH
-|06DB2B| db $00 ; SICK KID
-|06DB2C| db $15 ; SLUGGULA
-|06DB2D| db $1B ; WATER SWITCH
-|06DB2E| db $00 ; ROPA
-|06DB2F| db $2A ; RED BARI
-|06DB30| db $2A ; BLUE BARI
-|06DB31| db $F8 ; TALKING TREE
-|06DB32| db $00 ; HARDHAT BEETLE
-|06DB33| db $B6 ; DEADROCK
-|06DB34| db $00 ; DARK WORLD HINT NPC
-|06DB35| db $00 ; ADULT
-|06DB36| db $00 ; SWEEPING LADY
-|06DB37| db $AA ; HOBO
-|06DB38| db $00 ; LUMBERJACKS
-|06DB39| db $00 ; TELEPATHIC TILE
-|06DB3A| db $1C ; FLUTE KID
-|06DB3B| db $00 ; RACE GAME LADY
-|06DB3C| db $00 ; RACE GAME GUY
-|06DB3D| db $00 ; FORTUNE TELLER
-|06DB3E| db $00 ; ARGUE BROS
-|06DB3F| db $00 ; RUPEE PULL
-|06DB40| db $00 ; YOUNG SNITCH
-|06DB41| db $00 ; INNKEEPER
-|06DB42| db $00 ; WITCH
-|06DB43| db $F3 ; WATERFALL
-|06DB44| db $F3 ; EYE STATUE
-|06DB45| db $00 ; LOCKSMITH
-|06DB46| db $BB ; MAGIC BAT
-|06DB47| db $27 ; BONK ITEM
-|06DB48| db $00 ; KID IN KAK
-|06DB49| db $00 ; OLD SNITCH
-|06DB4A| db $42 ; HOARDER
-|06DB4B| db $00 ; TUTORIAL GUARD
-|06DB4C| db $00 ; LIGHTNING GATE
-|06DB4D| db $00 ; BLUE GUARD
-|06DB4E| db $00 ; GREEN GUARD
-|06DB4F| db $00 ; RED SPEAR GUARD
-|06DB50| db $00 ; BLUESAIN BOLT
-|06DB51| db $00 ; USAIN BOLT
-|06DB52| db $00 ; BLUE ARCHER
-|06DB53| db $00 ; GREEN BUSH GUARD
-|06DB54| db $00 ; RED JAVELIN GUARD
-|06DB55| db $0F ; RED BUSH GUARD
-|06DB56| db $3F ; BOMB GUARD
-|06DB57| db $00 ; GREEN KNIFE GUARD
-|06DB58| db $00 ; GELDMAN
-|06DB59| db $00 ; TOPPO
-|06DB5A| db $40 ; POPO
-|06DB5B| db $40 ; POPO
-|06DB5C| db $44 ; CANNONBALL
-|06DB5D| db $00 ; ARMOS STATUE
-|06DB5E| db $00 ; KING ZORA
-|06DB5F| db $00 ; ARMOS KNIGHT
-|06DB60| db $00 ; LANMOLAS
-|06DB61| db $47 ; ZORA / FIREBALL
-|06DB62| db $46 ; WALKING ZORA
-|06DB63| db $00 ; DESERT STATUE
-|06DB64| db $00 ; CRAB
-|06DB65| db $48 ; LOST WOODS BIRD
-|06DB66| db $4A ; LOST WOODS SQUIRREL
-|06DB67| db $65 ; SPARK
-|06DB68| db $65 ; SPARK
-|06DB69| db $00 ; ROLLER VERTICAL DOWN FIRST
-|06DB6A| db $00 ; ROLLER VERTICAL UP FIRST
-|06DB6B| db $00 ; ROLLER HORIZONTAL RIGHT FIRST
-|06DB6C| db $00 ; ROLLER HORIZONTAL LEFT FIRST
-|06DB6D| db $00 ; BEAMOS
-|06DB6E| db $8F ; MASTERSWORD
-|06DB6F| db $00 ; DEBIRANDO PIT
-|06DB70| db $00 ; DEBIRANDO
-|06DB71| db $4C ; ARCHERY GUY
-|06DB72| db $4E ; WALL CANNON VERTICAL LEFT
-|06DB73| db $4E ; WALL CANNON VERTICAL RIGHT
-|06DB74| db $4E ; WALL CANNON HORIZONTAL TOP
-|06DB75| db $4E ; WALL CANNON HORIZONTAL BOTTOM
-|06DB76| db $00 ; BALL N CHAIN
-|06DB77| db $30 ; CANNONBALL / CANNON TROOPER
-|06DB78| db $24 ; MIRROR PORTAL
-|06DB79| db $32 ; RAT / CRICKET
-|06DB7A| db $38 ; SNAKE
-|06DB7B| db $3C ; KEESE
-|06DB7C| db $81 ; KING HELMASAUR FIREBALL
-|06DB7D| db $00 ; LEEVER
-|06DB7E| db $52 ; FAIRY POND TRIGGER
-|06DB7F| db $00 ; UNCLE / PRIEST / MANTLE
-|06DB80| db $00 ; RUNNING BOY
-|06DB81| db $00 ; BOTTLE MERCHANT
-|06DB82| db $00 ; ZELDA
-|06DB83| db $00 ; ANTIFAIRY
-|06DB84| db $00 ; SAHASRAHLAS WIFE
-|06DB85| db $5C ; BEE
-|06DB86| db $00 ; AGAHNIM
-|06DB87| db $62 ; AGAHNIMS BALLS
-|06DB88| db $5E ; GREEN STALFOS
-|06DB89| db $00 ; BIG SPIKE
-|06DB8A| db $00 ; FIREBAR CLOCKWISE
-|06DB8B| db $00 ; FIREBAR COUNTERCLOCKWISE
-|06DB8C| db $65 ; FIRESNAKE
-|06DB8D| db $66 ; HOVER
-|06DB8E| db $00 ; ANTIFAIRY CIRCLE
-|06DB8F| db $00 ; GREEN EYEGORE / GREEN MIMIC
-|06DB90| db $00 ; RED EYEGORE / RED MIMIC
-|06DB91| db $00 ; YELLOW STALFOS
-|06DB92| db $6E ; KODONGO
-|06DB93| db $0E ; KODONGO FIRE
-|06DB94| db $00 ; MOTHULA
-|06DB95| db $3B ; MOTHULA BEAM
-|06DB96| db $42 ; SPIKE BLOCK
-|06DB97| db $00 ; GIBDO
-|06DB98| db $00 ; ARRGHUS
-|06DB99| db $75 ; ARRGHI
-|06DB9A| db $78 ; TERRORPIN
-|06DB9B| db $7B ; BLOB
-|06DB9C| db $00 ; WALLMASTER
-|06DB9D| db $00 ; STALFOS KNIGHT
-|06DB9E| db $CF ; KING HELMASAUR
-|06DB9F| db $00 ; BUMPER
-|06DBA0| db $84 ; PIROGUSU
-|06DBA1| db $8D ; LASER EYE LEFT
-|06DBA2| db $8D ; LASER EYE RIGHT
-|06DBA3| db $8D ; LASER EYE TOP
-|06DBA4| db $8D ; LASER EYE BOTTOM
-|06DBA5| db $00 ; PENGATOR
-|06DBA6| db $94 ; KYAMERON
-|06DBA7| db $75 ; WIZZROBE
-|06DBA8| db $A0 ; ZORO
-|06DBA9| db $00 ; BABASU
-|06DBAA| db $00 ; HAUNTED GROVE OSTRICH
-|06DBAB| db $A2 ; HAUNTED GROVE RABBIT
-|06DBAC| db $A6 ; HAUNTED GROVE BIRD
-|06DBAD| db $00 ; FREEZOR
-|06DBAE| db $00 ; KHOLDSTARE
-|06DBAF| db $00 ; KHOLDSTARE SHELL
-|06DBB0| db $B1 ; FALLING ICE
-|06DBB1| db $00 ; BLUE ZAZAK
-|06DBB2| db $B5 ; RED ZAZAK
-|06DBB3| db $00 ; STALFOS
-|06DBB4| db $BD ; GREEN ZIRRO
-|06DBB5| db $00 ; BLUE ZIRRO
-|06DBB6| db $00 ; PIKIT
-|06DBB7| db $00 ; CRYSTAL MAIDEN
-|06DBB8| db $69 ; APPLE
-|06DBB9| db $00 ; OLD MAN
-|06DBBA| db $00 ; PIPE DOWN
-|06DBBB| db $00 ; PIPE UP
-|06DBBC| db $00 ; PIPE RIGHT
-|06DBBD| db $00 ; PIPE LEFT
-|06DBBE| db $5C ; GOOD BEE
-|06DBBF| db $00 ; PEDESTAL PLAQUE
-|06DBC0| db $D6 ; PURPLE CHEST
-|06DBC1| db $E6 ; BOMB SHOP GUY
-|06DBC2| db $00 ; KIKI
-|06DBC3| db $00 ; BLIND MAIDEN
-|06DBC4| db $00 ; DIALOGUE TESTER
-|06DBC5| db $DB ; BULLY / PINK BALL
-|06DBC6| db $DA ; WHIRLPOOL
-|06DBC7| db $E9 ; SHOPKEEPER / CHEST GAME GUY
-|06DBC8| db $00 ; DRUNKARD
-|06DBC9| db $00 ; VITREOUS
-|06DBCA| db $BE ; VITREOUS SMALL EYE
-|06DBCB| db $C0 ; LIGHTNING
-|06DBCC| db $6A ; CATFISH
-|06DBCD| db $00 ; CUTSCENE AGAHNIM
-|06DBCE| db $F9 ; BOULDER
-|06DBCF| db $D7 ; GIBO
-|06DBD0| db $00 ; THIEF
-|06DBD1| db $00 ; MEDUSA
-|06DBD2| db $00 ; YOMO MEDUSA
-|06DBD3| db $D8 ; POKEY
-|06DBD4| db $00 ; BIG FAIRY
-|06DBD5| db $00 ; TEKTITE / FIREBAT
-|06DBD6| db $DE ; CHAIN CHOMP
-|06DBD7| db $E3 ; TRINEXX ROCK HEAD
-|06DBD8| db $00 ; TRINEXX FIRE HEAD
-|06DBD9| db $00 ; TRINEXX ICE HEAD
-|06DBDA| db $00 ; BLIND
-|06DBDB| db $EB ; SWAMOLA
-|06DBDC| db $00 ; LYNEL
-|06DBDD| db $00 ; BUNNYBEAM / SMOKE
-|06DBDE| db $00 ; FLOPPING FISH
-|06DBDF| db $00 ; STAL
-|06DBE0| db $00 ; LANDMINE
-|06DBE1| db $00 ; DIGGING GAME GUY
-|06DBE2| db $F4 ; GANON
-|06DBE3| db $F4 ; GANON
-|06DBE4| db $1D ; HEART
-|06DBE5| db $1F ; GREEN RUPEE
-|06DBE6| db $1F ; BLUE RUPEE
-|06DBE7| db $1F ; RED RUPEE
-|06DBE8| db $20 ; BOMB REFILL 1
-|06DBE9| db $20 ; BOMB REFILL 4
-|06DBEA| db $20 ; BOMB REFILL 8
-|06DBEB| db $21 ; SMALL MAGIC DECANTER
-|06DBEC| db $22 ; LARGE MAGIC DECANTER
-|06DBED| db $23 ; ARROW REFILL 5
-|06DBEE| db $23 ; ARROW REFILL 10
-|06DBEF| db $25 ; FAIRY
-|06DBF0| db $28 ; SMALL KEY
-|06DBF1| db $6A ; BIG KEY
-|06DBF2| db $F6 ; STOLEN SHIELD
-|06DBF3| db $29 ; MUSHROOM
-|06DBF4| db $00 ; FAKE MASTER SWORD
-|06DBF5| db $00 ; MAGIC SHOP ASSISTANT
-|06DBF6| db $CD ; HEART CONTAINER
-|06DBF7| db $CE ; HEART PIECE
+SpriteDraw_IDtoClass:
+|06DB0C| db $C8 ; 0x00 - RAVEN
+|06DB0D| db $00 ; 0x01 - VULTURE
+|06DB0E| db $6B ; 0x02 - STALFOS HEAD
+|06DB0F| db $00 ; 0x03 - NULL
+|06DB10| db $00 ; 0x04 - CORRECT PULL SWITCH
+|06DB11| db $00 ; 0x05 - UNUSED CORRECT PULL SWITCH
+|06DB12| db $00 ; 0x06 - WRONG PULL SWITCH
+|06DB13| db $00 ; 0x07 - UNUSED WRONG PULL SWITCH
+|06DB14| db $00 ; 0x08 - OCTOROK
+|06DB15| db $CB ; 0x09 - MOLDORM
+|06DB16| db $00 ; 0x0A - OCTOROK 4WAY
+|06DB17| db $08 ; 0x0B - CUCCO
+|06DB18| db $0A ; 0x0C - OCTOROK STONE
+|06DB19| db $0B ; 0x0D - BUZZBLOB
+|06DB1A| db $00 ; 0x0E - SNAPDRAGON
+|06DB1B| db $00 ; 0x0F - OCTOBALLOON
+|06DB1C| db $0D ; 0x10 - OCTOBALLOON BABY
+|06DB1D| db $00 ; 0x11 - HINOX
+|06DB1E| db $00 ; 0x12 - MOBLIN
+|06DB1F| db $56 ; 0x13 - MINI HELMASAUR
+|06DB20| db $00 ; 0x14 - THIEVES TOWN GRATE
+|06DB21| db $00 ; 0x15 - ANTIFAIRY
+|06DB22| db $0F ; 0x16 - SAHASRAHLA / AGINAH
+|06DB23| db $11 ; 0x17 - BUSH HOARDER
+|06DB24| db $00 ; 0x18 - MINI MOLDORM
+|06DB25| db $13 ; 0x19 - POE
+|06DB26| db $00 ; 0x1A - SMITHY
+|06DB27| db $00 ; 0x1B - ARROW
+|06DB28| db $00 ; 0x1C - STATUE
+|06DB29| db $00 ; 0x1D - FLUTE QUEST
+|06DB2A| db $14 ; 0x1E - CRYSTAL SWITCH
+|06DB2B| db $00 ; 0x1F - SICK KID
+|06DB2C| db $15 ; 0x20 - SLUGGULA
+|06DB2D| db $1B ; 0x21 - WATER SWITCH
+|06DB2E| db $00 ; 0x22 - ROPA
+|06DB2F| db $2A ; 0x23 - RED BARI
+|06DB30| db $2A ; 0x24 - BLUE BARI
+|06DB31| db $F8 ; 0x25 - TALKING TREE
+|06DB32| db $00 ; 0x26 - HARDHAT BEETLE
+|06DB33| db $B6 ; 0x27 - DEADROCK
+|06DB34| db $00 ; 0x28 - STORYTELLER
+|06DB35| db $00 ; 0x29 - ADULT
+|06DB36| db $00 ; 0x2A - SWEEPING LADY
+|06DB37| db $AA ; 0x2B - HOBO
+|06DB38| db $00 ; 0x2C - LUMBERJACKS
+|06DB39| db $00 ; 0x2D - TELEPATHIC TILE
+|06DB3A| db $1C ; 0x2E - FLUTE KID
+|06DB3B| db $00 ; 0x2F - RACE GAME LADY
+|06DB3C| db $00 ; 0x30 - RACE GAME GUY
+|06DB3D| db $00 ; 0x31 - FORTUNE TELLER
+|06DB3E| db $00 ; 0x32 - ARGUING BROTHERS
+|06DB3F| db $00 ; 0x33 - RUPEE PULL
+|06DB40| db $00 ; 0x34 - YOUNG SNITCH
+|06DB41| db $00 ; 0x35 - INNKEEPER
+|06DB42| db $00 ; 0x36 - WITCH
+|06DB43| db $F3 ; 0x37 - WATERFALL
+|06DB44| db $F3 ; 0x38 - EYE STATUE
+|06DB45| db $00 ; 0x39 - LOCKSMITH
+|06DB46| db $BB ; 0x3A - MAGIC BAT
+|06DB47| db $27 ; 0x3B - BONK ITEM
+|06DB48| db $00 ; 0x3C - KID IN KAK
+|06DB49| db $00 ; 0x3D - OLD SNITCH
+|06DB4A| db $42 ; 0x3E - ROCK HOARDER
+|06DB4B| db $00 ; 0x3F - TUTORIAL GUARD
+|06DB4C| db $00 ; 0x40 - LIGHTNING GATE
+|06DB4D| db $00 ; 0x41 - BLUE GUARD
+|06DB4E| db $00 ; 0x42 - GREEN GUARD
+|06DB4F| db $00 ; 0x43 - RED SPEAR GUARD
+|06DB50| db $00 ; 0x44 - BLUESAIN BOLT
+|06DB51| db $00 ; 0x45 - USAIN BOLT
+|06DB52| db $00 ; 0x46 - BLUE ARCHER
+|06DB53| db $00 ; 0x47 - GREEN BUSH GUARD
+|06DB54| db $00 ; 0x48 - RED JAVELIN GUARD
+|06DB55| db $0F ; 0x49 - RED BUSH GUARD
+|06DB56| db $3F ; 0x4A - BOMB GUARD
+|06DB57| db $00 ; 0x4B - GREEN KNIFE GUARD
+|06DB58| db $00 ; 0x4C - GELDMAN
+|06DB59| db $00 ; 0x4D - TOPPO
+|06DB5A| db $40 ; 0x4E - POPO
+|06DB5B| db $40 ; 0x4F - POPO
+|06DB5C| db $44 ; 0x50 - CANNONBALL
+|06DB5D| db $00 ; 0x51 - ARMOS STATUE
+|06DB5E| db $00 ; 0x52 - KING ZORA
+|06DB5F| db $00 ; 0x53 - ARMOS KNIGHT
+|06DB60| db $00 ; 0x54 - LANMOLAS
+|06DB61| db $47 ; 0x55 - ZORA / FIREBALL
+|06DB62| db $46 ; 0x56 - WALKING ZORA
+|06DB63| db $00 ; 0x57 - DESERT STATUE
+|06DB64| db $00 ; 0x58 - CRAB
+|06DB65| db $48 ; 0x59 - LOST WOODS BIRD
+|06DB66| db $4A ; 0x5A - LOST WOODS SQUIRREL
+|06DB67| db $65 ; 0x5B - SPARK CLOCKWISE
+|06DB68| db $65 ; 0x5C - SPARK COUNTERCLOCKWISE
+|06DB69| db $00 ; 0x5D - ROLLER VERTICAL DOWN FIRST
+|06DB6A| db $00 ; 0x5E - ROLLER VERTICAL UP FIRST
+|06DB6B| db $00 ; 0x5F - ROLLER HORIZONTAL RIGHT FIRST
+|06DB6C| db $00 ; 0x60 - ROLLER HORIZONTAL LEFT FIRST
+|06DB6D| db $00 ; 0x61 - BEAMOS
+|06DB6E| db $8F ; 0x62 - MASTERSWORD
+|06DB6F| db $00 ; 0x63 - DEBIRANDO PIT
+|06DB70| db $00 ; 0x64 - DEBIRANDO
+|06DB71| db $4C ; 0x65 - ARCHERY GUY
+|06DB72| db $4E ; 0x66 - WALL CANNON VERTICAL LEFT
+|06DB73| db $4E ; 0x67 - WALL CANNON VERTICAL RIGHT
+|06DB74| db $4E ; 0x68 - WALL CANNON HORIZONTAL TOP
+|06DB75| db $4E ; 0x69 - WALL CANNON HORIZONTAL BOTTOM
+|06DB76| db $00 ; 0x6A - BALL N CHAIN
+|06DB77| db $30 ; 0x6B - CANNONBALL / CANNON TROOPER
+|06DB78| db $24 ; 0x6C - MIRROR PORTAL
+|06DB79| db $32 ; 0x6D - RAT / CRICKET
+|06DB7A| db $38 ; 0x6E - SNAKE
+|06DB7B| db $3C ; 0x6F - KEESE
+|06DB7C| db $81 ; 0x70 - HELMASAUR KING FIREBALL
+|06DB7D| db $00 ; 0x71 - LEEVER
+|06DB7E| db $52 ; 0x72 - FAIRY POND TRIGGER
+|06DB7F| db $00 ; 0x73 - UNCLE / PRIEST / MANTLE
+|06DB80| db $00 ; 0x74 - RUNNING MAN
+|06DB81| db $00 ; 0x75 - BOTTLE MERCHANT
+|06DB82| db $00 ; 0x76 - ZELDA
+|06DB83| db $00 ; 0x77 - ANTIFAIRY
+|06DB84| db $00 ; 0x78 - SAHASRAHLAS WIFE
+|06DB85| db $5C ; 0x79 - BEE
+|06DB86| db $00 ; 0x7A - AGAHNIM
+|06DB87| db $62 ; 0x7B - AGAHNIMS BALLS
+|06DB88| db $5E ; 0x7C - GREEN STALFOS
+|06DB89| db $00 ; 0x7D - BIG SPIKE
+|06DB8A| db $00 ; 0x7E - FIREBAR CLOCKWISE
+|06DB8B| db $00 ; 0x7F - FIREBAR COUNTERCLOCKWISE
+|06DB8C| db $65 ; 0x80 - FIRESNAKE
+|06DB8D| db $66 ; 0x81 - HOVER
+|06DB8E| db $00 ; 0x82 - ANTIFAIRY CIRCLE
+|06DB8F| db $00 ; 0x83 - GREEN EYEGORE / GREEN MIMIC
+|06DB90| db $00 ; 0x84 - RED EYEGORE / RED MIMIC
+|06DB91| db $00 ; 0x85 - YELLOW STALFOS
+|06DB92| db $6E ; 0x86 - KODONGO
+|06DB93| db $0E ; 0x87 - KODONGO FIRE
+|06DB94| db $00 ; 0x88 - MOTHULA
+|06DB95| db $3B ; 0x89 - MOTHULA BEAM
+|06DB96| db $42 ; 0x8A - SPIKE BLOCK
+|06DB97| db $00 ; 0x8B - GIBDO
+|06DB98| db $00 ; 0x8C - ARRGHUS
+|06DB99| db $75 ; 0x8D - ARRGHI
+|06DB9A| db $78 ; 0x8E - TERRORPIN
+|06DB9B| db $7B ; 0x8F - BLOB
+|06DB9C| db $00 ; 0x90 - WALLMASTER
+|06DB9D| db $00 ; 0x91 - STALFOS KNIGHT
+|06DB9E| db $CF ; 0x92 - HELMASAUR KING
+|06DB9F| db $00 ; 0x93 - BUMPER
+|06DBA0| db $84 ; 0x94 - PIROGUSU
+|06DBA1| db $8D ; 0x95 - LASER EYE LEFT
+|06DBA2| db $8D ; 0x96 - LASER EYE RIGHT
+|06DBA3| db $8D ; 0x97 - LASER EYE TOP
+|06DBA4| db $8D ; 0x98 - LASER EYE BOTTOM
+|06DBA5| db $00 ; 0x99 - PENGATOR
+|06DBA6| db $94 ; 0x9A - KYAMERON
+|06DBA7| db $75 ; 0x9B - WIZZROBE
+|06DBA8| db $A0 ; 0x9C - ZORO
+|06DBA9| db $00 ; 0x9D - BABASU
+|06DBAA| db $00 ; 0x9E - HAUNTED GROVE OSTRICH
+|06DBAB| db $A2 ; 0x9F - HAUNTED GROVE RABBIT
+|06DBAC| db $A6 ; 0xA0 - HAUNTED GROVE BIRD
+|06DBAD| db $00 ; 0xA1 - FREEZOR
+|06DBAE| db $00 ; 0xA2 - KHOLDSTARE
+|06DBAF| db $00 ; 0xA3 - KHOLDSTARE SHELL
+|06DBB0| db $B1 ; 0xA4 - FALLING ICE
+|06DBB1| db $00 ; 0xA5 - BLUE ZAZAK
+|06DBB2| db $B5 ; 0xA6 - RED ZAZAK
+|06DBB3| db $00 ; 0xA7 - STALFOS
+|06DBB4| db $BD ; 0xA8 - GREEN ZIRRO
+|06DBB5| db $00 ; 0xA9 - BLUE ZIRRO
+|06DBB6| db $00 ; 0xAA - PIKIT
+|06DBB7| db $00 ; 0xAB - CRYSTAL MAIDEN
+|06DBB8| db $69 ; 0xAC - APPLE
+|06DBB9| db $00 ; 0xAD - OLD MAN
+|06DBBA| db $00 ; 0xAE - PIPE DOWN
+|06DBBB| db $00 ; 0xAF - PIPE UP
+|06DBBC| db $00 ; 0xB0 - PIPE RIGHT
+|06DBBD| db $00 ; 0xB1 - PIPE LEFT
+|06DBBE| db $5C ; 0xB2 - GOOD BEE
+|06DBBF| db $00 ; 0xB3 - PEDESTAL PLAQUE
+|06DBC0| db $D6 ; 0xB4 - PURPLE CHEST
+|06DBC1| db $E6 ; 0xB5 - BOMB SHOP GUY
+|06DBC2| db $00 ; 0xB6 - KIKI
+|06DBC3| db $00 ; 0xB7 - BLIND MAIDEN
+|06DBC4| db $00 ; 0xB8 - DIALOGUE TESTER
+|06DBC5| db $DB ; 0xB9 - BULLY / PINK BALL
+|06DBC6| db $DA ; 0xBA - WHIRLPOOL
+|06DBC7| db $E9 ; 0xBB - SHOPKEEPER / CHEST GAME GUY
+|06DBC8| db $00 ; 0xBC - DRUNKARD
+|06DBC9| db $00 ; 0xBD - VITREOUS
+|06DBCA| db $BE ; 0xBE - VITREOUS SMALL EYE
+|06DBCB| db $C0 ; 0xBF - LIGHTNING
+|06DBCC| db $6A ; 0xC0 - CATFISH
+|06DBCD| db $00 ; 0xC1 - CUTSCENE AGAHNIM
+|06DBCE| db $F9 ; 0xC2 - BOULDER
+|06DBCF| db $D7 ; 0xC3 - GIBO
+|06DBD0| db $00 ; 0xC4 - THIEF
+|06DBD1| db $00 ; 0xC5 - MEDUSA
+|06DBD2| db $00 ; 0xC6 - YOMO MEDUSA
+|06DBD3| db $D8 ; 0xC7 - POKEY
+|06DBD4| db $00 ; 0xC8 - BIG FAIRY
+|06DBD5| db $00 ; 0xC9 - TEKTITE / FIREBAT
+|06DBD6| db $DE ; 0xCA - CHAIN CHOMP
+|06DBD7| db $E3 ; 0xCB - TRINEXX ROCK HEAD
+|06DBD8| db $00 ; 0xCC - TRINEXX FIRE HEAD
+|06DBD9| db $00 ; 0xCD - TRINEXX ICE HEAD
+|06DBDA| db $00 ; 0xCE - BLIND
+|06DBDB| db $EB ; 0xCF - SWAMOLA
+|06DBDC| db $00 ; 0xD0 - LYNEL
+|06DBDD| db $00 ; 0xD1 - BUNNYBEAM / SMOKE
+|06DBDE| db $00 ; 0xD2 - FLOPPING FISH
+|06DBDF| db $00 ; 0xD3 - STAL
+|06DBE0| db $00 ; 0xD4 - LANDMINE
+|06DBE1| db $00 ; 0xD5 - DIGGING GAME GUY
+|06DBE2| db $F4 ; 0xD6 - GANON
+|06DBE3| db $F4 ; 0xD7 - GANON
+|06DBE4| db $1D ; 0xD8 - HEART
+|06DBE5| db $1F ; 0xD9 - GREEN RUPEE
+|06DBE6| db $1F ; 0xDA - BLUE RUPEE
+|06DBE7| db $1F ; 0xDB - RED RUPEE
+|06DBE8| db $20 ; 0xDC - BOMB REFILL 1
+|06DBE9| db $20 ; 0xDD - BOMB REFILL 4
+|06DBEA| db $20 ; 0xDE - BOMB REFILL 8
+|06DBEB| db $21 ; 0xDF - SMALL MAGIC DECANTER
+|06DBEC| db $22 ; 0xE0 - LARGE MAGIC DECANTER
+|06DBED| db $23 ; 0xE1 - ARROW REFILL 5
+|06DBEE| db $23 ; 0xE2 - ARROW REFILL 10
+|06DBEF| db $25 ; 0xE3 - FAIRY
+|06DBF0| db $28 ; 0xE4 - SMALL KEY
+|06DBF1| db $6A ; 0xE5 - BIG KEY
+|06DBF2| db $F6 ; 0xE6 - STOLEN SHIELD
+|06DBF3| db $29 ; 0xE7 - MUSHROOM
+|06DBF4| db $00 ; 0xE8 - FAKE MASTER SWORD
+|06DBF5| db $00 ; 0xE9 - MAGIC SHOP ASSISTANT
+|06DBF6| db $CD ; 0xEA - HEART CONTAINER
+|06DBF7| db $CE ; 0xEB - HEART PIECE
 
 ; Thrown items (SPRITE EC) bleed into this PHB and read that
 ; But they end up overriding the character anyways, so it doesn't matter
 
 ;===================================================================================================
 ; These routines draw sprites generically using two separate tables:
-; SpriteDraw_IDtoClass   ($06:DA11)
-; SpriteDraw_ClassToChar ($06:DB0C)
+; SpriteDraw_ClassToChar   ($06:DA11)
+; SpriteDraw_IDtoClass ($06:DB0C)
 ;===================================================================================================
 SpriteDraw_SingleLarge_long:
 |06DBF8| PHB
@@ -17956,7 +18028,7 @@ SpriteDraw_SingleLarge_skipcoords:
 |06DC31| CMP.w #$0100
 
 |06DC34| SEP #$20
-|06DC36| BCS DrawSpriteShadow_Conditional
+|06DC36| BCS DrawSpriteShadow_conditional
 
 ; holy cow, the devs did something clever for once!
 ; since the carry is guaranteed to be cleared here
@@ -17969,12 +18041,12 @@ SpriteDraw_SingleLarge_skipcoords:
 
 |06DC3D| LDY.w $0E20,X
 
-|06DC40| LDA.w SpriteDraw_ClassToChar,Y
+|06DC40| LDA.w SpriteDraw_IDtoClass,Y
 |06DC43| CLC
 |06DC44| ADC.w $0DC0,X
 |06DC47| TAY
 
-|06DC48| LDA.w SpriteDraw_IDtoClass,Y
+|06DC48| LDA.w SpriteDraw_ClassToChar,Y
 
 |06DC4B| PLY
 |06DC4C| INY
@@ -17986,7 +18058,7 @@ SpriteDraw_SingleLarge_skipcoords:
 
 ;===================================================================================================
 
-DrawSpriteShadow_Conditional:
+DrawSpriteShadow_conditional:
 |06DC54| LDA.w $0E60,X
 |06DC57| AND.b #$10
 |06DC59| BNE DrawSpriteShadow
@@ -18008,12 +18080,12 @@ DrawSpriteShadow_long:
 
 ;===================================================================================================
 
-DrawSpriteShadow_custom_long:
+DrawSpriteShadow_custom_height_long:
 |06DC64| PHB
 |06DC65| PHK
 |06DC66| PLB
 
-|06DC67| JSR DrawSpriteShadow_custom
+|06DC67| JSR DrawSpriteShadow_custom_height
 
 |06DC6A| PLB
 
@@ -18026,7 +18098,7 @@ DrawSpriteShadow:
 
 ;===================================================================================================
 
-DrawSpriteShadow_custom:
+DrawSpriteShadow_custom_height:
 |06DC6E| CLC
 |06DC6F| ADC.w $0D00,X
 |06DC72| STA.b $02
@@ -18039,7 +18111,7 @@ DrawSpriteShadow_custom:
 |06DC7E| BNE .no_shadow
 
 |06DC80| LDA.w $0DD0,X
-|06DC83| CMP.b #$0A
+|06DC83| CMP.b #$0A ; SPRITE STATE 0A
 |06DC85| BNE .not_being_carried
 
 |06DC87| LDA.l $7FFA1C,X
@@ -18170,12 +18242,12 @@ SpriteDraw_SingleSmall:
 
 |06DD1C| LDY.w $0E20,X
 
-|06DD1F| LDA.w SpriteDraw_ClassToChar,Y
+|06DD1F| LDA.w SpriteDraw_IDtoClass,Y
 |06DD22| CLC
 |06DD23| ADC.w $0DC0,X
 |06DD26| TAY
 
-|06DD27| LDA.w SpriteDraw_IDtoClass,Y
+|06DD27| LDA.w SpriteDraw_ClassToChar,Y
 
 |06DD2A| PLY
 |06DD2B| INY
@@ -18194,7 +18266,7 @@ SpriteDraw_SingleSmall_DoShadow:
 |06DD38| BEQ .no_shadow
 
 |06DD3A| LDA.b #$02
-|06DD3C| JMP.w DrawSpriteShadow_custom
+|06DD3C| JMP.w DrawSpriteShadow_custom_height
 
 .no_shadow
 |06DD3F| RTS
@@ -18270,12 +18342,12 @@ SpriteDraw_ThinAndTall:
 
 |06DD91| LDY.w $0E20,X
 
-|06DD94| LDA.w SpriteDraw_ClassToChar,Y
+|06DD94| LDA.w SpriteDraw_IDtoClass,Y
 |06DD97| CLC
 |06DD98| ADC.w $0DC0,X
 |06DD9B| TAY
 
-|06DD9C| LDA.w SpriteDraw_IDtoClass,Y
+|06DD9C| LDA.w SpriteDraw_ClassToChar,Y
 |06DD9F| LDY.b #$02
 |06DDA1| STA.b ($90),Y
 
@@ -18291,7 +18363,7 @@ SpriteDraw_ThinAndTall:
 |06DDB0| LDY.b #$07
 |06DDB2| STA.b ($90),Y
 
-|06DDB4| JMP.w DrawSpriteShadow_Conditional
+|06DDB4| JMP.w DrawSpriteShadow_conditional
 
 ;===================================================================================================
 
@@ -18569,7 +18641,7 @@ SpriteModule_Carried:
 |06DF30| JSR Get16BitSpriteCoords
 
 |06DF33| LDA.l $7FFA2C,X
-|06DF37| CMP.b #$0B
+|06DF37| CMP.b #$0B ; SPRITE STATE 0B
 |06DF39| BEQ .am_freezed
 
 ;---------------------------------------------------------------------------------------------------
@@ -18580,7 +18652,7 @@ SpriteModule_Carried:
 |06DF41| DEC A
 |06DF42| BNE EXIT_06DF63
 
-|06DF44| LDA.b #$09
+|06DF44| LDA.b #$09 ; SPRITE STATE 09
 |06DF46| STA.w $0DD0,X
 
 |06DF49| STZ.w $0DA0,X
@@ -18772,7 +18844,7 @@ SpriteModule_Stunned:
 |06E037| JSR ApplyRicochet
 
 |06E03A| LDA.w $0DD0,X ; check if frozen
-|06E03D| CMP.b #$0B
+|06E03D| CMP.b #$0B ; SPRITE STATE 0B
 |06E03F| BNE .skip_tile_collision
 
 |06E041| LDA.b #$05 ; SFX2.05
@@ -18828,7 +18900,7 @@ SpriteModule_Stunned:
 |06E08D| CMP.b #$E8
 |06E08F| BPL .dont_set_death_state
 
-|06E091| LDA.b #$06
+|06E091| LDA.b #$06 ; SPRITE STATE 06
 |06E093| STA.w $0DD0,X
 
 |06E096| LDA.b #$08
@@ -18859,7 +18931,7 @@ SpriteModule_Stunned:
 ;===================================================================================================
 
 #Sprite_SetToFalling:
-|06E0B1| LDA.b #$01
+|06E0B1| LDA.b #$01 ; SPRITE STATE 01
 |06E0B3| STA.w $0DD0,X
 
 |06E0B6| LDA.b #$1F
@@ -18926,7 +18998,7 @@ SpriteModule_Stunned:
 |06E100| ORA.b #$28 ; SFX2.28
 |06E102| STA.w $012E
 
-|06E105| LDA.b #$03
+|06E105| LDA.b #$03 ; SPRITE STATE 03
 |06E107| STA.w $0DD0,X
 
 |06E10A| LDA.b #$0F
@@ -18982,7 +19054,7 @@ SpriteModule_Stunned:
 
 .check_for_freeze
 |06E14F| LDA.w $0DD0,X
-|06E152| CMP.b #$0B
+|06E152| CMP.b #$0B ; SPRITE STATE 0B
 |06E154| BNE .not_even_stunned
 
 |06E156| LDA.l $7FFA3C,X
@@ -19004,6 +19076,7 @@ SpriteModule_Stunned:
 
 ThrowableScenery_InteractWithSpritesAndTiles:
 |06E16A| JSR MoveSpriteXY_bank06
+
 |06E16D| LDA.w $0E90,X
 |06E170| BNE .skip_tile_collision
 
@@ -19034,7 +19107,7 @@ ThrownSprite_CheckDamageToSprites:
 |06E192| BEQ .skip
 
 |06E194| LDA.w $0DD0,Y
-|06E197| CMP.b #$09
+|06E197| CMP.b #$09 ; SPRITE STATE 09
 |06E199| BCC .skip
 
 |06E19B| TYA
@@ -19209,7 +19282,7 @@ ScheduleForBreakage:
 .parameterized
 |06E262| STA.w $0DF0,X
 
-|06E265| LDA.b #$06
+|06E265| LDA.b #$06 ; SPRITE STATE 06
 |06E267| STA.w $0DD0,X
 
 |06E26A| LDA.w $0E40,X
@@ -19384,7 +19457,7 @@ SpriteModule_Frozen:
 ;---------------------------------------------------------------------------------------------------
 
 .unstun
-|06E33B| LDA.b #$09
+|06E33B| LDA.b #$09 ; SPRITE STATE 09
 |06E33D| STA.w $0DD0,X
 
 |06E340| STZ.w $0F40,X
@@ -19399,7 +19472,7 @@ SpriteModule_Frozen:
 
 ;===================================================================================================
 
-pool SpriteModule_Poof
+pool SpriteModule_Shatter
 
 .offset_x
 |06E349| db  -6,  10,   1,  13
@@ -19434,8 +19507,9 @@ pool SpriteModule_Poof
 endpool
 
 ;---------------------------------------------------------------------------------------------------
-
-SpriteModule_Poof:
+; When being hit with hammer when frozen
+;---------------------------------------------------------------------------------------------------
+SpriteModule_Shatter:
 |06E399| LDA.w $0DF0,X
 |06E39C| BNE .delay
 
@@ -19467,12 +19541,13 @@ SpriteModule_Poof:
 
 ;---------------------------------------------------------------------------------------------------
 
+; requires the drop flag to get the magic drop
+; freezing is expected to set this
 .not_cukeman
 |06E3C4| LDA.w $0CBA,X
 |06E3C7| BNE .no_forced_drop
 
-; force magic pack
-|06E3C9| LDY.b #$02
+|06E3C9| LDY.b #$02 ; force magic pack
 |06E3CB| JMP.w ForcePrizeDrop
 
 ;---------------------------------------------------------------------------------------------------
@@ -19823,7 +19898,7 @@ CheckSpriteTileCollisionSingleLayer:
 |06E549| BEQ .dont_fall_to_lower_layer
 
 |06E54B| LDY.w $0DD0,X
-|06E54E| CPY.b #$0B
+|06E54E| CPY.b #$0B ; SPRITE STATE 0B
 |06E550| BNE .dont_fall_to_lower_layer
 
 |06E552| LDA.b #$01
@@ -19847,7 +19922,7 @@ CheckSpriteTileCollisionSingleLayer:
 |06E567| JMP.w Sprite_SetToFalling
 
 .indoors_pit
-|06E56A| LDA.b #$05
+|06E56A| LDA.b #$05 ; SPRITE STATE 05
 |06E56C| STA.w $0DD0,X
 
 |06E56F| LDA.b #$5F
@@ -20032,6 +20107,8 @@ pool CheckSpriteTileProperty
 |06E6A1| dw $0008, $0008, $FFFF, $0010
 |06E6A9| dw $0008, $0008, $FFF8, $0018
 |06E6B1| dw $0008, $0008, $FFF8, $0018
+
+; special hitboxes $68 and $6A
 |06E6B9| dw $0008, $0003
 
 .offset_y
@@ -20048,6 +20125,8 @@ pool CheckSpriteTileProperty
 |06E70D| dw $000E, $0003, $0008, $0008
 |06E715| dw $FFF8, $0018, $0008, $0008
 |06E71D| dw $FFF8, $0020, $0008, $0008
+
+; special hitboxes $68 and $6A
 |06E725| dw $000C, $0004
 
 endpool
@@ -21309,7 +21388,7 @@ TestSwordDamage:
 
 .get_zapped
 |06EC28| LDA.w $0DD0,X
-|06EC2B| CMP.b #$09
+|06EC2B| CMP.b #$09 ; SPRITE STATE 09
 |06EC2D| BNE .no_zap_damage
 
 |06EC2F| LDA.w $031F
@@ -21364,7 +21443,7 @@ CheckMedallionDamageToSprite:
 
 .next
 |06EC6A| LDA.w $0DD0,X
-|06EC6D| CMP.b #$09
+|06EC6D| CMP.b #$09 ; SPRITE STATE 09
 |06EC6F| BCC .skip
 
 |06EC71| LDA.w $0BA0,X
@@ -21760,7 +21839,7 @@ ApplyDamageToSprite:
 
 |06EE2D| STZ.w $02E3
 
-; !WEIRD powder can reset damage, and it's intentional
+; [WEIRD] powder can reset damage, and it's intentional
 .powder_damage
 |06EE30| JMP.w .clear_queued_damage
 
@@ -21769,7 +21848,7 @@ ApplyDamageToSprite:
 |06EE35| BCC .sub_frozen
 
 |06EE37| LDA.w $0DD0,X
-|06EE3A| CMP.b #$0B
+|06EE3A| CMP.b #$0B ; SPRITE STATE 0B
 |06EE3C| BEQ .powder_damage
 
 .sub_frozen
@@ -21781,7 +21860,7 @@ ApplyDamageToSprite:
 |06EE48| CPY.b #$F0
 |06EE4A| BCS .dont_reset_kyameron
 
-|06EE4C| LDA.b #$09
+|06EE4C| LDA.b #$09 ; SPRITE STATE 09
 |06EE4E| STA.w $0DD0,X
 
 |06EE51| LDA.b #$04
@@ -21803,7 +21882,7 @@ ApplyDamageToSprite:
 
 ;===================================================================================================
 
-#SpriteArrow_Break:
+#SpriteArrow_StickToWall:
 |06EE66| LDA.b #$05 ; SFX2.05
 |06EE68| JSL QueueSpriteSFX2WithPan
 
@@ -21895,7 +21974,7 @@ ApplyDamageToSprite:
 
 HandleSpriteDamageApplication:
 |06EECE| LDA.w $0DD0,X
-|06EED1| CMP.b #$09
+|06EED1| CMP.b #$09 ; SPRITE STATE 09, SPRITE STATE 0A, SPRITE STATE 0B
 |06EED3| BCC .exit_b
 
 |06EED5| STA.w $0FB5
@@ -21909,7 +21988,7 @@ HandleSpriteDamageApplication:
 |06EEE2| LDA.b #$09 ; SFX3.09
 |06EEE4| JSL QueueSpriteSFX3WithPan
 
-|06EEE8| LDA.b #$07
+|06EEE8| LDA.b #$07 ; SPRITE STATE 07
 |06EEEA| STA.w $0DD0,X
 
 |06EEED| LDA.b #$70
@@ -21936,7 +22015,7 @@ HandleSpriteDamageApplication:
 |06EF05| STA.b $00
 
 |06EF07| LDY.w $0DD0,X
-|06EF0A| CPY.b #$0B
+|06EF0A| CPY.b #$0B ; SPRITE STATE 0B
 |06EF0C| BEQ .exit_b
 
 |06EF0E| LDY.b #$00
@@ -21972,7 +22051,7 @@ HandleSpriteDamageApplication:
 ;---------------------------------------------------------------------------------------------------
 
 .sprite_not_frozen
-|06EF3E| LDA.b #$0B
+|06EF3E| LDA.b #$0B ; SPRITE STATE 0B
 |06EF40| STA.w $0DD0,X
 
 |06EF43| LDA.b #$40
@@ -22028,7 +22107,7 @@ HandleSpriteDamageApplication:
 |06EF7D| BNE .no_forced_drop
 
 |06EF7F| LDA.w $0DD0,X
-|06EF82| CMP.b #$0B
+|06EF82| CMP.b #$0B ; SPRITE STATE 0B
 |06EF84| BNE .not_currently_stunned
 
 |06EF86| LDA.b #$03
@@ -22084,14 +22163,14 @@ HandleSpriteDamageApplication:
 |06EFC8| PHA
 
 |06EFC9| LDA.w $0DD0,X
-|06EFCC| CMP.b #$0A
+|06EFCC| CMP.b #$0A ; SPRITE STATE 0A
 |06EFCE| BNE .not_being_carried
 
 |06EFD0| STZ.w $0308
 |06EFD3| STZ.w $0309
 
 .not_being_carried
-|06EFD6| LDA.b #$06
+|06EFD6| LDA.b #$06 ; SPRITE STATE 06
 |06EFD8| STA.w $0DD0,X
 
 |06EFDB| PLA
@@ -22101,7 +22180,7 @@ HandleSpriteDamageApplication:
 ;===================================================================================================
 
 #PrepareSpriteToDie:
-|06EFE0| LDA.b #$06
+|06EFE0| LDA.b #$06 ; SPRITE STATE 06
 |06EFE2| STA.w $0DD0,X
 
 |06EFE5| LDA.b #$1F
@@ -22215,7 +22294,7 @@ AttemptKillingOfKin:
 |06F051| LDA.b #$A0
 |06F053| STA.w $0F10,X
 
-|06F056| LDA.b #$09
+|06F056| LDA.b #$09 ; SPRITE STATE 09
 |06F058| STA.w $0DD0,X
 
 |06F05B| BRA RoarAndDisableMenu
@@ -22230,7 +22309,7 @@ AttemptKillingOfKin:
 |06F064| JSL KillFellowSprites
 
 .kholdstare
-|06F068| LDA.b #$04
+|06F068| LDA.b #$04 ; SPRITE STATE 04
 |06F06A| STA.w $0DD0,X
 
 |06F06D| STZ.w $0D90,X
@@ -22289,7 +22368,7 @@ RedBariDeathSplit:
 |06F0A4| LDA.b #$20
 |06F0A6| STA.w $0DF0,X
 
-|06F0A9| LDA.b #$09
+|06F0A9| LDA.b #$09 ; SPRITE STATE 09
 |06F0AB| STA.w $0DD0,X
 
 |06F0AE| STZ.w $0EF0,X
@@ -22305,7 +22384,7 @@ SidenexxScreamAndDie:
 |06F0B7| LDA.b #$60
 |06F0B9| STA.w $0DF0,X
 
-|06F0BC| LDA.b #$09
+|06F0BC| LDA.b #$09 ; SPRITE STATE 09
 |06F0BE| STA.w $0DD0,X
 
 |06F0C1| BRA RoarAndDisableMenu
@@ -22319,7 +22398,7 @@ TrinexxRockScreamAndDie:
 |06F0C8| LDA.b #$80
 |06F0CA| STA.w $0DF0,X
 
-|06F0CD| LDA.b #$09
+|06F0CD| LDA.b #$09 ; SPRITE STATE 09
 |06F0CF| STA.w $0DD0,X
 
 |06F0D2| BRA RoarAndDisableMenu
@@ -22329,7 +22408,7 @@ TrinexxRockScreamAndDie:
 AgahnimScreamAndDie:
 |06F0D4| JSL KillFellowSprites
 
-|06F0D8| LDA.b #$09
+|06F0D8| LDA.b #$09 ; SPRITE STATE 09
 |06F0DA| STA.w $0DD0,X
 |06F0DD| STA.w $0BA0,X
 
@@ -22458,7 +22537,7 @@ CheckDamageToLink:
 |06F15D| CMP.w $0F20,X
 |06F160| BNE .no_damage2
 
-; !WEIRD
+; [WEIRD]
 ; this right here is a really weird check that probably never comes up...
 ; apparently, sprites with hitbox 0 have a completely unique method for hitbox?
 ; unless they have one of the other bits in this variable set...
@@ -22549,7 +22628,7 @@ CheckDamageToLink:
 
 |06F1D5| INC.w $0D80,X
 
-|06F1D8| LDA.b #$09 ; undie
+|06F1D8| LDA.b #$09 ; undie - SPRITE STATE 09
 |06F1DA| STA.w $0DD0,X
 
 .no_damage2
@@ -22658,7 +22737,7 @@ Sprite_CheckIfLifted:
 
 .next_sprite
 |06F240| LDA.w $0DD0,Y
-|06F243| CMP.b #$0A
+|06F243| CMP.b #$0A ; SPRITE STATE 0A
 |06F245| BEQ EXIT_06F2AF
 
 |06F247| DEY
@@ -22714,7 +22793,7 @@ Sprite_CheckIfLifted:
 |06F28A| LDA.w $0DD0,X
 |06F28D| STA.l $7FFA2C,X
 
-|06F291| LDA.b #$0A
+|06F291| LDA.b #$0A ; SPRITE STATE 0A
 |06F293| STA.w $0DD0,X
 
 |06F296| LDA.b #$10
@@ -22792,13 +22871,13 @@ CheckDamageFromLink:
 |06F2EF| BCS .no_collision
 
 |06F2F1| LDA.w $0DD0,X
-|06F2F4| CMP.b #$0B
+|06F2F4| CMP.b #$0B ; SPRITE STATE 0B
 |06F2F6| BNE .not_frozen_kill
 
 |06F2F8| LDA.l $7FFA3C,X
 |06F2FC| BEQ .not_frozen_kill
 
-|06F2FE| LDA.b #$02
+|06F2FE| LDA.b #$02 ; SPRITE STATE 02
 |06F300| STA.w $0DD0,X
 
 |06F303| LDA.b #$20
@@ -22889,7 +22968,7 @@ CheckDamageFromLink:
 |06F36C| CMP.b #$92 ; SPRITE 92
 |06F36E| BNE .not_helma_king
 
-|06F370| JMP.w KingHelmasaur_ApplyRecoilIfEarlyPhase
+|06F370| JMP.w HelmasaurKing_ApplyRecoilIfEarlyPhase
 
 ;---------------------------------------------------------------------------------------------------
 
@@ -23105,7 +23184,7 @@ RecoilLinkAndTHUMP:
 
 ;===================================================================================================
 
-KingHelmasaur_ApplyRecoilIfEarlyPhase:
+HelmasaurKing_ApplyRecoilIfEarlyPhase:
 |06F466| LDA.w $0DB0,X
 |06F469| CMP.b #$03
 |06F46B| BCS .do_recoil
@@ -24412,7 +24491,7 @@ MeetYourDemise:
 |06F976| LDY.w $0CBA,X ; drop item overrides
 |06F979| BEQ .no_forced_drop
 
-; TODO explain these props
+; Cache this to flag absorbables
 |06F97B| LDA.w $0BC0,X
 |06F97E| STA.w $0E30,X
 
